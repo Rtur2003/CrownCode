@@ -67,7 +67,7 @@ export const TimelineView: React.FC<Props> = ({ timeline, playback }) => {
     [T.stats.windows, `${insight.flagged} / ${insight.scored}`],
     [T.stats.share, percent(language, insight.share)],
     [T.stats.mean, percent(language, timeline.summary.meanProbability)],
-    [T.stats.peak, insight.peak ? `${rangeOf(insight.peak)} · ${percent(language, insight.peak.probability)}` : '–'],
+    [T.stats.peak, insight.peak ? `${rangeOf(insight.peak)} · ${percent(language, insight.peak.probability)}` : '-'],
   ]
 
   const ticks = useMemo(() => {
