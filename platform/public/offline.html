@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="_uAYFuA-3T0i19IF6PNXau841TDdLlyrMPJpIvQ4wYU" />
+    <meta name="robots" content="noindex, follow" />
     <title>Offline - CrownCode</title>
     <style>
         @font-face {
@@ -170,10 +171,6 @@
 
 <body>
     <div class="container">
-        <div class="icon">
-            📡
-        </div>
-
         <h1>Çevrimdışısınız</h1>
 
         <p>
@@ -182,20 +179,17 @@
         </p>
 
         <button class="retry-btn" onclick="retryConnection()">
-            🔄 Tekrar Dene
+            Tekrar Dene
         </button>
 
         <div class="features">
             <div class="feature">
-                <div class="feature-icon">💾</div>
                 <div class="feature-text">Önbellek</div>
             </div>
             <div class="feature">
-                <div class="feature-icon">📖</div>
                 <div class="feature-text">Dokümantasyon</div>
             </div>
             <div class="feature">
-                <div class="feature-icon">⚡</div>
                 <div class="feature-text">Hızlı Yükleme</div>
             </div>
         </div>
@@ -209,7 +203,7 @@
                 // Show a message that we're still offline
                 const btn = document.querySelector('.retry-btn');
                 const originalText = btn.textContent;
-                btn.textContent = '❌ Hala Çevrimdışı';
+                btn.textContent = 'Hala Çevrimdışı';
                 btn.style.background = 'rgba(166, 75, 60, 0.35)';
 
                 setTimeout(() => {
@@ -228,7 +222,7 @@
         function updateConnectionStatus() {
             if (navigator.onLine) {
                 document.querySelector('.retry-btn').style.background = 'rgba(127, 176, 105, 0.35)';
-                document.querySelector('.retry-btn').textContent = '✅ Tekrar Dene';
+                document.querySelector('.retry-btn').textContent = 'Tekrar Dene';
             }
         }
 
