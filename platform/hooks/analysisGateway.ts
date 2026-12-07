@@ -116,7 +116,7 @@ export interface SendOptions {
 interface XhrReply {
   status: number
   body: unknown
-  /** Network failure, timeout or abort — no HTTP status at all. */
+  /** Network failure, timeout or abort, no HTTP status at all. */
   failure: 'network' | 'cancelled' | null
 }
 

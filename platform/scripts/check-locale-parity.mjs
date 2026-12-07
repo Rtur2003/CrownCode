@@ -5,7 +5,7 @@
  * Validates that en.json and tr.json have identical key structures
  * and matching placeholder patterns (e.g. {{count}}).
  *
- * Exit 1 on any mismatch — designed for CI quality gate.
+ * Exit 1 on any mismatch, designed for CI quality gate.
  */
 
 import { readFileSync } from 'fs'

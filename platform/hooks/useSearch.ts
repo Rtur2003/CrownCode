@@ -20,7 +20,7 @@ export interface SearchItem {
 
 /**
  * Build the full searchable item list from catalog + registry.
- * No hardcoded EN fallbacks — all strings resolved from locale keys.
+ * No hardcoded EN fallbacks, all strings resolved from locale keys.
  * Exported so /search page can reuse the same data without duplication.
  */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

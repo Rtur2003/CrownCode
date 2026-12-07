@@ -11,7 +11,7 @@
  */
 
 import type { LucideIcon } from 'lucide-react'
-import { Music, Brain, Crown, Moon, Youtube, Bot, UtensilsCrossed, Eye, SlidersHorizontal } from 'lucide-react'
+import { Music, Brain, Crown, Moon, Youtube, Bot, UtensilsCrossed, Eye, SlidersHorizontal, BookOpen } from 'lucide-react'
 
 // ── Types ───────────────────────────────────────────────────────────
 
@@ -143,6 +143,20 @@ export const PRODUCT_CATALOG: readonly ProductEntry[] = [
     gradient: 'from-amber-400 via-yellow-500 to-orange-600',
     category: 'project',
   },
+  {
+    id: 'prompt-library',
+    localeKey: 'promptLibrary',
+    href: '/prompt-library',
+    icon: BookOpen,
+    gradient: 'from-stone-700 via-amber-600 to-yellow-500',
+    category: 'project',
+    schema: {
+      category: 'DeveloperApplication',
+      os: 'Web',
+      sameAs: ['https://github.com/Rtur2003/Claude-Code-Promts-Skills'],
+    },
+    updated: '2026-12-07',
+  },
 ] as const
 
 /** The project's route without its slash: the name of its social image and of its page folder. */
@@ -167,7 +181,7 @@ export interface SearchRegistryEntry {
 
 /**
  * Static pages and features that appear in search alongside PRODUCT_CATALOG.
- * All titles/descriptions are resolved from locale at runtime — no EN fallbacks.
+ * All titles/descriptions are resolved from locale at runtime, no EN fallbacks.
  */
 export const SEARCH_REGISTRY: readonly SearchRegistryEntry[] = [
   { id: 'home', href: '/', category: 'page', titleKey: 'search.pages.home' },

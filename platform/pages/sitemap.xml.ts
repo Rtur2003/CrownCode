@@ -1,5 +1,5 @@
 /**
- * /sitemap.xml — generated from config/site.ts so it can't drift from the
+ * /sitemap.xml, generated from config/site.ts so it can't drift from the
  * real routes. Every indexable page is listed once per language with
  * reciprocal hreflang alternates (Google's sitemap flavour of hreflang).
  */

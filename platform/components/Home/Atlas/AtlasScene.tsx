@@ -1,5 +1,5 @@
 /**
- * CrownCode Atlas — the WebGL scene behind the homepage showroom.
+ * CrownCode Atlas, the WebGL scene behind the homepage showroom.
  *
  * Projects are worlds on a tilted helix that recedes into depth (−Z). Scroll
  * progress picks a point on a camera path that starts at the crown, stops

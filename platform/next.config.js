@@ -114,7 +114,7 @@ const nextConfig = {
     ]
   },
 
-  // Image optimization — running in server mode on Cloudflare Workers
+  // Image optimization, running in server mode on Cloudflare Workers
   // (via @opennextjs/cloudflare), so next/image optimization stays enabled.
   images: {
     // Crown Commend's video thumbnail is the only remote image.

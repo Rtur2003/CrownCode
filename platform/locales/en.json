@@ -223,6 +223,14 @@
         "showroomDescription": "Records computer activity and keeps the data on your device.",
         "status": "On GitHub",
         "stats": "Desktop · Local data"
+      },
+      "promptLibrary": {
+        "title": "Prompt Library: prompts for Claude coding agents",
+        "description": "A set of prompts for Claude coding agents, built on the APEI cycle, with a skill that routes each task to the right prompt.",
+        "showroomDescription": "Prompts for Claude coding agents, routed to the task at hand.",
+        "status": "On GitHub",
+        "stats": "MIT · About 35 prompts",
+        "heading": "Start here"
       }
     }
   },
@@ -1985,6 +1993,22 @@
       "step3": "3. Optionally run fl-mcp selftest --deep to verify all 17 live Scripting API checks against FL Studio 2025.",
       "step4": "4. All MIT open-source builds run unmetered and locally; visit GitHub Sponsors to support ongoing development."
     }
+  },
+  "promptLibraryPage": {
+    "steps": [
+      "In Claude Code, run /find-prompt with your task. It picks the prompts and loads them.",
+      "Start from Agent System, the core prompt for any autonomous task.",
+      "Add one specialist prompt for a single-domain task. Add a second only when the task spans two independent domains.",
+      "Check the output against explicit success criteria before you accept it."
+    ],
+    "insideHeading": "What is inside",
+    "inside": [
+      "The APEI cycle: Analyze, Plan, Execute, Iterate.",
+      "About 35 specialist prompts for agents, testing, security, performance and more.",
+      "Seven skills, including /find-prompt and a deterministic check to run before commits.",
+      "An installable Claude Code plugin, with two safety hooks."
+    ],
+    "repoLink": "View the repository on GitHub"
   },
   "sponsorModal": {
     "badge": "Free and Open Source",

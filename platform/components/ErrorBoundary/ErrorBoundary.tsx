@@ -35,7 +35,7 @@ export class ErrorBoundary extends Component<Props, State> {
 
   override componentDidMount() {
     // SPA navigation doesn't remount this boundary, so without this it
-    // would keep showing the fallback forever after the first crash —
+    // would keep showing the fallback forever after the first crash, 
     // even after the user clicks a link to leave the broken page.
     Router.events.on('routeChangeComplete', this.handleReset)
   }

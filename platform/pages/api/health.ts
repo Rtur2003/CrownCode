@@ -32,7 +32,7 @@ export default async function handler(
   }
 
   try {
-    // Internal health check — memory-based status without exposing exact values
+    // Internal health check, memory-based status without exposing exact values
     const memoryUsage = process.memoryUsage()
     const memoryPercentage = Math.round((memoryUsage.heapUsed / memoryUsage.heapTotal) * 100)
 
