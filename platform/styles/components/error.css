@@ -1,6 +1,6 @@
 /* Error Page Styles */
 /* Shared by the ErrorBoundary fallback (React render crashes) and the
-   custom _error.tsx page (500s / server errors) — a cracked wax-seal
+   custom _error.tsx page (500s / server errors), a cracked wax-seal
    motif instead of a generic alert-triangle-in-a-circle, so a serious
    failure state still reads as this brand rather than stock error UI. */
 

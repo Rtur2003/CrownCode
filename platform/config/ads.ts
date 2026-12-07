@@ -27,6 +27,7 @@ export type AdPlacement =
   | 'crown-commend-bottom'
   | 'crown-vote-bottom'
   | 'noir-grain-bottom'
+  | 'prompt-library-bottom'
 
 const cleanSlot = (value: string | undefined): string => {
   const v = value?.trim() ?? ''
@@ -49,6 +50,7 @@ const PER_PLACEMENT_SLOTS: Record<AdPlacement, string> = {
   'crown-commend-bottom': cleanSlot(process.env.NEXT_PUBLIC_AD_SLOT_COMMEND_BOTTOM) || GLOBAL_BOTTOM_FALLBACK,
   'crown-vote-bottom': cleanSlot(process.env.NEXT_PUBLIC_AD_SLOT_VOTE_BOTTOM) || GLOBAL_BOTTOM_FALLBACK,
   'noir-grain-bottom': cleanSlot(process.env.NEXT_PUBLIC_AD_SLOT_NOIR_BOTTOM) || GLOBAL_BOTTOM_FALLBACK,
+  'prompt-library-bottom': cleanSlot(process.env.NEXT_PUBLIC_AD_SLOT_PROMPTLIB_BOTTOM) || GLOBAL_BOTTOM_FALLBACK,
 }
 
 const PATH_TO_BOTTOM_PLACEMENT: Record<string, AdPlacement> = {
@@ -62,6 +64,7 @@ const PATH_TO_BOTTOM_PLACEMENT: Record<string, AdPlacement> = {
   '/crown-commend': 'crown-commend-bottom',
   '/crown-vote': 'crown-vote-bottom',
   '/noir-grain': 'noir-grain-bottom',
+  '/prompt-library': 'prompt-library-bottom',
 }
 
 /** Routes that must stay ad-free per AdSense program policies (legal, utility, error, noindex). */

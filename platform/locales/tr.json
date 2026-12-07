@@ -223,6 +223,14 @@
         "showroomDescription": "Bilgisayar etkinliğini kaydeder; verileri cihazda tutar.",
         "status": "GitHub'da",
         "stats": "Masaüstü · Yerel veri"
+      },
+      "promptLibrary": {
+        "title": "Prompt Library: Claude kodlama ajanları için promptlar",
+        "description": "APEI döngüsü üzerine kurulu, Claude kodlama ajanları için bir prompt kütüphanesi. Her görevi doğru prompta yönlendiren bir skill içerir.",
+        "showroomDescription": "Claude kodlama ajanları için promptlar, göreve göre yönlendirilmiş.",
+        "status": "GitHub üzerinde",
+        "stats": "MIT · Yaklaşık 35 prompt",
+        "heading": "Başlangıç"
       }
     }
   },
@@ -1985,6 +1993,22 @@
       "step3": "3. FL Studio 2025 canlı doğrulaması için isteğe bağlı olarak fl-mcp selftest --deep komutunu çalıştırın.",
       "step4": "4. Tüm açık kaynak sürümler yerel ve kredisiz çalışır; geliştirmeyi desteklemek için GitHub Sponsors sayfamızı ziyaret edebilirsiniz."
     }
+  },
+  "promptLibraryPage": {
+    "steps": [
+      "Claude Code içinde görevinin başına /find-prompt yaz. Uygun promptları seçip yükler.",
+      "Her otonom görev için çekirdek prompt olan Agent System ile başla.",
+      "Tek alanlı bir görevde bir uzman prompt ekle. İkincisi yalnızca görev iki bağımsız alana yayılıyorsa gerekir.",
+      "Çıktıyı kabul etmeden önce açık başarı ölçütlerine göre kontrol et."
+    ],
+    "insideHeading": "İçindekiler",
+    "inside": [
+      "APEI döngüsü: Analiz, Plan, Uygulama, Yineleme.",
+      "Ajanlar, test, güvenlik, performans ve daha fazlası için yaklaşık 35 uzman prompt.",
+      "/find-prompt dahil yedi skill. Commit öncesi çalışan deterministik kontrol de bunlardan biri.",
+      "Kurulabilir bir Claude Code eklentisi. İki güvenlik kancası içerir."
+    ],
+    "repoLink": "GitHub'da depoyu gör"
   },
   "sponsorModal": {
     "badge": "Ücretsiz ve Açık Kaynak",

@@ -1,6 +1,6 @@
 /**
  * Creator Studio AI Remix Hook
- * Blends two uploaded tracks via the backend's real DSP remix engine —
+ * Blends two uploaded tracks via the backend's real DSP remix engine, 
  * tempo/key detection, time-stretch/pitch-shift matching, crossfade blend.
  */
 

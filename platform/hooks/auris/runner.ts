@@ -5,7 +5,7 @@
  *   - to the backend, where the trained models (LightGBM primary + 10-model
  *     vote, SHAP, wav2vec2, vocal analysis…) decide. On a backend with the
  *     jobs API the upload starts a server-side job whose real per-step
- *     progress is polled — and a reload resumes that job instead of
+ *     progress is polled, and a reload resumes that job instead of
  *     uploading again. Older backends get the one-shot endpoint.
  *   - through the in-browser signal measurement, which draws the
  *     waveform/spectrogram and backs the report up if the server can't.

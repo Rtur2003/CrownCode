@@ -31,7 +31,7 @@ self.addEventListener('install', (event) => {
   )
 })
 
-// Activate event — clean old caches and trim dynamic cache
+// Activate event, clean old caches and trim dynamic cache
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()

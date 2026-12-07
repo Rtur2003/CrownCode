@@ -6,7 +6,7 @@
   overflow: hidden;
 }
 
-/* X watermark removed — was visually inconsistent with premium design */
+/* X watermark removed, was visually inconsistent with premium design */
 
 .footer::before {
   content: '';

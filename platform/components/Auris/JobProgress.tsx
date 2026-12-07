@@ -22,7 +22,7 @@ export const jobSegments = (job: ActiveJob): { steps: JobStep[]; segments: numbe
   return { steps, segments, progress: Math.min(1, (uploaded + settled + running * 0.35) / segments) }
 }
 
-/** Mean server time of recent model runs in this browser — real numbers or nothing. */
+/** Mean server time of recent model runs in this browser, real numbers or nothing. */
 const useTypicalSeconds = () => {
   const [typical, setTypical] = useState<{ n: number; s: number } | null>(null)
   useEffect(() => {

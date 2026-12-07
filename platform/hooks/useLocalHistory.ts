@@ -1,5 +1,5 @@
 /**
- * useLocalHistory — localStorage persistence for analysis history.
+ * useLocalHistory, localStorage persistence for analysis history.
  *
  * V2: Stores up to MAX_ENTRIES per key (newest first).
  * Backward-compatible: `lastEntry` still returns the most recent entry,
@@ -44,7 +44,7 @@ function writeAll<T>(key: string, entries: HistoryEntry<T>[]): void {
   try {
     localStorage.setItem(key, JSON.stringify(entries))
   } catch {
-    // quota or unavailable — silently ignore
+    // quota or unavailable, silently ignore
   }
 }
 

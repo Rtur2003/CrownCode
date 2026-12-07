@@ -1,5 +1,5 @@
 /**
- * useAuris — the AURIS page's view of the job store, plus the microphone.
+ * useAuris, the AURIS page's view of the job store, plus the microphone.
  *
  * Jobs themselves run in hooks/auris/runner.ts, outside React, so leaving
  * the page doesn't stop them. Recording is the one thing tied to the page:

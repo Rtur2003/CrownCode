@@ -33,7 +33,7 @@ export function rememberLanguage(lang: Language) {
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const router = useRouter()
   // The locale comes from the URL (/en/... or unprefixed Turkish), so the
-  // server HTML is already in the right language — no client-side flip.
+  // server HTML is already in the right language, no client-side flip.
   const routeLocale = router?.locale
   const language: Language = isLocale(routeLocale) ? routeLocale : DEFAULT_LOCALE
 

@@ -1,5 +1,5 @@
 /**
- * useAsyncRequest — Unified fetch wrapper with timeout, abort, and retry.
+ * useAsyncRequest: Unified fetch wrapper with timeout, abort, and retry.
  *
  * Provides a single `execute` function that wraps `fetch` with:
  * - AbortController (auto-cancel previous in-flight request, and on unmount)
@@ -15,7 +15,7 @@ import { useState, useRef, useCallback, useEffect } from 'react'
 export interface AsyncRequestOptions {
   /** Timeout in ms (default 30 000) */
   timeout?: number
-  /** Number of retries on network failure (default 0 — no retry) */
+  /** Number of retries on network failure (default 0, no retry) */
   retries?: number
   /** Base delay in ms for exponential backoff (default 1 000) */
   retryDelay?: number
@@ -90,11 +90,11 @@ export function useAsyncRequest<T = unknown>(defaults?: AsyncRequestOptions) {
   /**
    * Execute a fetch request.
    *
-   * @param input  — URL or Request
-   * @param init   — Standard RequestInit (body, method, headers …)
-   * @param parse  — Optional response parser. Defaults to `res.json()`.
+   * @param input : URL or Request
+   * @param init  : Standard RequestInit (body, method, headers …)
+   * @param parse : Optional response parser. Defaults to `res.json()`.
    *                 Pass `(res) => res.blob()` for binary responses.
-   * @param opts   — Per-call overrides for timeout / retry.
+   * @param opts  : Per-call overrides for timeout / retry.
    */
   const execute = useCallback(
     async (

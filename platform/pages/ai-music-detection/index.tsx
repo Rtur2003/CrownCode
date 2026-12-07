@@ -1,4 +1,4 @@
-// AURIS — the first world of the homepage atlas, opened up. A track goes to
+// AURIS, the first world of the homepage atlas, opened up. A track goes to
 // the trained models on the CrownCode backend (Hugging Face Space); the
 // browser measures the same audio for the waveform and spectrogram, and as
 // a labelled fallback. Jobs run in hooks/auris/runner.ts, so they survive

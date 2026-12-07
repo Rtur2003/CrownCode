@@ -1,5 +1,5 @@
 /**
- * Showroom worlds — how each project looks and sits in the homepage atlas.
+ * Showroom worlds, how each project looks and sits in the homepage atlas.
  *
  * Every entry in PRODUCT_CATALOG becomes a world automatically. Worlds are
  * placed along a tilted helix that recedes into depth (−Z), one turn step per
@@ -91,6 +91,11 @@ const LOOKS: Record<string, WorldLook> = {
     bands: 0.1, detail: 2.4, lines: 0.9, gloss: 1.0, size: 0.95, spin: 0.11,
     sector: { tr: 'Etkinlik takibi', en: 'Activity tracking' },
   },
+  'prompt-library': {
+    base: '#1c1917', mid: '#57534e', accent: '#fcd34d', atmosphere: '#a8a29e',
+    bands: 0.3, detail: 2.8, lines: 0.6, gloss: 0.5, size: 1.0, spin: 0.09,
+    sector: { tr: 'Prompt kütüphanesi', en: 'Prompt library' },
+  },
 }
 
 /** Stable 32-bit hash of a string (FNV-1a). */
@@ -116,7 +121,7 @@ function hsl(h: number, s: number, l: number): string {
 /** A warm, on-palette look for projects that don't have a tuned one yet. */
 export function derivedLook(id: string): WorldLook {
   const h = hash(id)
-  const hue = 18 + (h % 38) // stays in the amber–ochre family
+  const hue = 18 + (h % 38) // stays in the amber to ochre family
   const r = (shift: number) => ((h >>> shift) & 0xff) / 255
   return {
     base: hsl(hue, 0.35, 0.06),

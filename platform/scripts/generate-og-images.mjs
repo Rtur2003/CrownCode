@@ -23,6 +23,7 @@ const CARDS = [
   { file: 'crown-vote', world: 'crown-vote', title: 'VOTRYX', line: 'Desktop Voting Automation' },
   { file: 'noir-grain', world: 'noir-grain', title: 'Noir & Grain', line: 'Cinematic Restaurant Template' },
   { file: 'fl-mcp', world: 'fl-mcp', title: 'FL-MCP', line: 'FL Studio 2025 MCP Server · v0.3.0' },
+  { file: 'prompt-library', title: 'Prompt Library', line: 'Prompts for Claude Coding Agents' },
 ]
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

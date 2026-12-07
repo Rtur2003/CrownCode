@@ -33,7 +33,7 @@ function isRateLimited(ip: string): boolean {
 }
 
 export default function handler(req: NextApiRequest, res: NextApiResponse) {
-  // Separate gate from FEATURE_WEB_VITALS — errors have their own toggle
+  // Separate gate from FEATURE_WEB_VITALS, errors have their own toggle
   if (process.env.FEATURE_CLIENT_ERRORS === 'false') {
     return res.status(204).end()
   }
