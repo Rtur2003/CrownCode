@@ -51,7 +51,7 @@ describe('stamp', () => {
 
 describe('rangeOf', () => {
   it('joins start and end', () => {
-    expect(rangeOf({ start: 30, end: 60 })).toBe('0:30 – 1:00')
+    expect(rangeOf({ start: 30, end: 60 })).toBe('0:30-1:00')
   })
 })
 

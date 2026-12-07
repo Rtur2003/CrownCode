@@ -197,7 +197,7 @@ export const ReportLog: React.FC<{ job: DoneJob }> = ({ job }) => {
     [F.duration, clock(info.duration * 1000)],
     ...(info.analysedSec && info.analysedSec < info.duration - 1 ? [[F.analysed, `${Math.round(info.analysedSec)} s`] as [string, string]] : []),
     ...(r.timeline ? [[F.scanned, clock(r.timeline.durationSec * 1000)] as [string, string]] : []),
-    [F.format, (info.format || '—').toUpperCase()],
+    [F.format, (info.format || '-').toUpperCase()],
     ...(info.sampleRate ? [[F.sampleRate, `${num(language, info.sampleRate / 1000, 1)} kHz`] as [string, string]] : []),
     ...(info.bitrate ? [[F.bitrate, `${info.bitrate} kbps`] as [string, string]] : []),
     ...(info.channels ? [[F.channels, info.channels === 1 ? 'Mono' : 'Stereo'] as [string, string]] : []),
@@ -325,7 +325,7 @@ const Votes: React.FC<{ votes: NonNullable<AnalysisResult['xai']>['modelVotes'];
               {missing
                 ? <span className={styles.small}>{V.unavailable}</span>
                 : <Bar value={v.probability} mid={v.name === best ? threshold : 0.5} tone={v.vote === 'ai' ? 'ai' : 'human'} />}
-              <span className={styles.mono}>{missing ? '—' : percent(language, v.probability)}</span>
+              <span className={styles.mono}>{missing ? '-' : percent(language, v.probability)}</span>
               <span className={styles.voteAuc}>{auc ? num(language, auc, 3) : ''}</span>
             </li>
           )
