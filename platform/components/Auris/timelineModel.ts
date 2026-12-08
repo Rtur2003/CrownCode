@@ -20,7 +20,7 @@ export const stamp = (sec: number) => {
   return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}` : `${m}:${String(s).padStart(2, '0')}`
 }
 
-export const rangeOf = (s: Pick<TimelineSegment, 'start' | 'end'>) => `${stamp(s.start)} – ${stamp(s.end)}`
+export const rangeOf = (s: Pick<TimelineSegment, 'start' | 'end'>) => `${stamp(s.start)}-${stamp(s.end)}`
 
 /** Left edge and width of a window as fractions of the scanned part. */
 export const place = (t: Timeline, s: TimelineSegment) => {

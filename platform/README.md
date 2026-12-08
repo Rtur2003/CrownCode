@@ -11,7 +11,7 @@ For the full project overview (AURIS model, dataset, backend), see the [root REA
 |---|---|
 | Framework | Next.js 14.2 (Pages Router), React 18.3 |
 | Language | TypeScript 5.7 (strict, `exactOptionalPropertyTypes`) |
-| Animation | [Motion 12](https://motion.dev) (formerly Framer Motion) — all continuous animations gated by `useReducedMotion` |
+| Animation | [Motion 12](https://motion.dev) (formerly Framer Motion). All continuous animations are gated by `useReducedMotion` |
 | Styling | CSS Modules + design tokens in [`styles/base/variables.css`](styles/base/variables.css) |
 | 3D | `@react-three/fiber` 8 + `@react-three/drei` 9 |
 | Icons | `lucide-react` |
@@ -57,7 +57,7 @@ platform/
 ├── context/            # LanguageContext, ToastContext
 ├── hooks/              # useFileAnalysis, useYouTubeAnalysis,
 │                       # useMicrophoneAnalysis (Web Audio API)
-├── locales/            # en.json, tr.json — keep in parity (see i18n:check)
+├── locales/            # en.json, tr.json, keep in parity (see i18n:check)
 ├── config/             # product-catalog.ts
 ├── public/             # Static assets (favicons, tarot, AURIS imagery)
 ├── __tests__/          # Jest smoke + unit tests
@@ -81,7 +81,7 @@ platform/
 
 - **i18n**: every user-visible string lives in `locales/en.json` + `locales/tr.json`. Run `npm run i18n:check` before shipping to confirm key parity.
 
-- **Styling**: component-scoped CSS Modules. Global tokens come from `styles/base/variables.css` — do not hardcode colors.
+- **Styling**: component-scoped CSS Modules. Global tokens come from `styles/base/variables.css`. Do not hardcode colors.
 
 - **Accessibility**: `aria-label` on interactive icons, keyboard handlers on `role="button"` divs, decorative images use `alt=""`, motion respects `prefers-reduced-motion`.
 

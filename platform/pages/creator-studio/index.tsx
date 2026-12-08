@@ -98,7 +98,7 @@ const CreatorStudioPage: NextPage = () => {
 
             <p className={world.privacy}>
               <strong>{cs.upcomingTitle}: {cs.features.generate.title}</strong>
-              {' — '}
+              <br />
               {cs.features.generate.description}
             </p>
           </div>
