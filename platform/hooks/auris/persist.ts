@@ -1,5 +1,5 @@
 /**
- * The last AURIS job in IndexedDB — audio included — so a reload or a
+ * The last AURIS job in IndexedDB, audio included, so a reload or a
  * return visit can bring back the report (with playback), or offer to
  * rerun a job the reload cut short. Every call degrades to a no-op when
  * IndexedDB is unavailable (private mode, old browsers, tests).

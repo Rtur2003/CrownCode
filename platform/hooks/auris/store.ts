@@ -15,9 +15,9 @@ import type { SignalReport } from '@/hooks/auris/signal'
 export type SourceKind = 'file' | 'mic' | 'url'
 
 /**
- * waking     – waiting for the Space to answer its health check
- * uploading  – request body on its way (real byte progress)
- * processing – body delivered; the server is running the models
+ * waking    , waiting for the Space to answer its health check
+ * uploading , request body on its way (real byte progress)
+ * processing, body delivered; the server is running the models
  */
 export type JobStage = 'waking' | 'uploading' | 'processing' | 'done' | 'error'
 

@@ -745,7 +745,7 @@ export function getDailyDestiny(): DailyDestiny {
     }
   }
 
-  // Yeni kader oluştur — each draw gets its own hashed seed (a distinct
+  // Yeni kader oluştur, each draw gets its own hashed seed (a distinct
   // string through seededRandom) rather than arithmetic on one shared
   // number, so card/category/tone/message are actually independent draws
   // instead of correlated outputs of a single linear seed.

@@ -75,7 +75,7 @@ const BackgroundFloatingCards = () => {
     return () => window.removeEventListener('resize', checkMobile)
   }, [])
 
-  // Generate card data once on mount — a fixed pool sized for the desktop
+  // Generate card data once on mount, a fixed pool sized for the desktop
   // (larger) count, with mobile hiding the extras via CSS/slice below,
   // so an in-session breakpoint cross never rerolls existing cards.
   const allCards = useMemo(() => {

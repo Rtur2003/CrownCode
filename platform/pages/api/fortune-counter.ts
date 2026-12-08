@@ -105,7 +105,7 @@ function getTurkeyHour(): number {
 
 // Deterministic hash so the same (date, hour) always produces the same
 // jitter value. Using Math.random() here meant a serverless cold start
-// mid-day (common — this store is in-memory and resets on every cold
+// mid-day (common, this store is in-memory and resets on every cold
 // start) recomputed a brand-new random baseline, so the "daily counter"
 // could visibly drop or jump on refresh instead of only ever growing.
 function seededJitter(seed: string, max: number): number {
@@ -117,7 +117,7 @@ function seededJitter(seed: string, max: number): number {
   return Math.abs(hash) % max
 }
 
-// Generate a realistic base count for the day — deterministic per
+// Generate a realistic base count for the day, deterministic per
 // (date, hour) so a cold-start restart never regresses the count.
 function getBaseCount(today: string): number {
   const turkeyHour = getTurkeyHour()

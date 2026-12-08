@@ -69,7 +69,7 @@ const CATEGORY_ICONS_SMALL: Record<FortuneCategory, React.ReactNode> = {
   spirit: <Sparkles size={12} />
 }
 
-// Kategori renkleri — sistemin altın/bronz paletiyle uyumlu, sıcak tonlar
+// Kategori renkleri, sistemin altın/bronz paletiyle uyumlu, sıcak tonlar
 const CATEGORY_COLORS: Record<FortuneCategory, string> = {
   love: '#c17767',
   career: '#c99347',
@@ -109,7 +109,7 @@ const triggerHaptic = (pattern: number | readonly number[]) => {
   }
 }
 
-// Celebration confetti effect — the library is only fetched on the first celebration.
+// Celebration confetti effect, the library is only fetched on the first celebration.
 const celebrateConfetti = async (isReversed = false) => {
   const { default: confetti } = await import('canvas-confetti')
   const duration = 3000
@@ -186,7 +186,7 @@ const CrownFortunePage: NextPage = () => {
   const [reverseMessage, setReverseMessage] = useState<FortuneMessage | null>(null)
   const [isFlipping, setIsFlipping] = useState(false)
 
-  // Daily counter state — disabled in static export unless explicitly enabled
+  // Daily counter state, disabled in static export unless explicitly enabled
   const counterEnabled = process.env.NEXT_PUBLIC_ENABLE_FORTUNE_COUNTER === 'true'
   const [dailyCount, setDailyCount] = useState<number>(0)
   const [counterAvailable, setCounterAvailable] = useState<boolean>(counterEnabled)
@@ -642,14 +642,14 @@ const CrownFortunePage: NextPage = () => {
           })
           return
         } catch {
-          // User cancelled or share failed — fall through to clipboard fallback
+          // User cancelled or share failed, fall through to clipboard fallback
         }
       }
       // Fallback: copy to clipboard when native share is unavailable
       try {
         await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`)
       } catch {
-        // Clipboard API unavailable — open Twitter as last resort
+        // Clipboard API unavailable, open Twitter as last resort
         window.open(
           `https://x.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`,
           '_blank',
@@ -753,7 +753,7 @@ const CrownFortunePage: NextPage = () => {
           </div>
           <div className={styles['fortune-container']}>
             {/* The reading depends on the visitor's clock and storage, so it
-                renders after mount — but the heading is static and belongs
+                renders after mount, but the heading is static and belongs
                 in the server HTML for search and a fast LCP. */}
             <header className={`${styles['fortune-header']} enter-rise`}>
               <h1 className={styles['fortune-title']}>{t.crownFortune.header.title}</h1>
