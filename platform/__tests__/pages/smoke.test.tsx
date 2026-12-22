@@ -307,6 +307,37 @@ describe('Page Smoke Tests', () => {
     })
   })
 
+  describe('APEI Page (/prompt-library)', () => {
+    it('shows what the script says about the chosen edits without the 3D scene', async () => {
+      const { fireEvent } = await import('@testing-library/react')
+      const ApeiPage = (await import('@/pages/prompt-library/index')).default
+      renderWithProviders(<ApeiPage />)
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('APEI')
+
+      const [first, ...rest] = screen.getAllByRole('switch')
+      expect(rest).toHaveLength(5)
+      const output = screen.getAllByRole('group').find(node => node.tagName === 'PRE')
+      expect(first).toHaveAttribute('aria-checked', 'true')
+      expect(output).toHaveTextContent(/HIGH .*ci\.yml:8/)
+
+      fireEvent.click(first)
+      expect(first).toHaveAttribute('aria-checked', 'false')
+      await waitFor(() => expect(output).not.toHaveTextContent(/HIGH|MEDIUM/))
+    })
+
+    it('finds a prompt for a task and writes the command for it', async () => {
+      const { fireEvent } = await import('@testing-library/react')
+      const { VERSION } = await import('@/data/apei-release')
+      const ApeiPage = (await import('@/pages/prompt-library/index')).default
+      const { container } = renderWithProviders(<ApeiPage />)
+      expect(container.textContent).toContain(VERSION)
+
+      fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'yavaş sorgu' } })
+      expect(screen.getByRole('link', { name: 'Database Optimization' })).toBeVisible()
+      expect(container.textContent).toContain('/apei:find-prompt yavaş sorgu')
+    })
+  })
+
   describe('FL-MCP Dashboard Page (/dashboard/fl-mcp)', () => {
     it('renders without crashing', async () => {
       const FlMcpDashboardPage = (await import('@/pages/dashboard/fl-mcp/index')).default
