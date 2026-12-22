@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { type CSSProperties } from 'react'
 import { Check, Copy } from 'lucide-react'
 import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import styles from '@/styles/components/command-block.module.css'
@@ -12,7 +12,10 @@ interface CommandBlockProps {
   copied: string
 }
 
-/** Commands to paste into a terminal, with one button that copies them all. Short words never break across lines. */
+/**
+ * Commands to paste into a terminal, with one button that copies them all.
+ * On a phone a long line wraps under itself, and short words stay whole.
+ */
 export const CommandBlock: React.FC<CommandBlockProps> = ({ lines, label, copy, copied }) => {
   const { copied: done, copyToClipboard } = useCopyToClipboard()
   return (
@@ -20,10 +23,9 @@ export const CommandBlock: React.FC<CommandBlockProps> = ({ lines, label, copy, 
       <pre className={styles.code} tabIndex={0} role="group" aria-label={label}>
         <code>
           {lines.map((line, index) => (
-            <React.Fragment key={line}>
-              {index > 0 && '\n'}
-              {line.split(/( )/).map((word, at) => (word.length > 24 ? word : <span key={at}>{word}</span>))}
-            </React.Fragment>
+            <span key={index} className={styles.line} style={{ '--indent': `${line.search(/\S/) + 2}ch` } as CSSProperties}>
+              {line.split(/( +)/).map((word, at) => (word.length > 24 || !word.trim() ? word : <span key={at} className={styles.word}>{word}</span>))}
+            </span>
           ))}
         </code>
       </pre>

@@ -24,7 +24,8 @@
   scrollbar-color: var(--line-strong) transparent;
 }
 .code code { font: inherit; }
-.code span { white-space: pre; }
+.line { display: block; }
+.word { white-space: pre; }
 .code:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 
 .copy {
@@ -46,7 +47,8 @@
 
 @media (max-width: 560px) {
   .block { padding: 10px 6px 10px 12px; }
-  .code { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .code { padding: 10px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .line { padding-left: var(--indent); text-indent: calc(-1 * var(--indent)); }
   .copy span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .copy { min-width: 44px; min-height: 44px; justify-content: center; }
 }

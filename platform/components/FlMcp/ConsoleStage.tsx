@@ -16,6 +16,7 @@ import { Groove } from './groove'
 import { toMidi } from './midi'
 import { INITIAL_SESSION, REQUEST_IDS, reduce, type RequestId, type Session } from './session'
 import { StepEditor, type EditorCopy } from './StepEditor'
+import show from '@/styles/components/showcase.module.css'
 import styles from '@/styles/pages/fl-mcp-stage.module.css'
 
 const ConsoleScene = dynamic(() => import('./ConsoleScene'), { ssr: false })
@@ -100,8 +101,8 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
   const onReady = useCallback(() => setReady(true), [])
 
   return (
-    <div className={styles.stage} data-ready={ready || undefined} data-flat={flat || undefined}>
-      <div ref={worldRef} className={styles.world} style={rect ? { '--reach': `${rect.y + rect.height * 1.4}px` } as CSSProperties : undefined} aria-hidden="true">
+    <div className={`${show.stage} ${styles.stage}`} data-ready={ready || undefined} data-flat={flat || undefined}>
+      <div ref={worldRef} className={show.world} style={rect ? { '--reach': `${rect.y + rect.height * 1.4}px` } as CSSProperties : undefined} aria-hidden="true">
         {late && !flat && (
           <ConsoleScene
             session={session} dispatch={dispatch} groove={groove} playing={playing} onPlay={toggle} labels={labels}
@@ -110,19 +111,19 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
         )}
       </div>
 
-      <div className={styles.layout}>
+      <div className={`${show.layout} ${styles.layout}`}>
         {children}
 
-        <div ref={slotRef} className={styles.slot}>
+        <div ref={slotRef} className={`${show.slot} ${styles.slot}`}>
           <picture>
             <source media="(max-width: 700px)" srcSet={`/images/fl-mcp/console-${language}-small.webp`} />
-            <img className={styles.poster} src={`/images/fl-mcp/console-${language}.webp`} alt={copy.posterAlt} width={1600} height={769} fetchPriority="high" />
+            <img className={show.poster} src={`/images/fl-mcp/console-${language}.webp`} alt={copy.posterAlt} width={1600} height={769} fetchPriority="high" />
           </picture>
         </div>
 
         <section className={styles.desk} aria-label={copy.label}>
-          <div className={styles.ask}>
-            <p className={styles.deskHead} id="console-ask">{copy.ask}</p>
+          <div>
+            <p className={show.deskHead} id="console-ask">{copy.ask}</p>
             <ul className={styles.requests} aria-labelledby="console-ask">
               {REQUEST_IDS.map(id => (
                 <li key={id}>
@@ -134,8 +135,8 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
             </ul>
           </div>
 
-          <div className={styles.calls}>
-            <p className={styles.deskHead} id="console-calls">{copy.calls}</p>
+          <div>
+            <p className={show.deskHead} id="console-calls">{copy.calls}</p>
             <ol className={styles.callList} aria-labelledby="console-calls">
               {last.calls.map(call => <li key={call} title={call}><Call text={call} /></li>)}
             </ol>
@@ -157,7 +158,7 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
           </div>
 
           <StepEditor session={session} dispatch={dispatch} copy={copy} onFocusStep={setFocus} />
-          <p className={styles.note}>{copy.note}</p>
+          <p className={`${show.note} ${styles.note}`}>{copy.note}</p>
         </section>
       </div>
     </div>
