@@ -71,11 +71,17 @@ export default defineConfig([
     rules: { 'react-hooks/purity': 'off' },
   },
 
-  // Atlas ve AURIS WebGL sahneleri: R3F'de shader uniform'lari ve Three nesneleri
+  // Atlas, AURIS, FL-MCP ve APEI WebGL sahneleri: R3F'de shader uniform'lari ve Three nesneleri
   // useFrame icinde kasitli olarak mutasyona ugrar (her karede React render'i
   // tetiklememenin standart yolu).
   {
-    files: ['components/Home/Atlas/AtlasScene.tsx', 'components/Auris/AurisWorld.tsx'],
+    files: [
+      'components/Home/Atlas/AtlasScene.tsx',
+      'components/Auris/AurisWorld.tsx',
+      'components/Scene3D/studio.ts',
+      'components/FlMcp/ConsoleScene.tsx',
+      'components/Apei/PressScene.tsx',
+    ],
     rules: { 'react-hooks/immutability': 'off' },
   },
 
