@@ -255,6 +255,9 @@ jobs:
         with:
           name: lighthouse-results
           path: ${{ steps.lhci.outputs.resultsPath || '.lighthouseci' }}
+          # .lighthouseci is a dot-directory, and upload-artifact v4 skips
+          # hidden files unless told otherwise.
+          include-hidden-files: true
           if-no-files-found: ignore
 
   # Deploy to production (server-mode via Netlify CLI)
