@@ -204,18 +204,18 @@
         ]
       },
       "flMcp": {
-        "title": "FL-MCP: FL Studio İçin Yerel MCP Sunucusu ve Studio",
-        "description": "MIT lisanslı FL Studio MCP sunucusu (v0.3.0) ve sıfır kurulumlu FL-MCP Studio masaüstü uygulaması. FL Studio 2025 v25.2.5 [build 5319] ile canlı doğrulandı, 894 çevrimdışı test, 14 düz-şemalı araç (~4k token), gerçek dB/Hz eklenti kontrolü ve BS.1770-4 LUFS mastering sunar.",
-        "showroomDescription": "FL Studio 2025 (v0.3.0) için gerçek dB/Hz eklenti kontrolü ve BS.1770 ölçümü sunan yerel MCP sunucusu.",
-        "status": "Canlı Doğrulandı · v0.3.0",
-        "stats": "Masaüstü · v0.3.0 · FL Studio 2025",
+        "title": "FL-MCP: FL Studio MCP sunucusu",
+        "description": "FL Studio için ücretsiz, açık kaynak MCP sunucusu. Claude, Cursor veya başka bir MCP istemcisinden beat, miks ya da master iste; taslağı uygula veya geri al.",
+        "showroomDescription": "Claude, Cursor ve diğer yapay zekâ uygulamaları FL Studio'da çalışır; her değişiklik önce taslakta görünür.",
+        "status": "Sürüm 0.7.0",
+        "stats": "Ücretsiz, MIT lisanslı",
         "features": [
-          "14 Düz-Şemalı Araç (~4k token)",
-          "FL-MCP Studio Masaüstü",
-          "Canlı Doğrulandı: FL Studio 2025",
-          "894 Çevrimdışı Otomatik Test"
+          "FL Studio için 14 araç",
+          "Taslak ve geri alma",
+          "18 kılavuz",
+          "FL Studio 2025'te canlı test edildi"
         ],
-        "heading": "FL Studio 2025 MCP Köprüsü"
+        "heading": "Claude veya Cursor'ı FL Studio'ya bağla"
       },
       "kognita": {
         "title": "Kognita",
@@ -1662,289 +1662,377 @@
   },
   "flMcpPage": {
     "meta": {
-      "title": "FL-MCP v0.3.0: FL Studio MCP ve Studio",
-      "description": "MIT lisanslı FL Studio MCP sunucusu ve FL-MCP Studio: 14 araç, gerçek dB/Hz kontrolü, BS.1770-4 LUFS ölçümü ve doğrudan .flp/.fst proje yazımı.",
-      "keywords": "FL Studio MCP, FL-MCP v0.3.0, FL-MCP Studio, Claude Desktop FL Studio, Claude Code eklentisi, loopMIDI, IAC Driver, BS.1770 LUFS, .flp yazımı"
+      "title": "FL-MCP: Claude için FL Studio MCP Sunucusu",
+      "description": "FL Studio için ücretsiz, açık kaynak MCP sunucusu. Claude, Cursor veya başka bir MCP istemcisinden beat, miks ya da master iste; taslağı gör, uygula veya geri al."
     },
-    "hero": {
-      "badge": "FL-MCP v0.3.0 · MIT Lisansı · Yerel Öncelikli",
-      "title": "MCP Üzerinden FL Studio 2025 Mühendisliği",
-      "subtitle": "14 düz-şemalı araç (~4k token) ve sıfır terminal kurulumlu FL-MCP Studio. Gerçek dB/Hz ayarı, BS.1770 LUFS ölçümü ve doğrudan .flp üretimi.",
-      "getStarted": "İndir ve Kur",
-      "viewDocs": "Teknik Doküman ve SSS",
-      "liveDemoBadge": "Canlı Doğrulandı: FL Studio 2025 v25.2.5 [build 5319] · API 40 · 17 derin kontrol · 894 çevrimdışı test",
-      "modals": {
-        "downloadTitle": "FL-MCP v0.3.0 ve Studio İndir",
-        "downloadSubtitle": "Windows, macOS ve Linux için ücretsiz, MIT lisanslı ve tamamen yerel paketler.",
-        "platformLabel": "Paket veya eklenti türünü seçin",
-        "downloadButton": "Ücretsiz İndirmeye Geç (Releases)",
-        "supportTitle": "Gönüllü Açık Kaynak Sponsorluğu",
-        "supportBody": "FL-MCP ve FL-MCP Studio zorunlu ödeme duvarı olmadan %100 ücretsizdir. Stüdyo iş akışınıza değer kattıysa geliştirme sürecine gönüllü destek bırakabilirsiniz.",
-        "supportButton": "GitHub Sponsors ile Sponsor Ol",
-        "supportNote": "FL-MCP için ücretli plan veya ödeme duvarı yoktur; geliştirmeye gönüllü destek vermek isterseniz yalnızca harici GitHub Sponsors üzerinden sponsor olabilirsiniz.",
-        "docsTitle": "Mimari, Gizlilik Sınırı ve SSS",
-        "docsSubtitle": "Scripting API 40, gizli render döngüsü, yerel veri sınırı ve sıkça sorulan soruların teknik detayı.",
-        "tabArchitecture": "5 Katmanlı Mimari",
-        "tabLicense": "Lisans ve Gizlilik",
-        "tabFaq": "Sıkça Sorulanlar",
-        "close": "Kapat"
-      }
+    "stage": {
+      "line": "Değişikliği önce sana gösteren FL Studio MCP sunucusu",
+      "lead": "Claude, Cursor ya da başka bir MCP istemcisinden beat, miks veya master iste. Değişiklikler sen uygulayana kadar taslakta bekler; geri alınca projeden çıkar.",
+      "setup": "Kurulum",
+      "source": "GitHub'da kaynak kod",
+      "facts": "Sürüm {version}, ücretsiz ve açık kaynak"
     },
-    "verification": {
-      "title": "Doğrulama ve Platform Desteği",
-      "subtitle": "Windows 11 üzerinde gerçek FL Studio 2025 ile canlı test edildi ve 894 çevrimdışı otomatik test ile doğrulandı.",
-      "liveLabel": "Canlı DAW Hedefi",
-      "liveValue": "FL Studio 2025 v25.2.5",
-      "liveDetail": "Producer Edition build 5319, Scripting API 40 (fl-mcp selftest --deep 17 derin kontrolü geçti)",
-      "offlineLabel": "Otomatik Test Paketi",
-      "offlineValue": "894 Başarılı Test",
-      "offlineDetail": "Resmi fl-studio-api-stubs, loopback MIDI köprüsü, .flp ikili ayrıştırıcı/yazıcı, BS.1770-4 ses, HTTP/SSE, Masaüstü",
-      "platformsLabel": "İşletim Sistemi ve Köprü",
-      "platformsValue": "Win · macOS · Linux",
-      "platformsDetail": "Windows x86_64 ve ARM64 (loopMIDI), macOS arm64 ve x86_64 (IAC Driver), Linux (Wine yol çözümü)",
-      "clientsLabel": "İstemciler ve Protokol",
-      "clientsValue": "8 İstemci · 3 Mod",
-      "clientsDetail": "Claude Desktop (.mcpb), Claude Code eklentisi, Cursor, VS Code, Windsurf, Gemini, Antigravity, Codex · stdio, HTTP :8765, SSE"
-    },
-    "install": {
-      "title": "İki Kurulum Yolu",
-      "subtitle": "Terminal açmadan FL-MCP Studio grafik uygulamasını kullanın ya da IDE ve CLI istemcinizi tek komutla bağlayın.",
-      "studioTitle": "FL-MCP Studio (Masaüstü Uygulaması · v0.3.0)",
-      "studioBadge": "Python Kurulumu Gerektirmez",
-      "studioDesc": "Bağımsız paketler (fl-mcp-studio-<ver>-<os>-<arch>.zip veya .tar.gz) ve koyu nötr grafit (#141518) donanım DAW arayüzü.",
-      "studioFeatures": [
-        "Tek tıkla FL Studio denetleyici betiği kurulumu ve tek tıkla tüm AI istemcilerini bağlama",
-        "Canlı DAW Transport, BPM ayarı, kalibreli dB mikser şeritleri, Mute, Solo ve FX bilgisi",
-        "Tıklanabilir 16 adımlı FL Step Sequencer, Piano Roll önizleme, akor kuyruklama ve 12 tür motoru",
-        "Arka plan HTTP/SSE daemon kontrolü ile canlı MIDI TX/RX ve MCP trafik izleyici"
-      ],
-      "studioDownloadCta": "GitHub Releases Paketini Al",
-      "studioPackageNote": "Paketler: fl-mcp-studio-0.3.0-win-x64.zip, macos-arm64.tar.gz, linux-x64.tar.gz",
-      "cliTitle": "Eklenti, .mcpb ve Terminal Akışı",
-      "cliBadge": "~4k Şema Token Bütçesi",
-      "cliDesc": "Kullandığınız MCP istemcisinin tek komutunu kopyalayın ya da fl-mcp selftest --deep ile loopback portlarını doğrulayın.",
-      "copyButton": "Kopyala",
-      "copiedButton": "Kopyalandı"
-    },
-    "features": {
-      "title": "Play/Stop Ötesinde Stüdyo Mühendisliği",
-      "subtitle": "$ref, anyOf ve title şişkinliği içermeyen yalın JSON şemaları sayesinde küçük ve yerel modellerde bile şema hatası vermez.",
-      "tools": {
-        "title": "14 Düz-Şemalı Araç + İsteğe Bağlı fl_desk",
-        "description": "Yaklaşık 4k token şema bütçesi içinde kararlı araç seçimi ve doğrudan DAW üretimi için tasarlandı.",
-        "schemaNote": "Protokoller: stdio · Streamable-HTTP (http://127.0.0.1:8765/mcp) · SSE (/sse)",
-        "items": [
-          {
-            "name": "fl_param",
-            "role": "Gerçek Birimli Parametre ve I/O",
-            "detail": "Stok ve üçüncü parti tüm eklenti parametrelerini adıyla bulur, gerçek birimlerle (real=\"-18 dB\", settings=\"Threshold=-18 dB, Ratio=4:1\") değiştirir, view=\"io\" ile FX slot/yönlendirme/yan-zincir çıkışlarını okur ve preset yükler."
-          },
-          {
-            "name": "fl_produce",
-            "role": "12 Türlü Tohumlu Aranjör",
-            "detail": "12 müzik türünde seed'li (tekrarlanabilir) aranjman üretir; Channel Rack'e, çok kanallı MIDI'ye veya .fst preset ile .sf2 SoundFont ekleyerek doğrudan .flp proje dosyasına yazar."
-          },
-          {
-            "name": "fl_audio & fl_mix",
-            "role": "BS.1770 Ölçüm ve Gizli Mastering",
-            "detail": "ITU-R BS.1770-4 ve EBU 3342 standardında LUFS-I, True Peak (dBTP), LRA, Crest, stereo korelasyon ve 7 bant spektrum ölçer. Rol hedeflerine göre mikser faderlarını dengeler ve FL64.exe /R ile odak çalmayan gizli masaüstü renderında hedef LUFS'a master eder."
-          },
-          {
-            "name": "fl_notes",
-            "role": "Piano Roll ve Önizleme Kuyruğu",
-            "detail": "İsimli akor dizilerini (Am7@0:4, Fmaj7@4:4) Piano Roll'a kuyruklar, gerçek zamanlı preview=true ön dinleme sunar ve normalize float ile MIDI velocity girişini kabul eder."
-          },
-          {
-            "name": "fl_library",
-            "role": "Akustik Örnek ve Kit Seçici",
-            "detail": "Örnek paketlerini parlaklık, decay sönümlenmesi ve sub ağırlığına göre sıralar; kanal rafına yüklemeden önce seçilen müzik türüne uygun davul kitini önerir."
-          },
-          {
-            "name": "fl_desk (isteğe bağlı)",
-            "role": "Stealth / Polite Arayüz Otomasyonu",
-            "detail": "Scripting API sınırlarını aşan işlemler için kullanıcı onayıyla açılır. stealth modunda odak çalmadan PrintWindow + PostMessageW kullanır; polite modunda boşta kalmayı bekler; (0,0) fare acil durdurması ile korunur."
-          }
-        ]
+    "console": {
+      "label": "Konsol demosu",
+      "posterAlt": "Pirinç çerçeveli, ahşap yanaklı koyu renk bir step sequencer. Turuncu pedler projedeki ritmi, soluk mavi pedler taslakta bekleyen değişiklikleri gösteriyor.",
+      "ask": "Bir şey iste",
+      "requests": {
+        "trap": "Trap yap, half-time, 142 BPM",
+        "hicaz": "Re hicaz oriental trap'e çevir",
+        "house": "126 BPM house ritmine dön",
+        "duck": "Kick vurunca bas kısılsın",
+        "hats": "Hi-hat fazla yüksek"
       },
-      "genreEngine": {
-        "title": "12 Türlü Tohumlu Prodüksiyon Motoru",
-        "description": "Belirlenmiş tohum (seed) değeriyle tekrarlanabilir davul yürüyüşleri, bas hatları, akor seslendirmeleri ve .flp/.fst/.sf2 şablonları üretir.",
-        "items": [
-          "House (124-128 BPM, four-on-the-floor kick, offbeat açık hi-hat)",
-          "Techno (130-136 BPM, rumble sub alt bas, hipnotik synth sekansları)",
-          "Trance (136-140 BPM, yuvarlanan offbeat bas, supersaw akor yürüyüşleri)",
-          "DnB (172-176 BPM, Reese bas katmanı, senkoplu breakbeat hayalet vuruşları)",
-          "Dubstep (140-150 BPM yarım zamanlı, ağır sub katmanı, sert trampet darbeleri)",
-          "Trap (138-146 BPM, perde kaymalı 808 glide baslar, 32lik hi-hat ruloları)",
-          "Oriental Trap / Hicaz (135-142 BPM, Hicaz makamsal gam, darbuka/bendir ritim cebi)",
-          "Boom Bap (86-94 BPM, swingli kuantizesiz davullar, 7li caz akor kesimleri)",
-          "Lo-Fi (76-88 BPM, sıcak Rhodes yürüyüşleri, yumuşatılmış üst frekans bandı)",
-          "Pop (100-124 BPM, sıkı nakarat kurgusu, vokal odaklı orta frekans temizliği)",
-          "Synthwave (102-116 BPM, gated reverb trampet, analog oktav testere bas)",
-          "Reggaeton (88-96 BPM, klasik dembow senkopu, sıkı mono sub ağırlığı)"
-        ]
+      "calls": "Modelin yaptığı çağrılar",
+      "status": {
+        "idle": "Bekleyen bir şey yok.",
+        "staged": "Taslakta bekliyor. Projede henüz bir şey değişmedi.",
+        "applied": "Uygulandı. Önceki hali kontrol noktası olarak duruyor.",
+        "discarded": "Taslak silindi. Proje olduğu gibi kaldı.",
+        "rolledBack": "Kontrol noktasına geri dönüldü.",
+        "byHand": "Bunu elle değiştirdin. Sıradaki `fl_status` modele haber verir."
       },
-      "pluginSolver": {
-        "title": "Gerçek Birimlerle Eklenti Parametre Çözücü",
-        "description": "Soyut sıfır ile bir arası kaydırıcılar yerine parametre adına göre desibel, hertz, oran ve milisaniye hesaplar.",
-        "items": [
-          "FabFilter Pro-Q 3 ve Pro-C 2 (Hz cinsinden kesim frekansı, Q faktörü, threshold=-18 dB ve ratio=4:1)",
-          "Xfer Serum ve Vital (Wavetable konumu, filtre kesimi Hz, unison detune yayılımı)",
-          "Image-Line FLEX ve Sytrus (Preset yükleme, makro artikülasyonu, FM derinliği)",
-          "iZotope Ozone 11 (dBTP cinsinden maksimizer tavanı ve çok bantlı dinamik hedefler)",
-          "Fruity Parametric EQ 2 ve Limiter (HPF kesimleri, send/insert yönlendirmesi, atak ve bırakma ms)"
-        ]
+      "play": "Çal",
+      "stop": "Durdur",
+      "draft": "Taslak",
+      "apply": "Uygula",
+      "discard": "Vazgeç",
+      "rollback": "Geri al",
+      "midi": "Ritmi MIDI olarak kaydet",
+      "note": "Bu konsol tarayıcında çalışır. Çağrılar FL-MCP'nin yaptığı çağrılardır; ses ise FL Studio'dan gelmez, burada üretilir.",
+      "rows": {
+        "kick": "Kick",
+        "clap": "Clap",
+        "hat": "Hi-hat",
+        "bass": "Bas"
       },
-      "audioAnalysis": {
-        "title": "Kapalı Çevrim Ses Analizi ve Kazanç Kademelendirme",
-        "description": "Her miks kararı ITU-R BS.1770-4 ve EBU 3342 ölçümleriyle nicel olarak doğrulanır.",
-        "items": [
-          "Entegre Ses Yüksekliği ve LRA (ITU-R BS.1770-4 LUFS-I ve EBU 3342 dinamik aralığı)",
-          "True Peak ve Crest Faktörü (4x örnekleme üstü dBTP tavanı ve transient vuruş ölçümü)",
-          "7 Bant Spektral Denge ve Stereo Korelasyon (Sub, warmth, low-mid, mid, presence, brilliance, air)",
-          "Gizli Paralel Render Döngüsü (FL64.exe /R izole masaüstünde çalışarak hedef LUFS değerine master eder)"
-        ]
-      },
-      "flIntegration": {
-        "title": "FL Studio 2025 Köprüsü ve İstemci Ekosistemi",
-        "description": "loopMIDI, IAC Driver veya Wine yol çözücüsü ile bağlanın ve tüm MIDI akışını canlı izleyin.",
-        "items": [
-          "Claude Code Yerel Eklentisi (/plugin marketplace add Rtur2003/FL-MCP ile 5 beceri ve mix-engineer alt ajanı)",
-          "Claude Desktop (.mcpb paketi) ile Cursor, VS Code, Windsurf, Gemini CLI, Antigravity ve Codex CLI için tek tıkla kurulum",
-          "Çift Yönlü MIDI Loopback ve Scripting API 40 (Transport, Mikser insert faderları, yönlendirme ve FX slot view=\"io\")",
-          "Streamable-HTTP ve SSE Daemon (Ortak IDE akışları için kalıcı yerel 127.0.0.1:8765 sunucusu)"
-        ]
-      }
+      "master": "Master",
+      "tempo": "Tempo",
+      "live": "projede",
+      "waiting": "taslak, bekliyor",
+      "playing": "çalıyor",
+      "editor": "Adım düzenleyici",
+      "editorHint": "Ok tuşları adımlar arasında gezer, boşluk tuşu adımı açıp kapatır.",
+      "step": "{row}, {step}. adım",
+      "stepWaiting": "taslakta değişiyor",
+      "level": "{row} seviyesi"
     },
-    "transparency": {
-      "title": "Mimari Şeffaflık",
-      "subtitle": "FL Studio Scripting API nereye kadar izin verir, ötesini odağı bozmadan hangi 5 mühendislik katmanıyla çözüyoruz.",
-      "intro": "Image-Line'ın resmi Python Scripting API'si güvenlik ve mimari gereği çevrimdışı ses dışa aktarımını, doğrudan ikili .flp/.fst okumasını ve bazı üçüncü parti eklenti pencerelerini engeller. Gerçek dışı vaatler vermek yerine her işlemi en hafif ve deterministik katmana ayırdık.",
-      "ladderTitle": "5 Katmanlı Çözüm Merdiveni",
-      "layers": [
+    "recording": {
+      "heading": "Aynısı FL Studio'nun içinde",
+      "text": "FL Studio 2025'te gerçek bir oturum. Son adımdaki sayılar FL-MCP'nin kendi raporundan.",
+      "videoLabel": "FL-MCP'nin FL Studio 2025 içinde çalıştığı ekran kaydı",
+      "videoName": "FL-MCP bir FL Studio projesini düzenliyor ve hepsini geri alıyor",
+      "chapters": [
         {
-          "layer": "1. API (FL Scripting API 40)",
-          "scope": "Transport, BPM, Mikser kanalları, FX yönlendirme view=\"io\", VST parametreleri",
-          "how": "Windows loopMIDI, macOS IAC Driver veya Linux Wine üzerinden deterministik fl_param birim dönüşümlü çift yönlü MIDI CC + SysEx köprüsü.",
-          "boundary": "Birincil hızlı yol. Resmi API çevrimdışı WAV renderı alamaz ve doğrudan ham ikili .flp dosyası yazamaz."
+          "name": "Kontrol noktası",
+          "text": "Hiçbir şey değişmeden önce bu an işaretlenir."
         },
         {
-          "layer": "2. Arayüz Kuyruğu ve Önizleme (fl_notes)",
-          "scope": "İsimli akorlar (Am7@0:4, Fmaj7@4:4), Piano Roll kuyruklama ve preview=true",
-          "how": "Piano Roll komut yardımcılarını ve canlı çalma önizlemesini normalize float (0-1) veya MIDI velocity toleransıyla birleştirir.",
-          "boundary": "FL-MCP Studio'daki tek tıkla kurulum veya betik klasörü üzerinden denetleyici portunun bir kez bağlanmasını gerektirir."
+          "name": "Davul ritmi",
+          "text": "Dört `fl_steps` çağrısı Channel Rack'i doldurur."
         },
         {
-          "layer": "3. Dosya Ayrıştırıcı ve Yazıcı (.flp / .fst / .sf2)",
-          "scope": "Eksiksiz proje üretimi (fl_produce) ve akustik örnek kütüphanesi sıralama (fl_library)",
-          "how": "İkili .flp yapılarını okuyup yazar, .fst preset ve .sf2 SoundFont enjeksiyonu yapar ve örnek klasörlerini parlaklık/decay/sub ağırlığına göre indeksler.",
-          "boundary": "O an açık olan oturumun çalmasını bölmeden disk üzerinde temiz veya şablon üstü .flp projeleri oluşturur."
+          "name": "Mikser",
+          "text": "Beş kanal ad, renk ve seviye alır."
         },
         {
-          "layer": "4. Gizli Masaüstü Renderı (FL64.exe /R)",
-          "scope": "Kapalı çevrim BS.1770-4 / EBU 3342 mastering ve nesnel miks doğrulama",
-          "how": "FL64.exe /R komut satırı renderlarını izole gizli bir Windows masaüstünde paralel çalıştırır; odak çalmadan iterative limiter kazancını hedef LUFS'a yakınsatır.",
-          "boundary": "Paralel gizli masaüstü renderı Windows FL64.exe gerektirir; macOS ve Linux ortamlarında canlı API, .flp üretimi ve fl_audio ölçümü tam çalışır."
+          "name": "Çalma",
+          "text": "Ritim FL Studio'da çalar."
         },
         {
-          "layer": "5. İsteğe Bağlı Masaüstü Otomasyonu (fl_desk)",
-          "scope": "API dışındaki eklenti düğmeleri, dışa aktarma menüleri ve özel diyaloglar",
-          "how": "Varsayılan olarak kapalıdır. stealth modunda odak çalmadan PrintWindow ile okur ve PostMessageW ile tıklar; polite modunda kullanıcı boşta kalana kadar bekleyip odağı geri verir.",
-          "boundary": "Yalnızca kullanıcı açıkça açtığında etkinleşir; imleci ekranın sol üst (0,0) köşesine götürmek otomasyonu anında durdurur."
+          "name": "Geri alma",
+          "text": "Tek çağrı: 10 geri alma adımı ve 29 değer 156 ms'de yerine döner."
         }
       ]
     },
-    "commerceNotice": {
-      "title": "Lisans ve Veri Gizliliği Modeli",
-      "subtitle": "FL-MCP ve FL-MCP Studio tamamen ücretsiz ve MIT açık kaynak lisanslıdır; ticari ödeme planı bulunmaz.",
-      "openSourceTitle": "MIT Açık Kaynak Sürümü (v0.3.0): Kredisiz ve Sınırsız",
-      "openSourceBody": "GitHub üzerinden Rtur2003/FL-MCP deposundan kurulan sürümler MIT lisanslıdır; kredi sayacı, ücretli paket veya lisans zorunluluğu içermez.",
-      "localBoundaryTitle": "Tamamen Yerel ve Ödeme Duvarısız Çekirdek",
-      "localBoundaryBody": "DAW bağlantısı, transport, mikser faderları, fl_param gerçek birimli eklenti kontrolü, fl_produce aranjör, fl_audio BS.1770 ses ölçümü, fl_library tarama ve fl_desk otomasyonu bütünüyle yerel ve ücretsiz çalışır. Proje (.flp), ses ve nota verileri sunucuya gönderilmez.",
-      "commercialNote": "Ücretli abonelik veya ticari ödeme sistemi yoktur; geliştirmeyi desteklemek isteyenler GitHub Sponsors üzerinden gönüllü katkı sağlayabilir."
-    },
-    "pricing": {
-      "title": "Şeffaf Prodüksiyon Paketleri",
-      "subtitle": "Bağlantı, transport, mikser faderları, eklenti parametreleri ve ses ölçümü sıfır kredi harcar ve yerel çalışır. Kredi yalnızca üretici komutlara uygulanır.",
-      "monthly": "Aylık Abonelik",
-      "topup": "Süresiz Ek Kredi",
-      "free": {
-        "name": "Topluluk Paketi",
-        "price": "$0",
-        "period": "Sonsuza Kadar Ücretsiz",
-        "description": "Tam yerel DAW kontrolü, fl_param ve BS.1770 LUFS ses analizi için hesap gerekmez.",
-        "features": [
-          "Sonsuza kadar ücretsiz yerel çekirdek (Transport, Mikser, fl_param, fl_notes, fl_audio)",
-          "14 düz-şemalı araç ve isteğe bağlı fl_desk",
-          "Win, macOS ve Linux için FL-MCP Studio masaüstü uygulaması",
-          "GitHub topluluk desteği"
-        ],
-        "cta": "Kasayı Aç"
-      },
-      "pro": {
-        "name": "Pro Producer",
-        "price": "$19",
-        "period": "/ ay",
-        "badge": "Aktif Prodüktörler",
-        "description": "Düzenli proje üreten ve kapalı çevrim miks dengeleme kullanan beatmakerlar için.",
-        "features": [
-          "Aylık 300 üretim kredisi (fl_produce plan/flp, fl_mix balance)",
-          "Aynı anda 2 cihaz koltuğu",
-          "Tüm yerel DAW kontrolü, parametre çözümü ve ölçüm araçları sınırsız",
-          "Öncelikli eklenti profili ve issue desteği"
-        ],
-        "cta": "Pro Producer Edin"
-      },
-      "studio": {
-        "name": "Studio Edition",
-        "price": "$49",
-        "period": "/ ay",
-        "description": "Birden fazla stüdyo iş istasyonuyla çalışan ticari stüdyolar ve miks ekipleri için.",
-        "features": [
-          "Aylık 1200 üretim kredisi",
-          "Aynı anda 5 cihaz koltuğu",
-          "Tüm Pro özellikleri ve çoklu koltuk yönetimi",
-          "Doğrudan mühendislik desteği"
-        ],
-        "cta": "Studio Edition Edin"
-      },
-      "pack100": {
-        "name": "100 Kredilik Ek Paket",
-        "price": "$10",
-        "period": "Tek Seferlik",
-        "description": "Süresi dolmayan ve mevcut aboneliğin üzerine eklenen ek üretim kredisi.",
-        "cta": "100 Kredi Ekle"
-      }
-    },
-    "faq": {
-      "title": "Sıkça Sorulan Sorular",
-      "subtitle": "Canlı doğrulama, platform desteği, veri gizliliği ve Scripting API sınırları hakkında mühendislik yanıtları.",
+    "control": {
+      "heading": "Projede son söz sende",
       "items": [
         {
-          "q": "FL-MCP gerçekten canlı FL Studio üzerinde test edildi mi yoksa sadece mock mu?",
-          "a": "Her ikisi de doğrulandı. Windows 11 üzerinde gerçek FL Studio 2025 (Producer Edition v25.2.5 [build 5319], Scripting API 40) ile fl-mcp selftest --deep paketindeki 17 derin kontrolün tamamı canlı geçti. Ayrıca resmi fl-studio-api-stubs, loopback MIDI, .flp ikili ayrıştırıcı/yazıcı, BS.1770-4 ölçümü, HTTP/SSE ve masaüstü uygulamasını kapsayan 894 çevrimdışı test geçmektedir."
+          "name": "Taslak",
+          "text": "Taslak kipinde her değişiklik bekletilir. Sırayı oku, istemediğini çıkar, kalanı tek kontrol noktasıyla uygula."
         },
         {
-          "q": "Kullanmak için Python bilmem veya terminal açmam gerekir mi?",
-          "a": "Hayır. v0.3.0 ile gelen FL-MCP Studio masaüstü uygulaması Windows, macOS ve Linux için sıfır Python gerektiren tek dosya arşivleri sunar. Uygulama içinden tek tıkla FL Studio betiğini kurabilir, tüm yapay zekâ istemcilerini bağlayabilir, Step Sequencer ile ritim yazabilir ve canlı MIDI trafiğini izleyebilirsiniz."
+          "name": "Geri alma",
+          "text": "FL Studio'nun kendi geri alma özelliğinin atladığı adları, renkleri, mute'ları, step ritimlerini ve mikser EQ bantlarını da eski haline getirir."
         },
         {
-          "q": "Neden 14 düz-şemalı araç ve yaklaşık 4k token sınırı öne çıkarılıyor?",
-          "a": "Çok sayıda MCP sunucusu $ref, anyOf ve title alanlarıyla karmaşık şemalar üretir; bu da hem context penceresini şişirir hem küçük veya yerel modellerde parametre çağırmayı bozar. 14 düz-şemalı aracı 4k token civarında tutmak her modelde kararlı parametre eşlemesi sağlar."
+          "name": "Senin değişikliklerin",
+          "text": "FL-MCP kendi değişikliğini seninkinden ayırır. Bir fader'ı elle oynatırsan sıradaki durum bilgisi hangi kanalın yeniden okunacağını söyler."
         },
         {
-          "q": "Gizli render veya fl_desk çalışırken pencere odağımı çalar mı?",
-          "a": "Hayır. Mastering için alınan FL64.exe /R renderları ayrı bir gizli Windows masaüstünde paralel çalıştığından çalışan pencerenizin odağı bozulmaz. fl_desk ise varsayılan olarak kapalıdır; etkinleştirildiğinde stealth modu PrintWindow ve PostMessageW ile odak çalmadan çalışır ve fareyi ekranın (0,0) köşesine götürmek otomasyonu anında keser."
-        },
-        {
-          "q": "v0.3.0 sürümünde hangi işletim sistemleri ve AI istemcileri destekleniyor?",
-          "a": "İşletim sistemleri: Windows x86_64 ve ARM64 (loopMIDI), macOS Apple Silicon arm64 ve Intel x86_64 (IAC Driver), Linux x86_64 ve ARM64 (Wine yol çözücü). İstemciler: Claude Desktop (.mcpb), Claude Code eklentisi (/plugin marketplace add Rtur2003/FL-MCP), Cursor, VS Code, Windsurf, Gemini CLI, Antigravity ve Codex CLI; stdio, Streamable-HTTP (:8765/mcp) ve SSE (/sse) protokolleriyle."
-        },
-        {
-          "q": "Ses dosyalarım, stemlerim veya .flp projelerim buluta gönderilir mi?",
-          "a": "Asla. Tüm BS.1770-4 ses ölçümü, .flp proje yazımı, MIDI loopback iletişimi ve örnek kütüphanesi analizi yüzde yüz yerel olarak cihazınızda çalışır. GitHub açık kaynak sürümü hiçbir harici sunucuyla iletişim kurmaz."
+          "name": "Ölçülen sonuç",
+          "text": "Mikste yapılan her değişiklik ölçümüyle döner: bant kaç dB indi, bas ne kadar kısılıyor, tepe seviyeleri nereye oturdu."
         }
       ]
+    },
+    "tools": {
+      "heading": "14 araç, bir de sen açana kadar kapalı duran biri",
+      "text": "Listenin tamamı bir modele yaklaşık 4.000 token tutar. Şemaları düzdür, bu yüzden küçük yerel modeller de kullanabilir.",
+      "groups": [
+        {
+          "name": "Yazma",
+          "tools": [
+            {
+              "id": "fl_produce",
+              "text": "12 türde parça planlar ve kurar, bir loop'u bölümlere yayar, `.flp` projesi yazar, açık projedeki playlist kliplerini ve otomasyonu düzenler."
+            },
+            {
+              "id": "fl_steps",
+              "text": "Her adım için ayrı velocity ve swing ile step sequencer ritimleri."
+            },
+            {
+              "id": "fl_notes",
+              "text": "Piano roll notaları ve akorlar; humanize, gama oturtma ve ratchet gibi dönüşümler."
+            }
+          ]
+        },
+        {
+          "name": "Miks ve dinleme",
+          "tools": [
+            {
+              "id": "fl_mix",
+              "text": "Çalanı dinler, sorunları önem sırasına koyar, hedef seviyeye dengeler, bus ve sidechain kurar."
+            },
+            {
+              "id": "fl_audio",
+              "text": "Loudness, render, stem ayırma, notaya dökme, maskeleme, referans karşılaştırma, mastering ve loop kesme."
+            },
+            {
+              "id": "fl_param",
+              "text": "Her eklentiyi kendi ekranındaki birimle ayarlar: `Threshold=-18 dB`, `Ratio=4:1`."
+            },
+            {
+              "id": "fl_set",
+              "text": "Ad, renk, seviye, pan, mute, solo, stereo genişlik ve yönlendirme."
+            }
+          ]
+        },
+        {
+          "name": "Bilgi alma",
+          "tools": [
+            {
+              "id": "fl_status",
+              "text": "Ne açık, ne çalıyor ve sen elle neyi değiştirdin."
+            },
+            {
+              "id": "fl_list",
+              "text": "Kanallar, mikser kanalları, pattern'ler, playlist kanalları ve eklentiler."
+            },
+            {
+              "id": "fl_library",
+              "text": "Birbirine benzeyen sample'lar, türe göre davul kitleri ve ne işe yaradığına göre kurulu eklentiler."
+            },
+            {
+              "id": "fl_api",
+              "text": "Kılavuzlar ve script referansı; FL Studio kapalıyken de çalışır."
+            }
+          ]
+        },
+        {
+          "name": "FL Studio'yu kullanma",
+          "tools": [
+            {
+              "id": "fl_transport",
+              "text": "Çalma, tempo, konum, kaydetme, geri alma, kontrol noktaları, taslak ve projenin not defteri."
+            },
+            {
+              "id": "fl_ui",
+              "text": "FL Studio'nun kendi pencereleri, tuşları ve tarayıcısı. Eklentiler böyle yüklenir."
+            },
+            {
+              "id": "fl_call",
+              "text": "Diğer araçların kapsamadığı işler için ham script API'si."
+            },
+            {
+              "id": "fl_desk",
+              "text": "Geri kalanı için ekran ve klavye kontrolü. Sen açana kadar kapalı."
+            }
+          ]
+        }
+      ]
+    },
+    "playbooks": {
+      "heading": "18 kılavuz modele nereden başlayacağını söyler",
+      "text": "Her kılavuzda yapılacak çağrılar, sıraları ve bakılacak sayılar yazar. Claude Code bunları skill olarak alır. Diğer istemciler `fl_api` ile ister.",
+      "groups": [
+        {
+          "name": "Bağlan ve kullan",
+          "items": [
+            "setup",
+            "plugins",
+            "automation"
+          ]
+        },
+        {
+          "name": "Yaz",
+          "items": [
+            "produce",
+            "compose",
+            "arrange"
+          ]
+        },
+        {
+          "name": "Sesi şekillendir",
+          "items": [
+            "drums",
+            "bass",
+            "sound",
+            "sample"
+          ]
+        },
+        {
+          "name": "Bitir",
+          "items": [
+            "vocal",
+            "mix",
+            "reference",
+            "master",
+            "deliver"
+          ]
+        },
+        {
+          "name": "Dikkatle çalış",
+          "items": [
+            "review",
+            "safe",
+            "handoff"
+          ]
+        }
+      ],
+      "agents": "Claude Code eklentisi dört alt ajan da getirir: prodüktör, miks mühendisi, mastering mühendisi ve yalnızca okuyan bir proje denetçisi.",
+      "genres": "Planlayabildiği türler: house, techno, trance, drum and bass, dubstep, trap, hicaz oriental trap, boom bap, lo-fi, pop, synthwave ve reggaeton."
+    },
+    "news": {
+      "heading": "{version} sürümünde yeni",
+      "items": [
+        {
+          "name": "Stem ayırma, kendi bilgisayarında",
+          "text": "Bir şarkıyı davul, bas, diğer ve vokal olarak ayırır. 68 saniyelik deneme işlemcide 82 saniye sürdü. Modeli ayrı bir 304 MB indirmedir."
+        },
+        {
+          "name": "Mırıldan, notaya dönsün",
+          "text": "Mırıldanılan ya da söylenen ezgi piano roll notası olarak gelir. 20 şarkıcıyla yapılan testte 0,73 puan aldı; ikinci bir insan dinleyici 0,74 aldı."
+        },
+        {
+          "name": "Playlist ve otomasyon",
+          "text": "Açık projede klipleri taşır, kısaltır, böler, susturur ve otomasyon noktası yazar. Önce dosyanın yedeğini alır."
+        },
+        {
+          "name": "Her projeye bir not defteri",
+          "text": "Plan ve notlar projeyle kalır, yeni sohbet sıradaki adımdan başlar."
+        },
+        {
+          "name": "Her eklentide gerçek birim",
+          "text": "Tanımadığı bir düğmenin ölçeğini bir kez öğrenir, sonra `-18 dB` ya da `2.5 kHz` değerini doğrudan ayarlar."
+        },
+        {
+          "name": "Wine üzerinden Linux",
+          "text": "Kurulum, Wine içindeki FL Studio'yu bulur. Şimdilik gerçek bir Linux bilgisayarda değil, benzetilmiş bir sistemde denendi."
+        }
+      ],
+      "link": "Sürüm notlarının tamamı"
+    },
+    "setup": {
+      "heading": "Claude veya Cursor'ı FL Studio'ya bağla",
+      "needs": "Windows ya da macOS üzerinde FL Studio 2024 veya daha yenisi gerekir. Doğru Python sürümünü komutlar kendisi indirir.",
+      "steps": [
+        {
+          "name": "uv'yi kur",
+          "text": "FL-MCP'yi kuran araç budur."
+        },
+        {
+          "name": "FL Studio'yu kapat ve FL-MCP'yi kur",
+          "text": "İkinci komut FL Studio script'ini ve sanal MIDI portunu kurar, bulduğu yapay zekâ istemcilerini kaydeder."
+        },
+        {
+          "name": "FL Studio'yu aç",
+          "text": "Windows'ta kurulum, `Options > MIDI Settings` altında FL MCP'yi zaten seçmiştir. macOS'ta orada giriş ve çıkış için IAC bus'ı, aynı port numarasını ve FL MCP denetleyici türünü seç."
+        },
+        {
+          "name": "Bağlantıyı dene",
+          "text": "`doctor` her katmana tek tek bakar. `selftest` bütün özellikleri senin FL Studio'nda dener ve dokunduğu her şeyi yerine koyar."
+        }
+      ],
+      "unknown": "Terminal `fl-mcp` komutunu tanımazsa `uv tool update-shell` komutunu çalıştırıp yeni bir pencere aç.",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "client": "Bir istemciyi kendin kaydet",
+      "clientText": "Uygulamanı seç, alttaki satırı çalıştır.",
+      "other": "Diğer kurulum yolları",
+      "plugin": {
+        "name": "Claude Code eklentisi",
+        "text": "Sunucuyu başlatır; 18 skill ve dört alt ajan ekler. İki satırı da Claude Code içinde çalıştır. FL Studio için 2. ve 3. adımlar yine gerekir."
+      },
+      "extension": {
+        "name": "Claude Desktop eklentisi",
+        "text": "`.mcpb` dosyasını Claude Desktop ile aç.",
+        "link": ".mcpb dosyasını indir"
+      },
+      "studio": {
+        "name": "FL-MCP Studio uygulaması",
+        "text": "Yazmak yerine tıklamak istersen: değişiklik günlüğü, bekleyen taslak, mikser ve ses ölçümü tek pencerede.",
+        "yours": "bu bilgisayar için"
+      },
+      "verify": {
+        "name": "İndirdiğin dosyayı doğrula",
+        "text": "Her dosyayı onu derleyen iş akışı imzalar. Dosya değiştirildiyse bu komut hata verir."
+      },
+      "allFiles": "Bütün dosyalar ve sağlama toplamları",
+      "update": {
+        "name": "Eski sürümü güncelle",
+        "text": "İki satırı da çalıştır, sonra FL Studio'yu yeniden başlat. `0.6.1` öncesi sürümlerde güvenlik sorunu var: Studio'nun web sunucusu herhangi bir web sayfasından gelen isteğe yanıt veriyordu. Kurulum satırları da bu projeye ait olmayan bir PyPI paketini gösteriyordu. Güncelledikten sonra istemci ayarını `fl-mcp config` ile yeniden yaz ve PyPI'daki `fl-mcp` paketini kurma."
+      }
+    },
+    "limits": {
+      "heading": "Nerede duruyor",
+      "items": [
+        "FL Studio'nun script API'si kanal oluşturamaz, sample yükleyemez, playlist'e klip koyamaz, render alamaz. FL-MCP bunlar için FL'in kendi pencerelerini, proje dosyasını ya da komut satırını kullanır; hiçbiri olmazsa bunu açıkça söyler.",
+        "Piano roll notaları için FL Studio içinde tek bir adım gerekir: `Tools > Scripting > FL MCP`. Masaüstü kontrolü açıksa bu script'i FL-MCP kendisi başlatır.",
+        "Canlı dinleme, ses çıkış aygıtını kaydeder. Aygıtı bir ASIO sürücüsü tutuyorsa hiçbir şey duymaz; macOS'ta sanal bir aygıt gerekir.",
+        "Canlı testler Windows 11 ve FL Studio 2025 ile yapıldı. Linux ve yeni macOS masaüstü kontrolü henüz gerçek bilgisayarlarda denenmedi.",
+        "FL-MCP bağımsız bir projedir. FL Studio, Image-Line'ın tescilli markasıdır; Image-Line bu projeyi yapmaz ve desteklemez."
+      ]
+    },
+    "faq": {
+      "heading": "İlk sorulanlar",
+      "items": [
+        {
+          "q": "FL-MCP ücretsiz mi?",
+          "a": "Evet. Kod MIT lisanslıdır; hesap, lisans anahtarı ya da kredi istemez."
+        },
+        {
+          "q": "Projem bilgisayarımdan çıkıyor mu?",
+          "a": "FL-MCP kendi bilgisayarında çalışır ve FL Studio ile sanal bir MIDI portu üzerinden konuşur. Yapay zekâ istemcin okuduğu sonuçları kendi modeline gönderir, o kısım seçtiğin istemciye bağlıdır."
+        },
+        {
+          "q": "Hangi yapay zekâ uygulamalarıyla çalışır?",
+          "a": "Kurulum Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Antigravity, Codex, Cline, Roo Code, Zed ve OpenCode'u tanır. Yerel bir MCP sunucusu başlatabilen diğer istemciler de çalışır."
+        },
+        {
+          "q": "Projemi bozabilir mi?",
+          "a": "Açık olan projeyi değiştirir, bu yüzden tekrar yapamayacağın işin bir kopyasını kaydet. Taslak değişiklikleri bekletir, geri alma onları siler. Bütün değişiklikleri engellemek için `FL_MCP_READONLY=1` ayarla."
+        },
+        {
+          "q": "Baştan sona şarkı yapabilir mi?",
+          "a": "Planlayıp yazabilir: bölümler, ritimler, notalar, tempo, seviyeler ve bir `.flp` projesi. Ses seçmek ve neyin iyi olduğuna karar vermek sende kalır."
+        },
+        {
+          "q": "Diğer FL Studio MCP sunucularından farkı ne?",
+          "a": "Depoda özellik özellik bir karşılaştırma var; diğerlerinin yapıp bunun yapmadıkları da yazıyor.",
+          "link": "Karşılaştırmayı oku"
+        }
+      ]
+    },
+    "support": {
+      "heading": "Ücretsiz, kullananlar sayesinde yaşıyor",
+      "text": "Bir yıldız, diğer prodüktörlerin projeyi bulmasını sağlar. Bir şey çalışmazsa `fl-mcp doctor` çıktısıyla açılan bir issue para kadar değerlidir.",
+      "issue": "Issue aç",
+      "sponsor": "GitHub'da sponsor ol",
+      "registry": "MCP Registry",
+      "glama": "Glama sayfası",
+      "next": "Aynı atölyeden",
+      "nextText": "APEI, yapay zekânın yazdığı kodun gerçekten sağlam olup olmadığına bakar."
     },
     "dashboard": {
       "title": "FL-MCP Kullanıcı Paneli",

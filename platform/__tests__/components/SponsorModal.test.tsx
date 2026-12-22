@@ -117,9 +117,8 @@ describe('SponsorModal', () => {
     const forbidden = /bağış|yardım\s+topla|donation|donate/i
     expect(JSON.stringify(tr.sponsorModal)).not.toMatch(forbidden)
     expect(JSON.stringify(en.sponsorModal)).not.toMatch(forbidden)
-    expect(JSON.stringify(tr.flMcpPage.hero.modals)).not.toMatch(forbidden)
-    expect(JSON.stringify(en.flMcpPage.hero.modals)).not.toMatch(forbidden)
-    expect(JSON.stringify(en.flMcpPage.commerceNotice)).not.toMatch(forbidden)
+    expect(JSON.stringify(tr.flMcpPage)).not.toMatch(forbidden)
+    expect(JSON.stringify(en.flMcpPage)).not.toMatch(forbidden)
   })
 
   it('passes axe accessibility checks when open in English', async () => {

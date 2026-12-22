@@ -147,6 +147,11 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         author: { '@id': PERSON_ID },
         mainEntityOfPage: { '@id': `${canonicalUrl}#page` },
         ...(app.sameAs ? { sameAs: app.sameAs } : {}),
+        ...(app.version ? { softwareVersion: app.version } : {}),
+        ...(app.license ? { license: app.license } : {}),
+        ...(app.downloadUrl ? { downloadUrl: app.downloadUrl } : {}),
+        ...(app.releaseNotes ? { releaseNotes: app.releaseNotes } : {}),
+        ...(app.requirements ? { softwareRequirements: app.requirements } : {}),
       })
     }
   }
