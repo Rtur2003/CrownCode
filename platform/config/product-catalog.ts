@@ -12,6 +12,7 @@
 
 import type { LucideIcon } from 'lucide-react'
 import { Music, Brain, Crown, Moon, Youtube, Bot, UtensilsCrossed, Eye, SlidersHorizontal, BookOpen } from 'lucide-react'
+import { RELEASE_PAGE, VERSION } from '@/data/fl-mcp-release'
 
 // ── Types ───────────────────────────────────────────────────────────
 
@@ -42,6 +43,12 @@ export interface AppSchema {
   type?: 'WebApplication' | 'SoftwareApplication'
   /** Where the same thing lives elsewhere (model weights, source). */
   sameAs?: string[]
+  /** Released software only: what the page offers to download. */
+  version?: string
+  license?: string
+  downloadUrl?: string
+  releaseNotes?: string
+  requirements?: string
 }
 
 // ── Catalog ─────────────────────────────────────────────────────────
@@ -132,8 +139,13 @@ export const PRODUCT_CATALOG: readonly ProductEntry[] = [
       os: 'Windows, macOS, Linux',
       type: 'SoftwareApplication',
       sameAs: ['https://github.com/Rtur2003/FL-MCP'],
+      version: VERSION,
+      license: 'https://github.com/Rtur2003/FL-MCP/blob/main/LICENSE',
+      downloadUrl: RELEASE_PAGE,
+      releaseNotes: RELEASE_PAGE,
+      requirements: 'FL Studio 2024 or later, Python 3.10 to 3.12',
     },
-    updated: '2026-11-17',
+    updated: '2026-12-22',
   },
   {
     id: 'kognita',

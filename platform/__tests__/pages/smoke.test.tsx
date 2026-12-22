@@ -1,6 +1,7 @@
 import React from 'react'
 import { render, screen, act, waitFor } from '@testing-library/react'
 import { LanguageProvider } from '@/context/LanguageContext'
+import { ToastProvider } from '@/context/ToastContext'
 
 // Mock IntersectionObserver (used by next/link prefetching)
 beforeAll(() => {
@@ -11,6 +12,7 @@ beforeAll(() => {
     disconnect: jest.fn(),
   })
   window.IntersectionObserver = mockIntersectionObserver as unknown as typeof IntersectionObserver
+  window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} } as typeof ResizeObserver
 })
 
 // Mock next/router (pages router)
@@ -104,7 +106,7 @@ jest.mock('@formkit/auto-animate/react', () => ({
 }))
 
 function renderWithProviders(ui: React.ReactElement) {
-  return render(<LanguageProvider>{ui}</LanguageProvider>)
+  return render(<LanguageProvider><ToastProvider>{ui}</ToastProvider></LanguageProvider>)
 }
 
 describe('Page Smoke Tests', () => {
@@ -272,24 +274,36 @@ describe('Page Smoke Tests', () => {
   })
 
   describe('FL-MCP Showcase Page (/fl-mcp)', () => {
-    it('renders without crashing and opens Download & Docs popups', async () => {
+    it('drafts, applies and rolls back an edit without the 3D scene', async () => {
       const { fireEvent } = await import('@testing-library/react')
       const FlMcpPage = (await import('@/pages/fl-mcp/index')).default
+      renderWithProviders(<FlMcpPage />)
+      expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('FL-MCP')
+
+      const apply = screen.getByRole('button', { name: 'Uygula' })
+      const rollback = screen.getByRole('button', { name: 'Geri al' })
+      // The page opens with a draft that waits for a decision.
+      expect(apply).toHaveAttribute('aria-disabled', 'false')
+      expect(rollback).toHaveAttribute('aria-disabled', 'true')
+
+      fireEvent.click(apply)
+      expect(apply).toHaveAttribute('aria-disabled', 'true')
+      expect(rollback).toHaveAttribute('aria-disabled', 'false')
+      fireEvent.click(rollback)
+      expect(rollback).toHaveAttribute('aria-disabled', 'true')
+
+      const request = screen.getByRole('button', { name: /142 BPM/ })
+      fireEvent.click(request)
+      expect(request).toHaveAttribute('aria-pressed', 'true')
+      expect(apply).toHaveAttribute('aria-disabled', 'false')
+    })
+
+    it('names the current release and never the PyPI package', async () => {
+      const { VERSION } = await import('@/data/fl-mcp-release')
+      const FlMcpPage = (await import('@/pages/fl-mcp/index')).default
       const { container } = renderWithProviders(<FlMcpPage />)
-      expect(container).toBeTruthy()
-      expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
-
-      const downloadBtn = screen.getByRole('button', { name: /İndir ve Kur|Download & Install/ })
-      fireEvent.click(downloadBtn)
-      expect(screen.getByRole('dialog')).toBeInTheDocument()
-      expect(screen.getByText(/fl-mcp-studio-0\.3\.0-win-x64\.zip/)).toBeInTheDocument()
-
-      fireEvent.keyDown(window, { key: 'Escape' })
-      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
-
-      const docsBtn = screen.getByRole('button', { name: /Teknik Doküman ve SSS|Technical Docs & FAQ/ })
-      fireEvent.click(docsBtn)
-      expect(screen.getByRole('dialog')).toBeInTheDocument()
+      expect(screen.getAllByText(VERSION).length).toBeGreaterThan(0)
+      expect(container.textContent).not.toMatch(/pip install fl-mcp|uvx fl-mcp/)
     })
   })
 
