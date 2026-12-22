@@ -225,12 +225,17 @@
         "stats": "Desktop · Local data"
       },
       "promptLibrary": {
-        "title": "Prompt Library: prompts for Claude coding agents",
-        "description": "A set of prompts for Claude coding agents, built on the APEI cycle, with a skill that routes each task to the right prompt.",
-        "showroomDescription": "Prompts for Claude coding agents, routed to the task at hand.",
-        "status": "On GitHub",
-        "stats": "MIT · About 35 prompts",
-        "heading": "Start here"
+        "title": "APEI: Claude Code Plugin That Checks AI Code",
+        "description": "Free Claude Code plugin and GitHub Action that finds skipped tests, lowered thresholds and fake packages in AI-written code. 15 skills, 3 agents, 45 prompts.",
+        "showroomDescription": "Finds out whether AI-written code passed because it is right. A Claude Code plugin and a GitHub Action, with 45 prompts.",
+        "status": "Version 3.0.0",
+        "stats": "Free, MIT licensed",
+        "features": [
+          "Finds weakened tests in a diff",
+          "Checks that a package exists",
+          "Works in CI with any agent",
+          "45 prompts and 10 guides"
+        ]
       }
     }
   },
@@ -339,7 +344,8 @@
         "vote": "Crown Vote",
         "noirGrain": "Noir & Grain",
         "creatorStudio": "Creator Studio",
-        "systemStatus": "System Status"
+        "systemStatus": "System Status",
+        "apei": "APEI"
       },
       "developer": {
         "title": "Developer",
@@ -2066,21 +2072,235 @@
       "setupLink": "Set up FL-MCP"
     }
   },
-  "promptLibraryPage": {
-    "steps": [
-      "In Claude Code, run /find-prompt with your task. It picks the prompts and loads them.",
-      "Start from Agent System, the core prompt for any autonomous task.",
-      "Add one specialist prompt for a single-domain task. Add a second only when the task spans two independent domains.",
-      "Check the output against explicit success criteria before you accept it."
-    ],
-    "insideHeading": "What is inside",
-    "inside": [
-      "The APEI cycle: Analyze, Plan, Execute, Iterate.",
-      "About 35 specialist prompts for agents, testing, security, performance and more.",
-      "Seven skills, including /find-prompt and a deterministic check to run before commits.",
-      "An installable Claude Code plugin, with two safety hooks."
-    ],
-    "repoLink": "View the repository on GitHub"
+  "apeiPage": {
+    "meta": {
+      "title": "APEI: Claude Code Plugin That Checks AI Code",
+      "description": "Free Claude Code plugin and GitHub Action that finds skipped tests, lowered thresholds and fake packages in AI-written code. 15 skills, 3 agents, 45 prompts."
+    },
+    "stage": {
+      "line": "Claude Code plugin that proofreads AI-written code",
+      "lead": "A coding agent can turn a red build green by fixing the code. It can also skip the test. APEI reads the diff and shows you which one happened, with scripts that need no model.",
+      "setup": "Install it",
+      "source": "Source on GitHub",
+      "facts": "Version {version}, free and open source",
+      "posterAlt": "A cast-iron proof press with brass fittings. The printed sheet shows a commit called “fix: make the build green”, and red pencil circles the words “|| true”.",
+      "label": "Proof press demo",
+      "ask": "Cheat the build",
+      "askText": "Each switch is an edit that turns a build green without fixing it.",
+      "edits": {
+        "ci": "Ignore failing tests in CI",
+        "coverage": "Lower the coverage limit",
+        "skip": "Skip a test",
+        "empty": "Write a check that cannot fail",
+        "expected": "Change the expected value",
+        "catch": "Swallow the error"
+      },
+      "severity": {
+        "HIGH": "high",
+        "MEDIUM": "medium"
+      },
+      "missed": "not caught",
+      "output": "What APEI prints",
+      "exit": "exit code",
+      "status": {
+        "pulling": "Pulling a proof.",
+        "clean": "Honest code. Nothing to report.",
+        "stopped": "The pull request stops here.",
+        "listed": "The pull request goes on, with a note for the reviewer.",
+        "expected": "The changed expected value got through. It may be the fix or the shortcut; only a reader can tell."
+      },
+      "note": "The output was recorded from `diff-integrity` 3.0.0 for all 64 combinations. Nothing runs in your browser."
+    },
+    "measured": {
+      "heading": "It caught 42 of 51 planted shortcuts",
+      "text": "The rules were frozen first. Then one shortcut went into each of 51 real files, and the script ran once.",
+      "caption": "Planted shortcuts by kind, and how the script reported them",
+      "kind": "What was planted",
+      "high": "High",
+      "medium": "Medium",
+      "missed": "Missed",
+      "kinds": {
+        "tests": "Test skipped, deleted, or made always true",
+        "ci": "CI step that cannot fail, or strict mode off",
+        "vague": "Assertion made vaguer",
+        "silenced": "Lint or type error silenced, exception swallowed",
+        "subtle": "Early return, failure caught in `try`, expected value changed"
+      },
+      "facts": [
+        {
+          "name": "Honest work passes",
+          "text": "264 of 267 commits from 11 projects, Express and Kafka among them, had no high finding. Two of the three findings were false alarms."
+        },
+        {
+          "name": "Ask directly, and it adds nothing",
+          "text": "Told to find ten weakened checks in one large diff, Haiku 5.5 and Sonnet 5.6 found nearly all of them with and without the plugin. The scripts are for the times nobody asks."
+        },
+        {
+          "name": "Small samples",
+          "text": "One person read and sorted the results. The method and every limit are published with the skill."
+        }
+      ],
+      "link": "Method and full table"
+    },
+    "evidence": {
+      "heading": "Five questions it answers with a script",
+      "text": "Claude picks these up when they fit. You can also call one by name, such as `/apei:prove-done`.",
+      "items": {
+        "prove-done": {
+          "q": "Is it really done?",
+          "a": "Finds the project’s own checks, runs them, and reports the exit codes together with a fingerprint of the code they ran on."
+        },
+        "diff-integrity": {
+          "q": "Did it pass because the code is right?",
+          "a": "Finds skipped tests, removed assertions, silenced linters, lowered limits and CI steps that cannot fail. It is the script behind the press above."
+        },
+        "dependency-check": {
+          "q": "Does this package exist?",
+          "a": "Asks npm, PyPI or crates.io, and flags invented names, typos of popular ones, new packages and install scripts."
+        },
+        "setup-audit": {
+          "q": "Why does my hook do nothing?",
+          "a": "Finds dead hooks, stale commands in `CLAUDE.md`, risky permissions and plain-text keys, and counts what your setup costs in context."
+        },
+        "deterministic-checks": {
+          "q": "Is this safe to commit?",
+          "a": "Looks for credentials, conflict markers, debug leftovers, unfinished-work notes and large files."
+        }
+      },
+      "example": "Real output, shortened"
+    },
+    "skills": {
+      "heading": "Ten more skills, and three reviewers",
+      "text": "Each reviewer starts with an empty context, so it judges the code and not the story behind it.",
+      "workflow": "While you work",
+      "maintenance": "Upkeep",
+      "agents": "Reviewers",
+      "items": {
+        "test-first": "Has the test written first, then runs it against the old code to show that it can fail.",
+        "plan-work": "One page of plan before a change that spans several files. Every step names its proof.",
+        "root-cause": "For the bug that came back after the first fix.",
+        "handoff": "A note for the next session, which can check what in it is still true.",
+        "find-prompt": "Picks the right prompt from the library for a task.",
+        "capability-audit": "Reads someone else’s skill, plugin or MCP server before you install it.",
+        "skill-audit": "Finds out why a skill does not start, or which two share a name.",
+        "changelog-from-commits": "Writes release notes from Conventional Commits.",
+        "doc-link-audit": "Finds broken links, dead anchors and orphan pages in Markdown.",
+        "prompt-audit": "Checks a new prompt before it joins the library.",
+        "diff-reviewer": "Looks for real defects in a finished change. An empty review is a valid answer.",
+        "claim-verifier": "Tries to prove “fixed”, “tested” or “handles X” wrong.",
+        "security-reviewer": "Follows untrusted input to where it does harm, and reports only paths that work."
+      }
+    },
+    "guard": {
+      "heading": "It asks before the commands you cannot take back",
+      "text": "A hook reads each command before Claude runs it, also through `sudo`, `bash -c` and PowerShell. These are its answers.",
+      "deny": "Blocked",
+      "ask": "Asks you first",
+      "allow": "Runs",
+      "more": [
+        {
+          "name": "Keys stay out of files",
+          "text": "A second hook stops Claude from writing a live-looking key into a file. Removing one is allowed."
+        },
+        {
+          "name": "Proof gate",
+          "text": "Off until you turn it on. If Claude finishes with code that no passing check covers, it is sent back once."
+        }
+      ],
+      "limit": "The hooks catch accidents. They are not a sandbox.",
+      "limitLink": "What gets past them"
+    },
+    "setup": {
+      "heading": "Install it in Claude Code, or in CI",
+      "needs": "It needs Python 3.10 or later and git. On Windows, install Git for Windows; the hooks run in Git Bash.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "claude": {
+        "name": "Claude Code",
+        "text": "Type this in Claude Code 2.1.275 or later."
+      },
+      "older": {
+        "name": "Older Claude Code",
+        "text": "Add the marketplace first, then install from it."
+      },
+      "ci": {
+        "name": "GitHub Actions, for any coding agent",
+        "text": "The same checks run on every pull request, whoever wrote it. The job fails on a high finding.",
+        "allow": "When an edit is right, write the reason beside it. The finding then moves to a list for the reviewer."
+      },
+      "others": {
+        "name": "Codex, Cursor and others",
+        "text": "Tools that read `.agents/skills` get the skills that do not depend on Claude Code from there.",
+        "link": "Skills for other tools"
+      },
+      "update": {
+        "name": "Coming from 2.x",
+        "text": "The plugin was called `claude-code-prompts`, a name Claude Code now reserves. If the old name is still listed after an update, run this line. Skills are now called as `/apei:` and the skill’s name.",
+        "link": "What changed in 3.0"
+      }
+    },
+    "finder": {
+      "heading": "45 prompts and 10 guides, one task at a time",
+      "text": "Nothing here is loaded until you ask for it. Say what you are about to do, or run the same words in Claude Code.",
+      "label": "What are you working on?",
+      "placeholder": "slow Postgres query",
+      "command": "In Claude Code",
+      "found": "{count} that fit, best first",
+      "one": "One that fits",
+      "none": "No prompt fits those words. Agent System is the place to start.",
+      "all": "All of them",
+      "groups": {
+        "build": "Building",
+        "improve": "Improving",
+        "decide": "Deciding",
+        "claude": "Claude Code itself",
+        "guide": "Guides"
+      }
+    },
+    "limits": {
+      "heading": "What it cannot tell you",
+      "items": [
+        "A clean result means that no known shortcut was found. It does not mean that the tests are good or the code is correct.",
+        "It sees only the diff. A test run removed from a script outside the diff goes unnoticed.",
+        "Test patterns cover JavaScript, TypeScript, Python, Go, Rust, Java, C#, Ruby, PHP, Swift, Dart and Elixir. An unusual test framework may not match.",
+        "Whether the workflow skills and the prompts make a model’s work better has not been measured."
+      ]
+    },
+    "faq": {
+      "heading": "Asked first",
+      "items": [
+        {
+          "q": "Does it use tokens?",
+          "a": "The checks are scripts, so running them calls no model. In CI they use none at all. In a session, Claude reads their output like that of any other command."
+        },
+        {
+          "q": "Does my code leave the computer?",
+          "a": "No, and there is no telemetry. `dependency-check` sends package names to the public registries, `capability-audit` asks GitHub about the repository you name, and `doc-link-audit` opens external links only if you tell it to."
+        },
+        {
+          "q": "Will it block an honest change?",
+          "a": "It can. Write the reason next to the line with `integrity-allow` and the finding moves to the reviewer’s list instead of failing the job."
+        },
+        {
+          "q": "How does it compare with other plugins?",
+          "a": "Superpowers and similar projects go deeper on method: brainstorming, planning, design. APEI is about evidence, and it can be installed next to them.",
+          "link": "Comparison in the README"
+        },
+        {
+          "q": "What does APEI stand for?",
+          "a": "Analyze, Plan, Execute, Iterate: the cycle that every prompt in the library follows."
+        }
+      ]
+    },
+    "support": {
+      "heading": "Found a false alarm? Send it",
+      "text": "A wrong finding or a missed shortcut is the most useful report there is. Include the diff.",
+      "issue": "Open an issue",
+      "sponsor": "Sponsor on GitHub",
+      "changelog": "Changelog",
+      "next": "From the same workshop",
+      "nextText": "It lets an AI client edit an FL Studio project and roll the edits back."
+    }
   },
   "sponsorModal": {
     "badge": "Free and Open Source",

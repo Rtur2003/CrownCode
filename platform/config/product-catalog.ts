@@ -11,7 +11,8 @@
  */
 
 import type { LucideIcon } from 'lucide-react'
-import { Music, Brain, Crown, Moon, Youtube, Bot, UtensilsCrossed, Eye, SlidersHorizontal, BookOpen } from 'lucide-react'
+import { Music, Brain, Crown, Moon, Youtube, Bot, UtensilsCrossed, Eye, SlidersHorizontal, SpellCheck } from 'lucide-react'
+import * as apei from '@/data/apei-release'
 import { RELEASE_PAGE, VERSION } from '@/data/fl-mcp-release'
 
 // ── Types ───────────────────────────────────────────────────────────
@@ -159,15 +160,22 @@ export const PRODUCT_CATALOG: readonly ProductEntry[] = [
     id: 'prompt-library',
     localeKey: 'promptLibrary',
     href: '/prompt-library',
-    icon: BookOpen,
+    icon: SpellCheck,
     gradient: 'from-stone-700 via-amber-600 to-yellow-500',
     category: 'project',
+    name: 'APEI',
     schema: {
       category: 'DeveloperApplication',
-      os: 'Web',
-      sameAs: ['https://github.com/Rtur2003/Claude-Code-Promts-Skills'],
+      os: 'Windows, macOS, Linux',
+      type: 'SoftwareApplication',
+      sameAs: [apei.REPOSITORY],
+      version: apei.VERSION,
+      license: apei.LICENSE_URL,
+      downloadUrl: apei.REPOSITORY,
+      releaseNotes: apei.CHANGELOG_URL,
+      requirements: 'Python 3.10 or later, git',
     },
-    updated: '2026-12-07',
+    updated: '2026-12-22',
   },
 ] as const
 
@@ -240,6 +248,7 @@ export const FOOTER_PRODUCT_IDS = [
   'ml-toolkit',
   'creator-studio',
   'fl-mcp',
+  'prompt-library',
   'crown-dreams',
   'crown-commend',
   'crown-vote',
@@ -255,6 +264,7 @@ export const FOOTER_PRODUCT_LOCALE_MAP: Record<FooterProductId, string> = {
   'ml-toolkit': 'dataProcessing',
   'creator-studio': 'creatorStudio',
   'fl-mcp': 'flMcp',
+  'prompt-library': 'apei',
   'crown-dreams': 'dreams',
   'crown-commend': 'commend',
   'crown-vote': 'vote',

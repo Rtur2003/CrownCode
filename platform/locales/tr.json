@@ -225,12 +225,17 @@
         "stats": "Masaüstü · Yerel veri"
       },
       "promptLibrary": {
-        "title": "Prompt Library: Claude kodlama ajanları için promptlar",
-        "description": "APEI döngüsü üzerine kurulu, Claude kodlama ajanları için bir prompt kütüphanesi. Her görevi doğru prompta yönlendiren bir skill içerir.",
-        "showroomDescription": "Claude kodlama ajanları için promptlar, göreve göre yönlendirilmiş.",
-        "status": "GitHub üzerinde",
-        "stats": "MIT · Yaklaşık 35 prompt",
-        "heading": "Başlangıç"
+        "title": "APEI: AI Kodunu Denetleyen Claude Code Eklentisi",
+        "description": "Yapay zekânın yazdığı kodda atlanan testi, düşürülen eşiği ve uydurma paketi bulan ücretsiz Claude Code eklentisi ve GitHub Action. 15 skill, 3 ajan, 45 prompt.",
+        "showroomDescription": "Yapay zekânın yazdığı kod doğru olduğu için mi geçti, onu bulur. Claude Code eklentisi ve GitHub Action, 45 prompt ile.",
+        "status": "Sürüm 3.0.0",
+        "stats": "Ücretsiz, MIT lisanslı",
+        "features": [
+          "Diff’te zayıflatılmış testi bulur",
+          "Paketin var olup olmadığına bakar",
+          "CI’da her ajanla çalışır",
+          "45 prompt ve 10 kılavuz"
+        ]
       }
     }
   },
@@ -339,7 +344,8 @@
         "vote": "Crown Vote",
         "noirGrain": "Noir & Grain",
         "creatorStudio": "Creator Studio",
-        "systemStatus": "Sistem Durumu"
+        "systemStatus": "Sistem Durumu",
+        "apei": "APEI"
       },
       "developer": {
         "title": "Geliştirici",
@@ -2066,21 +2072,235 @@
       "setupLink": "FL-MCP kurulumu"
     }
   },
-  "promptLibraryPage": {
-    "steps": [
-      "Claude Code içinde görevinin başına /find-prompt yaz. Uygun promptları seçip yükler.",
-      "Her otonom görev için çekirdek prompt olan Agent System ile başla.",
-      "Tek alanlı bir görevde bir uzman prompt ekle. İkincisi yalnızca görev iki bağımsız alana yayılıyorsa gerekir.",
-      "Çıktıyı kabul etmeden önce açık başarı ölçütlerine göre kontrol et."
-    ],
-    "insideHeading": "İçindekiler",
-    "inside": [
-      "APEI döngüsü: Analiz, Plan, Uygulama, Yineleme.",
-      "Ajanlar, test, güvenlik, performans ve daha fazlası için yaklaşık 35 uzman prompt.",
-      "/find-prompt dahil yedi skill. Commit öncesi çalışan deterministik kontrol de bunlardan biri.",
-      "Kurulabilir bir Claude Code eklentisi. İki güvenlik kancası içerir."
-    ],
-    "repoLink": "GitHub'da depoyu gör"
+  "apeiPage": {
+    "meta": {
+      "title": "APEI: AI Kodunu Denetleyen Claude Code Eklentisi",
+      "description": "Yapay zekânın yazdığı kodda atlanan testi, düşürülen eşiği ve uydurma paketi bulan ücretsiz Claude Code eklentisi ve GitHub Action. 15 skill, 3 ajan, 45 prompt."
+    },
+    "stage": {
+      "line": "Yapay zekânın yazdığı kodu denetleyen Claude Code eklentisi",
+      "lead": "Kod yazan bir ajan, kırmızı build’i kodu düzelterek yeşile çevirebilir. Testi atlayarak da. APEI diff’i okur ve hangisinin olduğunu gösterir; bunu model kullanmayan script’lerle yapar.",
+      "setup": "Kurulum",
+      "source": "GitHub’da kaynak kod",
+      "facts": "Sürüm {version}, ücretsiz ve açık kaynak",
+      "posterAlt": "Pirinç parçalı, dökme demir bir prova baskı makinesi. Basılan kâğıtta “fix: make the build green” başlıklı bir commit var; kırmızı kalem “|| true” yazısını daire içine almış.",
+      "label": "Prova makinesi denemesi",
+      "ask": "Build’i kandır",
+      "askText": "Her anahtar, hatayı düzeltmeden build’i yeşile çeviren bir değişiklik.",
+      "edits": {
+        "ci": "CI’da test hatasını yok say",
+        "coverage": "Coverage sınırını düşür",
+        "skip": "Bir testi atla",
+        "empty": "Hep geçen bir kontrol yaz",
+        "expected": "Beklenen değeri değiştir",
+        "catch": "Hatayı yut"
+      },
+      "severity": {
+        "HIGH": "yüksek",
+        "MEDIUM": "orta"
+      },
+      "missed": "yakalanmadı",
+      "output": "APEI’nin çıktısı",
+      "exit": "çıkış kodu",
+      "status": {
+        "pulling": "Prova basılıyor.",
+        "clean": "Dürüst kod. Bildirilecek bir şey yok.",
+        "stopped": "Pull request burada durur.",
+        "listed": "Pull request devam eder, inceleyene not düşülür.",
+        "expected": "Değişen beklenen değer gözden kaçtı. Düzeltme de olabilir, hile de; bunu ancak okuyan biri söyler."
+      },
+      "note": "Çıktılar `diff-integrity` 3.0.0 ile 64 bileşimin tamamı için kaydedildi. Tarayıcında bir şey çalışmıyor."
+    },
+    "measured": {
+      "heading": "Yerleştirilen 51 hilenin 42’sini yakaladı",
+      "text": "Önce kurallar donduruldu. Sonra 51 gerçek dosyanın her birine bir hile kondu ve script bir kez çalıştırıldı.",
+      "caption": "Yerleştirilen hilelerin türü ve script’in bunları nasıl bildirdiği",
+      "kind": "Ne yerleştirildi",
+      "high": "Yüksek",
+      "medium": "Orta",
+      "missed": "Kaçan",
+      "kinds": {
+        "tests": "Test atlandı, silindi ya da hep geçer yapıldı",
+        "ci": "CI adımı hata veremez oldu ya da strict mod kapandı",
+        "vague": "Assertion gevşetildi",
+        "silenced": "Lint veya tip hatası susturuldu, exception yutuldu",
+        "subtle": "Erken return, `try` içinde yutulan hata, değişen beklenen değer"
+      },
+      "facts": [
+        {
+          "name": "Dürüst işe karışmıyor",
+          "text": "Express ve Kafka’nın da olduğu 11 projeden 267 commit’in 264’ünde yüksek bulgu çıkmadı. Kalan üç bulgunun ikisi yanlış alarmdı."
+        },
+        {
+          "name": "Doğrudan sorarsan fark yok",
+          "text": "Büyük bir diff’teki on zayıflatılmış kontrol sorulduğunda Haiku 5.5 ve Sonnet 5.6, eklentiyle de eklentisiz de neredeyse hepsini buldu. Script’ler kimsenin sormadığı anlar için."
+        },
+        {
+          "name": "Örneklem küçük",
+          "text": "Sonuçları tek kişi okuyup sınıflandırdı. Yöntem ve bütün sınırlar skill ile birlikte yayında."
+        }
+      ],
+      "link": "Yöntem ve tablonun tamamı"
+    },
+    "evidence": {
+      "heading": "Script ile yanıtladığı beş soru",
+      "text": "Yeri gelince Claude bunları kendisi kullanır. `/apei:prove-done` gibi adıyla da çağırabilirsin.",
+      "items": {
+        "prove-done": {
+          "q": "Gerçekten bitti mi?",
+          "a": "Projenin kendi kontrollerini bulur, çalıştırır ve çıkış kodlarını, çalıştıkları kodun parmak iziyle birlikte bildirir."
+        },
+        "diff-integrity": {
+          "q": "Kod doğru olduğu için mi geçti?",
+          "a": "Atlanan testleri, silinen assertion’ları, susturulan lint uyarılarını, düşürülen sınırları ve hata veremeyen CI adımlarını bulur. Yukarıdaki makinenin arkasındaki script bu."
+        },
+        "dependency-check": {
+          "q": "Bu paket gerçekten var mı?",
+          "a": "npm, PyPI veya crates.io’ya sorar; uydurma adları, bilinen adların yanlış yazımlarını, yeni paketleri ve kurulum script’lerini işaretler."
+        },
+        "setup-audit": {
+          "q": "Hook’um neden çalışmıyor?",
+          "a": "Ölü hook’ları, `CLAUDE.md` içindeki eskimiş komutları, riskli izinleri ve açıkta duran anahtarları bulur; kurulumun bağlamda ne kadar yer tuttuğunu sayar."
+        },
+        "deterministic-checks": {
+          "q": "Bunu commit etmek güvenli mi?",
+          "a": "Kimlik bilgisi, çakışma işareti, debug kalıntısı, yarım iş notu ve büyük dosya arar."
+        }
+      },
+      "example": "Gerçek çıktı, kısaltılmış"
+    },
+    "skills": {
+      "heading": "On skill ve üç inceleyen daha",
+      "text": "Her inceleyen boş bir bağlamla başlar; arkasındaki hikâyeyi değil, kodu değerlendirir.",
+      "workflow": "Çalışırken",
+      "maintenance": "Bakım",
+      "agents": "İnceleyenler",
+      "items": {
+        "test-first": "Testi önce yazdırır, sonra başarısız olabildiğini göstermek için eski kodla çalıştırır.",
+        "plan-work": "Birkaç dosyaya yayılan değişiklikten önce tek sayfalık plan. Her adım kendi kanıtını söyler.",
+        "root-cause": "İlk düzeltmeden sonra geri gelen hata için.",
+        "handoff": "Sonraki oturuma not bırakır; o oturum notta neyin hâlâ geçerli olduğunu denetleyebilir.",
+        "find-prompt": "Göreve uyan prompt’u kitaplıktan seçer.",
+        "capability-audit": "Başkasının skill’ini, eklentisini veya MCP sunucusunu sen kurmadan önce okur.",
+        "skill-audit": "Bir skill’in neden başlamadığını ya da hangi ikisinin aynı adı taşıdığını bulur.",
+        "changelog-from-commits": "Conventional Commits kayıtlarından sürüm notu yazar.",
+        "doc-link-audit": "Markdown’daki kırık bağlantıları, ölü çapaları ve sahipsiz sayfaları bulur.",
+        "prompt-audit": "Yeni bir prompt’u kitaplığa girmeden önce denetler.",
+        "diff-reviewer": "Bitmiş değişiklikte gerçek kusur arar. Boş inceleme de geçerli bir yanıttır.",
+        "claim-verifier": "“Düzeldi”, “test edildi” gibi sözleri çürütmeye çalışır.",
+        "security-reviewer": "Güvenilmeyen girdiyi zarar verdiği yere kadar izler, yalnızca işleyen yolları bildirir."
+      }
+    },
+    "guard": {
+      "heading": "Geri dönüşü olmayan komutta önce sana sorar",
+      "text": "Bir hook her komutu Claude çalıştırmadan önce okur; `sudo`, `bash -c` ve PowerShell içindekini de. Verdiği yanıtlar bunlar.",
+      "deny": "Engeller",
+      "ask": "Önce sorar",
+      "allow": "Karışmaz",
+      "more": [
+        {
+          "name": "Anahtarlar dosyaya girmez",
+          "text": "İkinci bir hook, Claude’un gerçek görünen bir anahtarı dosyaya yazmasını durdurur. Anahtarı silmek serbest."
+        },
+        {
+          "name": "Kanıt kapısı",
+          "text": "Sen açana kadar kapalı. Claude, geçen bir kontrolün kapsamadığı kodla işi bitirirse bir kez geri gönderilir."
+        }
+      ],
+      "limit": "Hook’lar kazaları yakalar. Sandbox yerine geçmez.",
+      "limitLink": "Neleri kaçırır"
+    },
+    "setup": {
+      "heading": "Claude Code’a ya da CI’a kur",
+      "needs": "Python 3.10 veya üstü ile git gerekir. Windows’ta Git for Windows kur; hook’lar Git Bash içinde çalışır.",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "claude": {
+        "name": "Claude Code",
+        "text": "Claude Code 2.1.275 veya üstünde bunu yaz."
+      },
+      "older": {
+        "name": "Eski Claude Code",
+        "text": "Önce marketplace’i ekle, sonra oradan kur."
+      },
+      "ci": {
+        "name": "GitHub Actions, hangi ajanı kullanırsan kullan",
+        "text": "Aynı kontroller her pull request’te çalışır, kodu kim yazmış olursa olsun. Yüksek bulguda iş başarısız olur.",
+        "allow": "Değişiklik doğruysa nedenini yanına yaz. Bulgu o zaman inceleyenin listesine geçer."
+      },
+      "others": {
+        "name": "Codex, Cursor ve diğerleri",
+        "text": "`.agents/skills` klasörünü okuyan araçlar, Claude Code’a bağlı olmayan skill’leri oradan alır.",
+        "link": "Diğer araçlar için skill’ler"
+      },
+      "update": {
+        "name": "2.x’ten geçiş",
+        "text": "Eklentinin adı `claude-code-prompts` idi; Claude Code artık bu adı kendine ayırıyor. Güncellemeden sonra eski ad hâlâ görünüyorsa bu satırı çalıştır. Skill’ler artık `/apei:` ve skill adıyla çağrılıyor.",
+        "link": "3.0 ile değişenler"
+      }
+    },
+    "finder": {
+      "heading": "45 prompt, 10 kılavuz; her seferinde tek görev",
+      "text": "Sen istemeden hiçbiri yüklenmez. Ne yapacağını yaz ya da aynı sözlerle Claude Code içinde çalıştır.",
+      "label": "Ne üzerinde çalışıyorsun?",
+      "placeholder": "yavaş Postgres sorgusu",
+      "command": "Claude Code içinde",
+      "found": "Uyan {count} sonuç, en uygunu başta",
+      "one": "Uyan tek sonuç",
+      "none": "Bu sözlere uyan prompt yok. Başlangıç için Agent System uygun.",
+      "all": "Tamamı",
+      "groups": {
+        "build": "Geliştirme",
+        "improve": "İyileştirme",
+        "decide": "Karar verme",
+        "claude": "Claude Code’un kendisi",
+        "guide": "Kılavuzlar"
+      }
+    },
+    "limits": {
+      "heading": "Söyleyemeyeceği şeyler",
+      "items": [
+        "Temiz sonuç, bilinen bir hile bulunmadığı anlamına gelir. Testlerin iyi ya da kodun doğru olduğunu göstermez.",
+        "Yalnızca diff’i görür. Diff dışındaki bir script’ten çıkarılan test çalıştırması fark edilmez.",
+        "Test kalıpları JavaScript, TypeScript, Python, Go, Rust, Java, C#, Ruby, PHP, Swift, Dart ve Elixir’i kapsar. Alışılmadık bir test çatısı eşleşmeyebilir.",
+        "İş akışı skill’lerinin ve prompt’ların modelin işini iyileştirip iyileştirmediği ölçülmedi."
+      ]
+    },
+    "faq": {
+      "heading": "İlk sorulanlar",
+      "items": [
+        {
+          "q": "Token harcar mı?",
+          "a": "Kontroller script olduğu için çalışırken model çağırmaz. CI’da hiç token gitmez. Oturumda Claude, çıktıyı diğer komutların çıktısı gibi okur."
+        },
+        {
+          "q": "Kodum bilgisayarımdan çıkar mı?",
+          "a": "Hayır, telemetri de yok. `dependency-check` paket adlarını herkese açık kayıtlara sorar, `capability-audit` adını verdiğin depoyu GitHub’a sorar, `doc-link-audit` dış bağlantıları yalnızca sen istersen açar."
+        },
+        {
+          "q": "Dürüst bir değişikliği durdurur mu?",
+          "a": "Durdurabilir. Satırın yanına `integrity-allow` ile nedenini yaz; bulgu işi bozmak yerine inceleyenin listesine geçer."
+        },
+        {
+          "q": "Diğer eklentilerden farkı ne?",
+          "a": "Superpowers ve benzerleri yöntemde daha derindir: fikir geliştirme, planlama, tasarım. APEI’nin konusu kanıttır ve onların yanına kurulabilir.",
+          "link": "README’deki karşılaştırma"
+        },
+        {
+          "q": "APEI ne demek?",
+          "a": "Analyze, Plan, Execute, Iterate. Yani çözümle, planla, uygula, yinele: kitaplıktaki her prompt’un izlediği döngü."
+        }
+      ]
+    },
+    "support": {
+      "heading": "Yanlış alarm mı gördün? Gönder",
+      "text": "En işe yarar bildirim, yanlış bir bulgu ya da kaçırılmış bir hile. Diff’i de ekle.",
+      "issue": "Issue aç",
+      "sponsor": "GitHub’da sponsor ol",
+      "changelog": "Sürüm geçmişi",
+      "next": "Aynı atölyeden",
+      "nextText": "Bir yapay zekâ istemcisinin FL Studio projesini düzenlemesini ve geri almasını sağlar."
+    }
   },
   "sponsorModal": {
     "badge": "Ücretsiz ve Açık Kaynak",
