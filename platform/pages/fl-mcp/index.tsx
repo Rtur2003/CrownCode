@@ -15,6 +15,7 @@ import { worldLook } from '@/config/showroom-worlds'
 import { localizedUrl, SITE_URL, SPONSORS_URL } from '@/config/site'
 import { useLanguage } from '@/context/LanguageContext'
 import { COMMANDS, EXTENSION_URL, RECORDING, RELEASE_DATE, RELEASE_PAGE, REPOSITORY, STUDIO_BUILDS, VERSION, type Platform } from '@/data/fl-mcp-release'
+import show from '@/styles/components/showcase.module.css'
 import styles from '@/styles/pages/fl-mcp-stage.module.css'
 
 const LOOK = worldLook({ id: 'fl-mcp' })
@@ -23,10 +24,10 @@ const PALETTE = { '--world-base': LOOK.base, '--world-accent': LOOK.accent } as 
 /** The text face has old-style figures, which make a version number hard to read. */
 const Versioned: React.FC<{ text: string }> = ({ text }) => {
   const [before, after] = text.split('{version}')
-  return <>{before}<span className={styles.version}>{VERSION}</span>{after}</>
+  return <>{before}<span className={show.version}>{VERSION}</span>{after}</>
 }
 
-const Out: React.FC<{ href: string; className?: string; children: React.ReactNode }> = ({ href, className = styles.link, children }) => (
+const Out: React.FC<{ href: string; className?: string; children: React.ReactNode }> = ({ href, className = show.link, children }) => (
   <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>
 )
 
@@ -59,24 +60,24 @@ const FlMcpPage: NextPage = () => {
 
   return (
     <MainLayout title={copy.meta.title} description={copy.meta.description} schema={schema}>
-      <div className={styles.page} style={PALETTE}>
+      <div className={`${show.page} ${styles.theme}`} style={PALETTE}>
         <ConsoleStage copy={copy.console}>
           <header className={styles.intro}>
-            <h1 className={styles.title}>FL-MCP <span className={styles.titleLine}>{copy.stage.line}</span></h1>
-            <div className={styles.pitch}>
-              <p className={styles.lead}>{copy.stage.lead}</p>
-              <p className={styles.starts}>
-                <a className={styles.primary} href="#setup">{copy.stage.setup}</a>
+            <h1 className={show.title}>FL-MCP <span className={show.titleLine}>{copy.stage.line}</span></h1>
+            <div className={show.pitch}>
+              <p className={show.lead}>{copy.stage.lead}</p>
+              <p className={show.starts}>
+                <a className={show.primary} href="#setup">{copy.stage.setup}</a>
                 <Out href={REPOSITORY}>{copy.stage.source}</Out>
               </p>
-              <p className={styles.facts}><Versioned text={copy.stage.facts} /></p>
+              <p className={show.facts}><Versioned text={copy.stage.facts} /></p>
             </div>
           </header>
         </ConsoleStage>
 
-        <div className={styles.sheet}>
-          <section className={styles.wide} aria-labelledby="recording">
-            <div className={styles.head}>
+        <div className={show.sheet}>
+          <section aria-labelledby="recording">
+            <div className={show.head}>
               <h2 id="recording">{copy.recording.heading}</h2>
               <p>{copy.recording.text}</p>
             </div>
@@ -85,19 +86,19 @@ const FlMcpPage: NextPage = () => {
 
           <section className={styles.control} aria-labelledby="control">
             <h2 id="control">{copy.control.heading}</h2>
-            <dl className={styles.terms}>
+            <dl className={`${show.terms} ${styles.controlTerms}`}>
               {copy.control.items.map(item => <div key={item.name}><dt>{item.name}</dt><dd><CodeText>{item.text}</CodeText></dd></div>)}
             </dl>
           </section>
 
-          <section className={styles.section} aria-labelledby="tools">
-            <div className={styles.head}>
+          <section className={show.section} aria-labelledby="tools">
+            <div className={show.head}>
               <h2 id="tools">{copy.tools.heading}</h2>
               <p>{copy.tools.text}</p>
             </div>
-            <div className={styles.tools}>
+            <div className={show.tools}>
               {copy.tools.groups.map(group => (
-                <div key={group.name} className={styles.toolGroup}>
+                <div key={group.name} className={show.toolGroup}>
                   <h3>{group.name}</h3>
                   <dl>
                     {group.tools.map(tool => <div key={tool.id}><dt>{tool.id}</dt><dd><CodeText>{tool.text}</CodeText></dd></div>)}
@@ -107,8 +108,8 @@ const FlMcpPage: NextPage = () => {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="playbooks">
-            <div className={styles.head}>
+          <section className={show.section} aria-labelledby="playbooks">
+            <div className={show.head}>
               <h2 id="playbooks">{copy.playbooks.heading}</h2>
               <p><CodeText>{copy.playbooks.text}</CodeText></p>
             </div>
@@ -118,23 +119,23 @@ const FlMcpPage: NextPage = () => {
                   <div key={group.name}><dt>{group.name}</dt><dd>{group.items.map(item => <code key={item}>{item}</code>)}</dd></div>
                 ))}
               </dl>
-              <p className={styles.prose}><CodeText>{copy.playbooks.agents}</CodeText></p>
-              <p className={styles.prose}>{copy.playbooks.genres}</p>
+              <p className={show.prose}><CodeText>{copy.playbooks.agents}</CodeText></p>
+              <p className={show.prose}>{copy.playbooks.genres}</p>
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="news">
-            <div className={styles.head}>
+          <section className={show.section} aria-labelledby="news">
+            <div className={show.head}>
               <h2 id="news"><Versioned text={copy.news.heading} /></h2>
               <p><Out href={RELEASE_PAGE}>{copy.news.link}</Out></p>
             </div>
-            <dl className={styles.terms}>
+            <dl className={show.terms}>
               {copy.news.items.map(item => <div key={item.name}><dt>{item.name}</dt><dd><CodeText>{item.text}</CodeText></dd></div>)}
             </dl>
           </section>
 
-          <section className={styles.setup} id="setup" aria-labelledby="setup-heading">
-            <div className={styles.head}>
+          <section id="setup" aria-labelledby="setup-heading">
+            <div className={show.head}>
               <h2 id="setup-heading">{setup.heading}</h2>
               <p>{setup.needs}</p>
             </div>
@@ -168,17 +169,17 @@ const FlMcpPage: NextPage = () => {
               <ClientCommand heading={setup.client} text={setup.clientText} {...words} />
               <div>
                 <h3 className={styles.waysHead}>{setup.other}</h3>
-                <details className={styles.fold}>
+                <details className={show.fold}>
                   <summary>{setup.plugin.name}</summary>
                   <p>{setup.plugin.text}</p>
                   <CommandBlock lines={COMMANDS.plugin} label={setup.plugin.name} {...words} />
                 </details>
-                <details className={styles.fold}>
+                <details className={show.fold}>
                   <summary>{setup.extension.name}</summary>
                   <p><CodeText>{setup.extension.text}</CodeText></p>
                   <p><Out href={EXTENSION_URL}>{setup.extension.link}</Out></p>
                 </details>
-                <details className={styles.fold}>
+                <details className={show.fold}>
                   <summary>{setup.studio.name}</summary>
                   <p>{setup.studio.text}</p>
                   <ul className={styles.builds}>
@@ -190,7 +191,7 @@ const FlMcpPage: NextPage = () => {
                     ))}
                   </ul>
                 </details>
-                <details className={styles.fold}>
+                <details className={show.fold}>
                   <summary>{setup.verify.name}</summary>
                   <p>{setup.verify.text}</p>
                   <CommandBlock lines={[COMMANDS.verify]} label={setup.verify.name} {...words} />
@@ -199,23 +200,23 @@ const FlMcpPage: NextPage = () => {
               </div>
             </div>
 
-            <div className={styles.update}>
+            <div className={show.update}>
               <h3>{setup.update.name}</h3>
               <p><CodeText>{setup.update.text}</CodeText></p>
               <CommandBlock lines={COMMANDS.update} label={setup.update.name} {...words} />
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="limits">
-            <div className={styles.head}><h2 id="limits">{copy.limits.heading}</h2></div>
-            <ul className={styles.limits}>{copy.limits.items.map(item => <li key={item}><CodeText>{item}</CodeText></li>)}</ul>
+          <section className={show.section} aria-labelledby="limits">
+            <div className={show.head}><h2 id="limits">{copy.limits.heading}</h2></div>
+            <ul className={show.limits}>{copy.limits.items.map(item => <li key={item}><CodeText>{item}</CodeText></li>)}</ul>
           </section>
 
-          <section className={styles.section} aria-labelledby="faq">
-            <div className={styles.head}><h2 id="faq">{copy.faq.heading}</h2></div>
+          <section className={show.section} aria-labelledby="faq">
+            <div className={show.head}><h2 id="faq">{copy.faq.heading}</h2></div>
             <div>
               {copy.faq.items.map(item => (
-                <details key={item.q} className={styles.fold}>
+                <details key={item.q} className={show.fold}>
                   <summary>{item.q}</summary>
                   <p><CodeText>{item.a}</CodeText></p>
                   {'link' in item && item.link && <p><Out href={`${REPOSITORY}/blob/main/docs/COMPARISON.md`}>{item.link}</Out></p>}
@@ -224,17 +225,17 @@ const FlMcpPage: NextPage = () => {
             </div>
           </section>
 
-          <section className={styles.section} aria-labelledby="support">
-            <div className={styles.head}><h2 id="support">{copy.support.heading}</h2></div>
+          <section className={show.section} aria-labelledby="support">
+            <div className={show.head}><h2 id="support">{copy.support.heading}</h2></div>
             <div>
-              <p className={styles.prose}><CodeText>{copy.support.text}</CodeText></p>
-              <p className={styles.links}>
+              <p className={show.prose}><CodeText>{copy.support.text}</CodeText></p>
+              <p className={show.links}>
                 <Out href={`${REPOSITORY}/issues`}>{copy.support.issue}</Out>
                 <Out href={SPONSORS_URL}>{copy.support.sponsor}</Out>
                 <Out href="https://registry.modelcontextprotocol.io/v0/servers?search=io.github.Rtur2003/fl-mcp">{copy.support.registry}</Out>
                 <Out href="https://glama.ai/mcp/servers/@Rtur2003/FL-MCP">{copy.support.glama}</Out>
               </p>
-              <p className={styles.next}>{copy.support.next}: <Link className={styles.link} href="/prompt-library">APEI</Link>. {copy.support.nextText}</p>
+              <p className={show.next}>{copy.support.next}: <Link className={show.link} href="/prompt-library">APEI</Link>. {copy.support.nextText}</p>
             </div>
           </section>
         </div>
