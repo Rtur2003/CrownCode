@@ -236,14 +236,26 @@ jobs:
         run: npx -y wait-on http://localhost:3000 --timeout 30000
 
       - name: Run Lighthouse CI
+        id: lhci
         uses: treosh/lighthouse-ci-action@v10
         with:
           urls: |
             http://localhost:3000
             http://localhost:3000/ai-music-detection
             http://localhost:3000/data-manipulation
-          uploadArtifacts: true
+          # The action's own upload uses the retired artifact API, which GitHub
+          # now rejects ("The artifact name lighthouse-results is not valid"),
+          # so the job failed after Lighthouse had run. Upload with v4 instead.
+          uploadArtifacts: false
           temporaryPublicStorage: true
+
+      - name: Upload Lighthouse results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-results
+          path: ${{ steps.lhci.outputs.resultsPath || '.lighthouseci' }}
+          if-no-files-found: ignore
 
   # Deploy to production (server-mode via Netlify CLI)
   deploy:
