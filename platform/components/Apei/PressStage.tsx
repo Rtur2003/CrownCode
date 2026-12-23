@@ -57,6 +57,10 @@ export const PressStage: React.FC<{ copy: PressCopy; children: React.ReactNode }
   const toggle = useCallback((id: EditId) => setMask(was => flip(was, id)), [])
   const pull = useCallback(() => setPulls(count => count + 1), [])
   const onReady = useCallback(() => setReady(true), [])
+  const onFail = useCallback(() => {
+    setReady(false)
+    setFlat(true)
+  }, [])
 
   const pulling = printed !== mask
   const run = runFor(printed)
@@ -72,7 +76,7 @@ export const PressStage: React.FC<{ copy: PressCopy; children: React.ReactNode }
         {late && !flat && (
           <PressScene
             mask={mask} pulls={pulls} severity={copy.severity} rect={rect} active={active} reducedMotion={reducedMotion}
-            onToggle={toggle} onPull={pull} onPrinted={setPrinted} onReady={onReady}
+            onToggle={toggle} onPull={pull} onPrinted={setPrinted} onReady={onReady} onFail={onFail}
           />
         )}
       </div>

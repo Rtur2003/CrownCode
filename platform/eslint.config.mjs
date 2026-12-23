@@ -79,6 +79,7 @@ export default defineConfig([
       'components/Home/Atlas/AtlasScene.tsx',
       'components/Auris/AurisWorld.tsx',
       'components/Scene3D/studio.ts',
+      'components/Scene3D/hooks.ts',
       'components/FlMcp/ConsoleScene.tsx',
       'components/Apei/PressScene.tsx',
     ],
