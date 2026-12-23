@@ -118,7 +118,7 @@
 
 /* ── the sheet below ─────────────────────────────────────────────── */
 
-.sheet { max-width: calc(1240px + 2 * var(--edge)); margin: 0 auto; padding: 0 var(--edge) 72px; }
+.sheet { max-width: calc(1296px + 2 * var(--edge)); margin: 0 auto; padding: 0 var(--edge) 72px; }
 .sheet > section { scroll-margin-top: calc(var(--header-height, 88px) + 12px); padding: clamp(44px, 6vw, 88px) 0 0; }
 .sheet h2[id] { scroll-margin-top: calc(var(--header-height, 88px) + 48px); }
 
