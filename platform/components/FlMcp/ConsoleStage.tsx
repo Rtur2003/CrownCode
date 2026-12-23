@@ -6,10 +6,9 @@ import React, { useCallback, useEffect, useMemo, useReducer, useState, type CSSP
 import dynamic from 'next/dynamic'
 import { useReducedMotion } from 'motion/react'
 import { Check, Download, Play, Square, Undo2, X } from 'lucide-react'
-import { useLateMount } from '@/components/Scene3D/useLateMount'
+import { useScene } from '@/components/Scene3D/useScene'
 import { useStageFrame } from '@/components/Scene3D/useStageFrame'
 import { CodeText } from '@/components/UI/CodeText'
-import { hasWebGL } from '@/components/UI/WebGLGuard'
 import { useLanguage } from '@/context/LanguageContext'
 import type { ConsoleLabels } from './ConsoleScene'
 import { Groove } from './groove'
@@ -52,18 +51,15 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
   const { language } = useLanguage()
   const { worldRef, slotRef, rect, active, near } = useStageFrame()
   const reducedMotion = useReducedMotion() ?? false
-  const late = useLateMount()
+  const { mounted, ready, flat, onReady, onFail } = useScene(active)
   const [session, dispatch] = useReducer(reduce, INITIAL_SESSION)
   const [playing, setPlaying] = useState(false)
-  const [ready, setReady] = useState(false)
-  const [flat, setFlat] = useState(false)
   const [focus, setFocus] = useState<{ row: number; step: number } | null>(null)
   const { live, staged, checkpoints, last } = session
 
   const [groove] = useState(() => new Groove(INITIAL_SESSION.live))
   useEffect(() => groove.follow(live), [groove, live])
   useEffect(() => () => groove.dispose(), [groove])
-  useEffect(() => setFlat(!hasWebGL()), [])
 
   const stop = useCallback(() => {
     groove.stop()
@@ -98,16 +94,11 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
     rows: copy.rows, master: copy.master, tempo: copy.tempo, draft: staged ? copy.discard : copy.draft,
     apply: copy.apply, rollback: copy.rollback, live: copy.live, waiting: copy.waiting, playing: copy.playing,
   }), [copy, staged])
-  const onReady = useCallback(() => setReady(true), [])
-  const onFail = useCallback(() => {
-    setReady(false)
-    setFlat(true)
-  }, [])
 
   return (
     <div className={`${show.stage} ${styles.stage}`} data-ready={ready || undefined} data-flat={flat || undefined}>
       <div ref={worldRef} className={show.world} style={rect ? { '--reach': `${rect.y + rect.height * 1.4}px` } as CSSProperties : undefined} aria-hidden="true">
-        {late && !flat && (
+        {mounted && (
           <ConsoleScene
             session={session} dispatch={dispatch} groove={groove} playing={playing} onPlay={toggle} labels={labels}
             focus={focus} rect={rect} active={active} reducedMotion={reducedMotion} onReady={onReady} onFail={onFail}

@@ -165,9 +165,11 @@ export function centredText(c: CanvasRenderingContext2D, text: string, x: number
 /** A blurred dark patch that grounds an object on the floor. */
 export function contactShadow(width: number, depth: number, strength = 0.9): THREE.CanvasTexture {
   const { context, texture } = canvasTexture(256, 256, 1)
-  context.filter = 'blur(14px)'
-  context.fillStyle = `rgba(0,0,0,${strength})`
+  // The shadow of a rectangle that is drawn off the canvas: Safari has no canvas filters.
+  context.shadowColor = `rgba(0,0,0,${strength})`
+  context.shadowBlur = 28
+  context.shadowOffsetX = 256
   const w = 256 * width, h = 256 * depth
-  context.fillRect((256 - w) / 2, (256 - h) / 2, w, h)
+  context.fillRect((256 - w) / 2 - 256, (256 - h) / 2, w, h)
   return texture
 }

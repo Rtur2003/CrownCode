@@ -101,7 +101,7 @@ export type Action =
 export const TEMPO_RANGE = [60, 180] as const
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 
-/** An edit by hand goes into the project at once. A waiting draft is planned again on top of it, so applying keeps the edit. */
+/** An edit by hand goes into the project at once. A waiting draft is planned again on top of it: applying replaces only what its calls set. */
 function byHand(session: Session, live: Pattern): Session {
   const { staged } = session
   return { ...session, live, staged: staged && { id: staged.id, ...plan(live, staged.id) }, last: { kind: 'byHand', calls: ['fl_status'] } }
