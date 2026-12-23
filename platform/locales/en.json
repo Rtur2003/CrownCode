@@ -2054,6 +2054,7 @@
       "copied": "Copied",
       "showKey": "Reveal",
       "hideKey": "Hide",
+      "keyElsewhere": "This browser has no copy of the key; it is shown once, where it was created. Rotate it to get a new one.",
       "planLabel": "Current Plan",
       "statusLabel": "Status",
       "periodEndLabel": "Renews / Expires",

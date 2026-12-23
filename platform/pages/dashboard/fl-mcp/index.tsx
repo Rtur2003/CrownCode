@@ -28,6 +28,7 @@ import { API_BASE_URL } from '@/config/api'
 import { SPONSORS_URL } from '@/config/site'
 import { getSupabase, SUPABASE_CONFIGURED } from '@/config/supabase'
 import { useLanguage } from '@/context/LanguageContext'
+import { useCopyToClipboard } from '@/hooks/useCopyToClipboard'
 import world from '@/styles/components/world-page.module.css'
 import styles from '@/styles/pages/fl-mcp.module.css'
 
@@ -83,7 +84,7 @@ const FlMcpDashboardPage: NextPage = () => {
   const [loading, setLoading] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
-  const [copied, setCopied] = useState(false)
+  const { copied, copyToClipboard } = useCopyToClipboard()
   const [rotateConfirmOpen, setRotateConfirmOpen] = useState(false)
   const [showKey, setShowKey] = useState(false)
   const [revokingId, setRevokingId] = useState<string | null>(null)
@@ -129,7 +130,7 @@ const FlMcpDashboardPage: NextPage = () => {
         }
         setLicense(prev => ({
           license_id: data.license?.id || 'lic',
-          key: cachedKey || prev?.key || 'FLMCP-•••••-•••••-•••••-•••••',
+          key: cachedKey || (prev?.license_id === data.license?.id && prev?.key) || '',
           plan: data.license?.plan || 'trial',
           status: data.license?.status || 'active',
           period_end: data.license?.period_end ?? null,
@@ -339,13 +340,6 @@ const FlMcpDashboardPage: NextPage = () => {
     }
   }
 
-  const copyLicenseKey = () => {
-    if (!license) { return }
-    navigator.clipboard.writeText(license.key)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
   const maskKey = (k: string) => {
     if (showKey) { return k }
     const parts = k.split('-')
@@ -501,26 +495,30 @@ const FlMcpDashboardPage: NextPage = () => {
 
                       <div className={styles.keyDisplayRow}>
                         <div className={styles.keyBox}>{maskKey(license.key)}</div>
-                        <button
-                          type="button"
-                          className={world.primary}
-                          onClick={() => setShowKey(!showKey)}
-                          title={showKey ? D.hideKey : D.showKey}
-                          style={{ gap: '8px' }}
-                        >
-                          {showKey ? <EyeOff size={16} /> : <Eye size={16} />}
-                          <span>{showKey ? D.hideKey : D.showKey}</span>
-                        </button>
-                        <button
-                          type="button"
-                          className={world.primary}
-                          onClick={copyLicenseKey}
-                          title={D.copyKey}
-                          style={{ gap: '8px' }}
-                        >
-                          {copied ? <Check size={16} /> : <Copy size={16} />}
-                          <span>{copied ? D.copied : D.copyKey}</span>
-                        </button>
+                        {license.key && (
+                          <>
+                            <button
+                              type="button"
+                              className={world.primary}
+                              onClick={() => setShowKey(!showKey)}
+                              title={showKey ? D.hideKey : D.showKey}
+                              style={{ gap: '8px' }}
+                            >
+                              {showKey ? <EyeOff size={16} /> : <Eye size={16} />}
+                              <span>{showKey ? D.hideKey : D.showKey}</span>
+                            </button>
+                            <button
+                              type="button"
+                              className={world.primary}
+                              onClick={() => void copyToClipboard(license.key, false)}
+                              title={D.copyKey}
+                              style={{ gap: '8px' }}
+                            >
+                              {copied ? <Check size={16} /> : <Copy size={16} />}
+                              <span>{copied ? D.copied : D.copyKey}</span>
+                            </button>
+                          </>
+                        )}
                         {session && (
                           <button
                             type="button"
@@ -534,6 +532,7 @@ const FlMcpDashboardPage: NextPage = () => {
                           </button>
                         )}
                       </div>
+                      {!license.key && <p style={{ margin: '10px 0 0', fontSize: '0.95rem', color: 'var(--muted)' }}>{D.keyElsewhere}</p>}
 
                       <div style={{ marginTop: '14px', display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.88rem', color: 'var(--muted)' }}>
                         <ShieldCheck size={16} color="var(--accent)" />
