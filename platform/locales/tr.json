@@ -2054,6 +2054,7 @@
       "copied": "Panoya Kopyalandı",
       "showKey": "Göster",
       "hideKey": "Gizle",
+      "keyElsewhere": "Anahtar bu tarayıcıda kayıtlı değil; yalnızca oluşturulduğu yerde bir kez gösterilir. Yeni anahtar almak için yenileyin.",
       "planLabel": "Mevcut Plan",
       "statusLabel": "Durum",
       "periodEndLabel": "Yenilenme / Bitiş",
