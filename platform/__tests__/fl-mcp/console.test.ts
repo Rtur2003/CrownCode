@@ -83,6 +83,15 @@ describe('the draft', () => {
     expect(session.live.steps.hat[0]).toBe(!INITIAL_PATTERN.steps.hat[0])
   })
 
+  it('keeps an edit made by hand while the draft was waiting', () => {
+    const turned = play([{ type: 'ask', id: 'hats' }, { type: 'toggle', row: 'kick', step: 1 }, { type: 'level', strip: 4, value: 0.3 }, { type: 'tempo', value: 90 }])
+    expect(turned.staged?.id).toBe('hats')
+    const { live } = reduce(turned, { type: 'apply' })
+    expect(live.steps.kick[1]).toBe(!INITIAL_PATTERN.steps.kick[1])
+    expect(live.levels).toEqual([INITIAL_PATTERN.levels[0], INITIAL_PATTERN.levels[1], 0.42, INITIAL_PATTERN.levels[3], 0.3])
+    expect(live.tempo).toBe(90)
+  })
+
   it('ignores apply and rollback when there is nothing to do', () => {
     const empty = play([{ type: 'discard' }])
     expect(reduce(empty, { type: 'apply' })).toBe(empty)

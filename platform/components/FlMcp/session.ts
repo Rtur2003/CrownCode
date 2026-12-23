@@ -29,7 +29,7 @@ export interface Session {
   /** States before each applied batch, newest last. */
   checkpoints: Pattern[]
   /** What happened last, for the display and the status line. */
-  last: { kind: 'staged' | 'applied' | 'discarded' | 'rolledBack' | 'byHand' | 'idle'; calls: string[]; row?: Row; step?: number }
+  last: { kind: 'staged' | 'applied' | 'discarded' | 'rolledBack' | 'byHand' | 'idle'; calls: string[] }
 }
 
 const line = (grid: string): boolean[] => [...grid.replace(/\|/g, '')].map(c => c !== '.')
@@ -101,6 +101,12 @@ export type Action =
 export const TEMPO_RANGE = [60, 180] as const
 const clamp = (value: number, low: number, high: number) => Math.min(high, Math.max(low, value))
 
+/** An edit by hand goes into the project at once. A waiting draft is planned again on top of it, so applying keeps the edit. */
+function byHand(session: Session, live: Pattern): Session {
+  const { staged } = session
+  return { ...session, live, staged: staged && { id: staged.id, ...plan(live, staged.id) }, last: { kind: 'byHand', calls: ['fl_status'] } }
+}
+
 export function reduce(session: Session, action: Action): Session {
   const { live, staged, checkpoints } = session
   switch (action.type) {
@@ -121,14 +127,14 @@ export function reduce(session: Session, action: Action): Session {
     }
     case 'toggle': {
       const steps = { ...live.steps, [action.row]: live.steps[action.row].map((on, i) => (i === action.step ? !on : on)) }
-      return { ...session, live: { ...live, steps }, last: { kind: 'byHand', calls: ['fl_status'], row: action.row, step: action.step } }
+      return byHand(session, { ...live, steps })
     }
     case 'tempo':
-      return { ...session, live: { ...live, tempo: Math.round(clamp(action.value, ...TEMPO_RANGE)) }, last: { kind: 'byHand', calls: ['fl_status'] } }
+      return byHand(session, { ...live, tempo: Math.round(clamp(action.value, ...TEMPO_RANGE)) })
     case 'level': {
       const levels: Pattern['levels'] = [...live.levels]
       levels[action.strip] = clamp(action.value, 0, 1)
-      return { ...session, live: { ...live, levels }, last: { kind: 'byHand', calls: ['fl_status'] } }
+      return byHand(session, { ...live, levels })
     }
   }
 }
