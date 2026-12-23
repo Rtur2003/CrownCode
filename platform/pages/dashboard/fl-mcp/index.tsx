@@ -119,7 +119,7 @@ const FlMcpDashboardPage: NextPage = () => {
             const saved = localStorage.getItem(STORAGE_KEY)
             if (saved) {
               const parsed = JSON.parse(saved)
-              if (parsed?.key && (!parsed.license_id || parsed.license_id === data.license.id)) {
+              if (parsed?.key && parsed.license_id === data.license.id) {
                 cachedKey = parsed.key
               }
             }

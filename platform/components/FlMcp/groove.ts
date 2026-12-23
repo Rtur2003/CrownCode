@@ -12,6 +12,8 @@ export class Groove {
   private ducker: GainNode | null = null
   private noise: AudioBuffer | null = null
   private timer = 0
+  /** Changes with every start and stop, so a start that is still waiting for the sound device knows it was called off. */
+  private run = 0
   private nextAt = 0
   private nextStep = 0
   private queue: { step: number; at: number }[] = []
@@ -31,9 +33,10 @@ export class Groove {
 
   async start(): Promise<void> {
     if (this.playing) {return}
+    const run = ++this.run
     const context = this.context ?? this.build()
-    if (context.state === 'suspended') {await context.resume()}
-    if (this.playing) {return}
+    if (context.state !== 'running') {await context.resume()}
+    if (run !== this.run) {return}
     this.nextStep = 0
     this.nextAt = context.currentTime + 0.06
     this.queue = []
@@ -42,6 +45,7 @@ export class Groove {
   }
 
   stop(): void {
+    this.run++
     window.clearInterval(this.timer)
     this.timer = 0
     this.queue = []
