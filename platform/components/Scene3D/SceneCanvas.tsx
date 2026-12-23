@@ -5,6 +5,8 @@ import { WebGLGuard } from '@/components/UI/WebGLGuard'
 
 const SAMPLES = 90
 const SLOW = 1 / 45
+/** A longer gap is a hidden tab or a one-time load, not the pace of the scene. */
+const PAUSE = 0.1
 
 /** Asks for fewer pixels while the graphics card cannot keep up. */
 function FrameRate({ onSlow }: { onSlow: () => void }) {
@@ -12,7 +14,7 @@ function FrameRate({ onSlow }: { onSlow: () => void }) {
   useFrame((_, delta) => {
     const sample = spent.current
     sample.frames += 1
-    sample.seconds += delta
+    sample.seconds += Math.min(delta, PAUSE)
     if (sample.frames < SAMPLES) {return}
     if (sample.seconds / SAMPLES > SLOW) {onSlow()}
     sample.frames = 0

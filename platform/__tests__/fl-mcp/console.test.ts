@@ -83,6 +83,12 @@ describe('the draft', () => {
     expect(session.live.steps.hat[0]).toBe(!INITIAL_PATTERN.steps.hat[0])
   })
 
+  it('replaces only what its calls set', () => {
+    const { live } = play([{ type: 'ask', id: 'trap' }, { type: 'toggle', row: 'kick', step: 1 }, { type: 'level', strip: 4, value: 0.3 }, { type: 'apply' }])
+    expect(live.steps).toEqual(plan(INITIAL_PATTERN, 'trap').pattern.steps)
+    expect(live.levels[4]).toBe(0.3)
+  })
+
   it('keeps an edit made by hand while the draft was waiting', () => {
     const turned = play([{ type: 'ask', id: 'hats' }, { type: 'toggle', row: 'kick', step: 1 }, { type: 'level', strip: 4, value: 0.3 }, { type: 'tempo', value: 90 }])
     expect(turned.staged?.id).toBe('hats')

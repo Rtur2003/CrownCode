@@ -5,10 +5,9 @@
 import React, { useCallback, useEffect, useState, type CSSProperties } from 'react'
 import dynamic from 'next/dynamic'
 import { useReducedMotion } from 'motion/react'
-import { useLateMount } from '@/components/Scene3D/useLateMount'
+import { useScene } from '@/components/Scene3D/useScene'
 import { useStageFrame } from '@/components/Scene3D/useStageFrame'
 import { CodeText } from '@/components/UI/CodeText'
-import { hasWebGL } from '@/components/UI/WebGLGuard'
 import { useLanguage } from '@/context/LanguageContext'
 import { PrintedLine } from './PrintedLine'
 import { EDITS, flip, has, runFor, type EditId, type Mask, type Severity } from './edits'
@@ -40,15 +39,12 @@ export const PressStage: React.FC<{ copy: PressCopy; children: React.ReactNode }
   const { language } = useLanguage()
   const { worldRef, slotRef, rect, active } = useStageFrame()
   const reducedMotion = useReducedMotion() ?? false
-  const late = useLateMount()
+  const { mounted, ready, onReady, onFail } = useScene(active)
   const [mask, setMask] = useState<Mask>(FIRST)
   const [printed, setPrinted] = useState<Mask>(FIRST)
   const [pulls, setPulls] = useState(0)
-  const [ready, setReady] = useState(false)
-  const [flat, setFlat] = useState(false)
-  useEffect(() => setFlat(!hasWebGL()), [])
 
-  const live = ready && active && !flat
+  const live = ready && active
   useEffect(() => {
     const timer = window.setTimeout(() => setPrinted(mask), live ? PULL_LIMIT_MS : 0)
     return () => window.clearTimeout(timer)
@@ -56,11 +52,6 @@ export const PressStage: React.FC<{ copy: PressCopy; children: React.ReactNode }
 
   const toggle = useCallback((id: EditId) => setMask(was => flip(was, id)), [])
   const pull = useCallback(() => setPulls(count => count + 1), [])
-  const onReady = useCallback(() => setReady(true), [])
-  const onFail = useCallback(() => {
-    setReady(false)
-    setFlat(true)
-  }, [])
 
   const pulling = printed !== mask
   const run = runFor(printed)
@@ -73,7 +64,7 @@ export const PressStage: React.FC<{ copy: PressCopy; children: React.ReactNode }
   return (
     <div className={`${show.stage} ${styles.stage}`} data-ready={ready || undefined}>
       <div ref={worldRef} className={show.world} style={rect ? { '--reach': `${rect.y + rect.height * 1.25}px` } as CSSProperties : undefined} aria-hidden="true">
-        {late && !flat && (
+        {mounted && (
           <PressScene
             mask={mask} pulls={pulls} severity={copy.severity} rect={rect} active={active} reducedMotion={reducedMotion}
             onToggle={toggle} onPull={pull} onPrinted={setPrinted} onReady={onReady} onFail={onFail}
