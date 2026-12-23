@@ -96,7 +96,7 @@ export function fitCamera(
   rect: Rect,
   box: THREE.Box3,
   direction: THREE.Vector3,
-): number {
+): void {
   const { width, height } = size
   const target = box.getCenter(new THREE.Vector3())
   const along = direction.clone().normalize()
@@ -124,7 +124,6 @@ export function fitCamera(
   camera.far = distance * 5
   camera.setViewOffset(width, height, (left + right) / 2 - (rect.x + rect.width / 2), (top + bottom) / 2 - (rect.y + rect.height / 2), width, height)
   camera.updateProjectionMatrix()
-  return distance
 }
 
 /** Font families as the canvas needs them: next/font gives them generated names. */

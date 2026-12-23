@@ -5,12 +5,13 @@
  * Client-only (loaded with next/dynamic, ssr: false).
  */
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { useCallback, useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
-import { WebGLGuard } from '@/components/UI/WebGLGuard'
+import { useCanvasFonts, useFirstPicture, useSway } from '@/components/Scene3D/hooks'
+import { SceneCanvas } from '@/components/Scene3D/SceneCanvas'
 import {
-  canvasTexture, centredText, contactShadow, fitCamera, fontFamily, loadFonts, partGeometry,
+  canvasTexture, centredText, contactShadow, fitCamera, fontFamily, partGeometry,
   useDisposable, useParts, useStudioLight, Z_UP, type Rect, type Softbox,
 } from '@/components/Scene3D/studio'
 import type { Groove } from './groove'
@@ -45,12 +46,15 @@ export interface ConsoleSceneProps {
   active: boolean
   reducedMotion: boolean
   onReady?: () => void
+  onFail: () => void
 }
 
 const ROW_COLORS = ['#ff3d0a', '#ff7a0a', '#ffb52e', '#ff5530'].map(hex => new THREE.Color(hex))
 const STAGED = new THREE.Color('#a9d4ff')
 const VIEW = new THREE.Vector3(-0.2, 1.02, 1.32)
 const COUNT = ROWS.length * STEPS
+const FONTS = [['40px', 'heading'], ['500 30px', 'mono']] as const
+const SWAY = { drift: 0.025, speed: 0.22, turn: 0.05, tilt: 0.022 }
 const LIGHTS: readonly Softbox[] = [
   { position: [-14, 20, 8], size: [20, 7], color: '#ffe2bd', intensity: 9 },
   { position: [16, 12, -14], size: [26, 5], color: '#ffb765', intensity: 10 },
@@ -164,16 +168,6 @@ const meterFragment = /* glsl */ `
   }
 `
 
-function useCanvasFonts(): boolean {
-  const [ready, setReady] = useState(false)
-  useEffect(() => {
-    let alive = true
-    void loadFonts(`40px ${fontFamily('heading')}`, `500 30px ${fontFamily('mono')}`).then(() => { if (alive) {setReady(true)} })
-    return () => { alive = false }
-  }, [])
-  return ready
-}
-
 /** Printed labels: channel names, strip names, the badge. */
 function Decals({ labels, fonts }: { labels: ConsoleLabels; fonts: boolean }) {
   const deck = useDisposable(() => canvasTexture(2048, 700).texture, [])
@@ -256,17 +250,19 @@ const SCREEN_PX = [1184, 332] as const
 /** The console's display: tempo, state, and the calls being made. */
 function Display({ session, groove, playing, labels, fonts, reducedMotion }: Pick<ConsoleSceneProps, 'session' | 'groove' | 'playing' | 'labels' | 'reducedMotion'> & { fonts: boolean }) {
   const screen = useDisposable(() => canvasTexture(...SCREEN_PX), [])
-  const typed = useRef({ key: '', at: 0, shown: -1, step: -2 })
+  const typed = useRef({ key: '', seconds: 0, shown: -1, step: -2 })
   const { live, staged, last } = session
   const lines = staged ? staged.calls : last.calls
-  const key = lines.join('\n') + last.kind + live.tempo
+  const mode = staged ? labels.waiting : playing ? labels.playing : labels.live
+  const key = [...lines, last.kind, live.tempo, mode].join('\n')
 
-  useFrame(({ clock }) => {
+  useFrame((_, delta) => {
     if (!fonts) {return}
     const state = typed.current
-    if (state.key !== key) {Object.assign(state, { key, at: clock.elapsedTime, shown: -1 })}
+    state.seconds += delta
+    if (state.key !== key) {Object.assign(state, { key, seconds: 0, shown: -1 })}
     const total = lines.reduce((sum, text) => sum + Math.min(text.length, 58) + 6, 0)
-    const shown = reducedMotion ? total : Math.min(total, Math.floor((clock.elapsedTime - state.at) * 150))
+    const shown = reducedMotion ? total : Math.min(total, Math.floor(state.seconds * 150))
     const step = groove.step()
     if (shown === state.shown && step === state.step) {return}
     state.shown = shown
@@ -289,7 +285,7 @@ function Display({ session, groove, playing, labels, fonts, reducedMotion }: Pic
     c.fillText('BPM', after, 74)
     c.textAlign = 'right'
     c.fillStyle = staged ? '#cfe6ff' : amber
-    c.fillText(staged ? labels.waiting : playing ? labels.playing : labels.live, w - 34, 66)
+    c.fillText(mode, w - 34, 66)
     for (let i = 0; i < STEPS; i++) {
       c.fillStyle = i === step ? '#fff0d2' : i % 4 === 0 ? '#7d4a17' : '#43270c'
       c.fillRect(34 + i * ((w - 68) / STEPS), 96, (w - 68) / STEPS - 8, i === step ? 9 : 5)
@@ -337,10 +333,10 @@ function dragValue(event: ThreeEvent<PointerEvent>, start: number, perPixel: num
   window.addEventListener('pointercancel', end)
 }
 
-function Scene({ session, dispatch, groove, playing, onPlay, labels, focus, rect, reducedMotion, onReady }: Omit<ConsoleSceneProps, 'active'>) {
-  const { camera, size, gl, setDpr } = useThree()
+function Scene({ session, dispatch, groove, playing, onPlay, labels, focus, rect, reducedMotion, onReady }: Omit<ConsoleSceneProps, 'active' | 'onFail'>) {
+  const { camera, size, gl } = useThree()
   const parts = useParts(MODEL_URL, PART_NAMES)
-  const fonts = useCanvasFonts()
+  const fonts = useCanvasFonts(FONTS)
   useStudioLight(LIGHTS, '#0b0908', 1)
 
   const rig = useRef<THREE.Group>(null)
@@ -353,9 +349,6 @@ function Scene({ session, dispatch, groove, playing, onPlay, labels, focus, rect
   const time = useRef(0)
   const lastStep = useRef(-1)
   const levels = useRef({ now: [0, 0, 0, 0, 0], peak: [0, 0, 0, 0, 0] })
-  const pointer = useRef({ x: 0, y: 0 })
-  const frames = useRef<number[]>([])
-  const ready = useRef(false)
 
   const padGeometry = useDisposable(() => partGeometry(parts.Pad), [parts])
   const glow = useMemo(() => new THREE.InstancedBufferAttribute(new Float32Array(COUNT * 4), 4).setUsage(THREE.DynamicDrawUsage), [])
@@ -431,15 +424,8 @@ function Scene({ session, dispatch, groove, playing, onPlay, labels, focus, rect
     fitCamera(camera as THREE.PerspectiveCamera, size, rect, BOUNDS, VIEW)
   }, [camera, size, rect])
 
-  useEffect(() => {
-    if (reducedMotion) {return}
-    const move = (e: PointerEvent) => {
-      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1
-      pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1
-    }
-    window.addEventListener('pointermove', move, { passive: true })
-    return () => window.removeEventListener('pointermove', move)
-  }, [reducedMotion])
+  useSway(rig, SWAY, reducedMotion)
+  useFirstPicture(fonts && rect !== null, onReady)
 
   const color = useMemo(() => new THREE.Color(), [])
   const matrix = useMemo(() => new THREE.Matrix4(), [])
@@ -519,27 +505,7 @@ function Scene({ session, dispatch, groove, playing, onPlay, labels, focus, rect
       group.position.z = -0.05 * pressed.current[name] - (name === 'play' && playing ? 0.03 : 0)
     }
 
-    if (!reducedMotion) {
-      discMaterial.uniforms.uTurn.value += dt * (playing ? 3.4 : 0.35)
-      if (rig.current) {
-        const k = 1 - Math.exp(-dt * 2.5)
-        rig.current.rotation.y += (Math.sin(t * 0.22) * 0.025 + pointer.current.x * 0.05 - rig.current.rotation.y) * k
-        rig.current.rotation.x += (pointer.current.y * 0.022 - rig.current.rotation.x) * k
-      }
-    }
-
-    const samples = frames.current
-    samples.push(delta)
-    if (samples.length === 90) {
-      const average = samples.reduce((a, b) => a + b, 0) / samples.length
-      const dpr = gl.getPixelRatio()
-      if (average > 1 / 45 && dpr > 1) {setDpr(Math.max(1, dpr - 0.25))}
-      samples.length = 0
-    }
-    if (!ready.current && fonts && rect) {
-      ready.current = true
-      requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()))
-    }
+    if (!reducedMotion) {discMaterial.uniforms.uTurn.value += dt * (playing ? 3.4 : 0.35)}
   })
 
   const hover = useCallback((on: boolean) => { gl.domElement.style.cursor = on ? 'pointer' : '' }, [gl])
@@ -669,22 +635,10 @@ function ButtonFace({ width, label, fonts, lit, color }: { width: number; label:
   )
 }
 
-export default function ConsoleScene({ active, ...props }: ConsoleSceneProps) {
-  const [maxDpr] = useState(() => Math.min(window.devicePixelRatio || 1, window.innerWidth < 800 ? 2 : 1.75))
+export default function ConsoleScene({ active, onFail, ...props }: ConsoleSceneProps) {
   return (
-    <WebGLGuard>
-      <Canvas
-        frameloop={active ? 'always' : 'never'}
-        dpr={[1, maxDpr]}
-        camera={{ fov: 26, near: 1, far: 120, position: [0, 12, 20] }}
-        gl={{ antialias: true, alpha: true, stencil: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1.05 }}
-        style={{ touchAction: 'pan-y' }}
-        aria-hidden="true"
-      >
-        <Suspense fallback={null}>
-          <Scene {...props} />
-        </Suspense>
-      </Canvas>
-    </WebGLGuard>
+    <SceneCanvas fov={26} far={120} exposure={1.05} active={active} onFail={onFail}>
+      <Scene {...props} />
+    </SceneCanvas>
   )
 }

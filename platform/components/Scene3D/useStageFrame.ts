@@ -8,16 +8,19 @@ export interface StageFrame {
   slotRef: RefObject<HTMLDivElement | null>
   /** The slot inside the canvas, in pixels; null until measured. */
   rect: Rect | null
-  /** The stage is on screen; scenes stop drawing otherwise. */
+  /** The canvas is on screen; scenes stop drawing otherwise. */
   active: boolean
+  /** Any part of the stage is on screen, its controls included. */
+  near: boolean
 }
 
-/** Measures where the page's layout leaves room for the 3D object, and whether the stage is on screen. */
+/** Measures where the page's layout leaves room for the 3D object, and which part of the stage is on screen. */
 export function useStageFrame(): StageFrame {
   const worldRef = useRef<HTMLDivElement>(null)
   const slotRef = useRef<HTMLDivElement>(null)
   const [rect, setRect] = useState<Rect | null>(null)
   const [active, setActive] = useState(true)
+  const [near, setNear] = useState(true)
 
   useEffect(() => {
     const world = worldRef.current
@@ -32,14 +35,18 @@ export function useStageFrame(): StageFrame {
     measure()
     const resize = new ResizeObserver(measure)
     resize.observe(world)
-    resize.observe(slot)
-    const seen = new IntersectionObserver(entries => setActive(entries[entries.length - 1].isIntersecting), { rootMargin: '80px' })
+    // The slot also moves when something beside or above it changes size.
+    for (const part of slot.parentElement?.children ?? []) {resize.observe(part)}
+    const seen = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {(target === world ? setActive : setNear)(isIntersecting)}
+    }, { rootMargin: '80px' })
     seen.observe(world)
+    if (world.parentElement) {seen.observe(world.parentElement)}
     return () => {
       resize.disconnect()
       seen.disconnect()
     }
   }, [])
 
-  return { worldRef, slotRef, rect, active }
+  return { worldRef, slotRef, rect, active, near }
 }

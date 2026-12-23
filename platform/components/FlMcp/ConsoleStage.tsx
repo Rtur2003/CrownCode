@@ -50,7 +50,7 @@ const Call: React.FC<{ text: string }> = ({ text }) => {
 
 export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNode }> = ({ copy, children }) => {
   const { language } = useLanguage()
-  const { worldRef, slotRef, rect, active } = useStageFrame()
+  const { worldRef, slotRef, rect, active, near } = useStageFrame()
   const reducedMotion = useReducedMotion() ?? false
   const late = useLateMount()
   const [session, dispatch] = useReducer(reduce, INITIAL_SESSION)
@@ -74,11 +74,11 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
       stop()
       return
     }
-    groove.start().then(() => setPlaying(true), () => setPlaying(false))
+    groove.start().then(() => setPlaying(groove.playing), () => setPlaying(false))
   }, [groove, stop])
 
   // The loop belongs to the stage: it ends when the stage is scrolled away or the tab is hidden.
-  useEffect(() => { if (!active) {stop()} }, [active, stop])
+  useEffect(() => { if (!near) {stop()} }, [near, stop])
   useEffect(() => {
     const hide = () => { if (document.hidden) {stop()} }
     document.addEventListener('visibilitychange', hide)
@@ -99,6 +99,10 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
     apply: copy.apply, rollback: copy.rollback, live: copy.live, waiting: copy.waiting, playing: copy.playing,
   }), [copy, staged])
   const onReady = useCallback(() => setReady(true), [])
+  const onFail = useCallback(() => {
+    setReady(false)
+    setFlat(true)
+  }, [])
 
   return (
     <div className={`${show.stage} ${styles.stage}`} data-ready={ready || undefined} data-flat={flat || undefined}>
@@ -106,7 +110,7 @@ export const ConsoleStage: React.FC<{ copy: ConsoleCopy; children: React.ReactNo
         {late && !flat && (
           <ConsoleScene
             session={session} dispatch={dispatch} groove={groove} playing={playing} onPlay={toggle} labels={labels}
-            focus={focus} rect={rect} active={active} reducedMotion={reducedMotion} onReady={onReady}
+            focus={focus} rect={rect} active={active} reducedMotion={reducedMotion} onReady={onReady} onFail={onFail}
           />
         )}
       </div>

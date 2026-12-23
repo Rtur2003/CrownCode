@@ -6,12 +6,13 @@
  * Client-only (loaded with next/dynamic, ssr: false).
  */
 
-import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { Canvas, useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
+import { useEffect, useMemo, useRef } from 'react'
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber'
 import * as THREE from 'three'
-import { WebGLGuard } from '@/components/UI/WebGLGuard'
+import { useCanvasFonts, useFirstPicture, useSway } from '@/components/Scene3D/hooks'
+import { SceneCanvas } from '@/components/Scene3D/SceneCanvas'
 import {
-  canvasTexture, centredText, contactShadow, fitCamera, fontFamily, loadFonts, partGeometry,
+  canvasTexture, centredText, contactShadow, fitCamera, fontFamily, partGeometry,
   useDisposable, useParts, useStudioLight, Z_UP, type CanvasSurface, type Rect, type Softbox,
 } from '@/components/Scene3D/studio'
 import { EDITS, has, runFor, TITLE_LINE, type EditId, type Mask, type Severity } from './edits'
@@ -31,6 +32,7 @@ export interface PressSceneProps {
   /** The proof is open again, showing this type. */
   onPrinted: (mask: Mask) => void
   onReady?: () => void
+  onFail: () => void
 }
 
 const VIEW = new THREE.Vector3(-0.16, 0.5, 1)
@@ -43,6 +45,8 @@ const LIGHTS: readonly Softbox[] = [
   { position: [0, 26, 0], size: [30, 6], color: '#ffffff', intensity: 6 },
   { position: [-3, -7, 20], size: [26, 5], color: '#ffdfb5', intensity: 3 },
 ]
+const FONTS = [['104px', 'base'], ['40px', 'heading'], ['500 88px', 'mono']] as const
+const SWAY = { drift: 0.02, speed: 0.2, turn: 0.045, tilt: 0.016 }
 const LAYERS = 7
 const RELIEF = 0.034
 const TYPE_PX = [2048, 940] as const
@@ -154,19 +158,17 @@ const FIBRE = /* glsl */ `
   }
 `
 
-function Scene({ mask, pulls, severity, rect, reducedMotion, onToggle, onPull, onPrinted, onReady }: Omit<PressSceneProps, 'active'>) {
-  const { camera, size, gl, setDpr } = useThree()
+function Scene({ mask, pulls, severity, rect, reducedMotion, onToggle, onPull, onPrinted, onReady }: Omit<PressSceneProps, 'active' | 'onFail'>) {
+  const { camera, size, gl } = useThree()
   const parts = useParts(MODEL_URL, PART_NAMES)
   useStudioLight(LIGHTS, '#0a0b0a', 0.78)
-  const [fonts, setFonts] = useState(false)
+  const fonts = useCanvasFonts(FONTS)
 
   const rig = useRef<THREE.Group>(null)
   const lid = useRef<THREE.Group>(null)
   const cylinder = useRef<THREE.Group>(null)
   const slugs = useRef<THREE.InstancedMesh>(null)
-  const pointer = useRef({ x: 0, y: 0 })
-  const frames = useRef<number[]>([])
-  const ready = useRef(false)
+  const time = useRef(0)
   const wanted = useRef({ mask, pulls })
   const handlers = useRef({ onPrinted })
   const machine = useRef({
@@ -195,11 +197,6 @@ function Scene({ mask, pulls, severity, rect, reducedMotion, onToggle, onPull, o
     return surface
   }, [])
 
-  useEffect(() => {
-    let alive = true
-    void loadFonts(`104px ${fontFamily('base')}`, `40px ${fontFamily('heading')}`, `500 88px ${fontFamily('mono')}`).then(() => { if (alive) {setFonts(true)} })
-    return () => { alive = false }
-  }, [])
   useEffect(() => {
     if (!fonts) {return}
     const { type, printed } = machine.current
@@ -312,15 +309,8 @@ function Scene({ mask, pulls, severity, rect, reducedMotion, onToggle, onPull, o
     fitCamera(camera as THREE.PerspectiveCamera, size, rect, BOUNDS, VIEW)
   }, [camera, size, rect])
 
-  useEffect(() => {
-    if (reducedMotion) {return}
-    const move = (e: PointerEvent) => {
-      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1
-      pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1
-    }
-    window.addEventListener('pointermove', move, { passive: true })
-    return () => window.removeEventListener('pointermove', move)
-  }, [reducedMotion])
+  useSway(rig, SWAY, reducedMotion)
+  useFirstPicture(fonts && rect !== null, onReady)
 
   const matrix = useMemo(() => new THREE.Matrix4(), [])
   const setSlugs = (mesh: THREE.InstancedMesh) => {
@@ -328,8 +318,9 @@ function Scene({ mask, pulls, severity, rect, reducedMotion, onToggle, onPull, o
     mesh.instanceMatrix.needsUpdate = true
   }
 
-  useFrame(({ clock }, delta) => {
+  useFrame((_, delta) => {
     const dt = Math.min(delta, 0.1)
+    time.current += dt
     const m = machine.current
     const { mask: target, pulls: asked } = wanted.current
     const step = target === m.next ? dt : dt * HURRY
@@ -396,31 +387,12 @@ function Scene({ mask, pulls, severity, rect, reducedMotion, onToggle, onPull, o
         roll = m.side
       }
     } else if (!reducedMotion) {
-      paperUniforms.uBow.value = 0.1 + 0.012 * Math.sin(clock.elapsedTime * 0.9)
+      paperUniforms.uBow.value = 0.1 + 0.012 * Math.sin(time.current * 0.9)
     }
     if (lid.current) {lid.current.rotation.x = LID.closed + (LID.open - LID.closed) * open}
     if (cylinder.current) {
       cylinder.current.position.x = roll * CYLINDER.park
       cylinder.current.rotation.y = (roll * CYLINDER.park) / CYLINDER.radius
-    }
-
-    if (rig.current && !reducedMotion) {
-      const k = 1 - Math.exp(-dt * 2.5)
-      rig.current.rotation.y += (Math.sin(clock.elapsedTime * 0.2) * 0.02 + pointer.current.x * 0.045 - rig.current.rotation.y) * k
-      rig.current.rotation.x += (pointer.current.y * 0.016 - rig.current.rotation.x) * k
-    }
-
-    const samples = frames.current
-    samples.push(delta)
-    if (samples.length === 90) {
-      const average = samples.reduce((a, b) => a + b, 0) / samples.length
-      const dpr = gl.getPixelRatio()
-      if (average > 1 / 45 && dpr > 1) {setDpr(Math.max(1, dpr - 0.25))}
-      samples.length = 0
-    }
-    if (!ready.current && rect) {
-      ready.current = true
-      requestAnimationFrame(() => requestAnimationFrame(() => onReady?.()))
     }
   })
 
@@ -495,22 +467,10 @@ function Scene({ mask, pulls, severity, rect, reducedMotion, onToggle, onPull, o
   )
 }
 
-export default function PressScene({ active, ...props }: PressSceneProps) {
-  const [maxDpr] = useState(() => Math.min(window.devicePixelRatio || 1, window.innerWidth < 800 ? 2 : 1.75))
+export default function PressScene({ active, onFail, ...props }: PressSceneProps) {
   return (
-    <WebGLGuard>
-      <Canvas
-        frameloop={active ? 'always' : 'never'}
-        dpr={[1, maxDpr]}
-        camera={{ fov: 24, near: 1, far: 140, position: [0, 12, 24] }}
-        gl={{ antialias: true, alpha: true, stencil: false, powerPreference: 'high-performance', toneMapping: THREE.ACESFilmicToneMapping, toneMappingExposure: 1 }}
-        style={{ touchAction: 'pan-y' }}
-        aria-hidden="true"
-      >
-        <Suspense fallback={null}>
-          <Scene {...props} />
-        </Suspense>
-      </Canvas>
-    </WebGLGuard>
+    <SceneCanvas fov={24} far={140} exposure={1} active={active} onFail={onFail}>
+      <Scene {...props} />
+    </SceneCanvas>
   )
 }
