@@ -204,18 +204,18 @@
         ]
       },
       "flMcp": {
-        "title": "FL-MCP: Local MCP Server & Studio for FL Studio",
-        "description": "MIT-licensed FL Studio MCP server (v0.3.0) and FL-MCP Studio desktop app. Live verified on FL Studio 2025 v25.2.5 [build 5319] with 894 offline tests, 14 flat-schema tools (~4k tokens), real dB/Hz plugin control and BS.1770-4 LUFS mastering.",
-        "showroomDescription": "Local MCP server and Studio app for FL Studio 2025 (v0.3.0) with real dB/Hz plugin control and BS.1770 metering.",
-        "status": "Live Verified · v0.3.0",
-        "stats": "Desktop · v0.3.0 · FL Studio 2025",
+        "title": "FL-MCP: FL Studio MCP server",
+        "description": "Free, open-source MCP server for FL Studio. Ask Claude, Cursor or any MCP client for a beat, a mix or a master, then apply the draft or roll it back.",
+        "showroomDescription": "Lets Claude, Cursor and other AI apps work in FL Studio. In draft mode you check each edit before it lands.",
+        "status": "Version 0.7.0",
+        "stats": "Free, MIT licensed",
         "features": [
-          "14 Flat-Schema Tools (~4k tokens)",
-          "FL-MCP Studio Desktop App",
-          "Live Verified: FL Studio 2025",
-          "894 Automated Offline Tests"
+          "14 tools for FL Studio",
+          "Drafts and rollback",
+          "18 playbooks",
+          "Tested live on FL Studio 2025"
         ],
-        "heading": "FL Studio 2025 MCP Bridge"
+        "heading": "Connect Claude or Cursor to FL Studio"
       },
       "kognita": {
         "title": "Kognita",
@@ -225,12 +225,17 @@
         "stats": "Desktop · Local data"
       },
       "promptLibrary": {
-        "title": "Prompt Library: prompts for Claude coding agents",
-        "description": "A set of prompts for Claude coding agents, built on the APEI cycle, with a skill that routes each task to the right prompt.",
-        "showroomDescription": "Prompts for Claude coding agents, routed to the task at hand.",
-        "status": "On GitHub",
-        "stats": "MIT · About 35 prompts",
-        "heading": "Start here"
+        "title": "APEI: Claude Code Plugin That Checks AI Code",
+        "description": "Free Claude Code plugin and GitHub Action that finds skipped tests, lowered thresholds and fake packages in AI-written code. 15 skills, 3 agents, 45 prompts.",
+        "showroomDescription": "Finds out whether AI-written code passed because it is right. A Claude Code plugin and a GitHub Action, with 45 prompts.",
+        "status": "Version 3.0.0",
+        "stats": "Free, MIT licensed",
+        "features": [
+          "Finds weakened tests in a diff",
+          "Checks that a package exists",
+          "Works in CI with any agent",
+          "45 prompts and 10 guides"
+        ]
       }
     }
   },
@@ -339,7 +344,8 @@
         "vote": "Crown Vote",
         "noirGrain": "Noir & Grain",
         "creatorStudio": "Creator Studio",
-        "systemStatus": "System Status"
+        "systemStatus": "System Status",
+        "apei": "APEI"
       },
       "developer": {
         "title": "Developer",
@@ -895,6 +901,7 @@
       "network": "Network error",
       "fileSize": "File size too large",
       "fileType": "Unsupported file type",
+      "copy": "Could not copy. Select the text and copy it yourself.",
       "upload": "Upload failed"
     },
     "warning": {
@@ -1662,298 +1669,383 @@
   },
   "flMcpPage": {
     "meta": {
-      "title": "FL-MCP v0.3.0: FL Studio MCP Server & Studio",
-      "description": "MIT-licensed FL Studio MCP server and FL-MCP Studio app: 14 flat-schema tools, real dB/Hz plugin control, BS.1770-4 LUFS metering and .flp synthesis.",
-      "keywords": "FL Studio MCP, FL-MCP v0.3.0, FL-MCP Studio, Claude Desktop FL Studio, Claude Code plugin, loopMIDI, IAC Driver, BS.1770 LUFS, .flp parser"
+      "title": "FL-MCP: FL Studio MCP Server for Claude & Cursor",
+      "description": "Free, open-source MCP server for FL Studio. Ask Claude, Cursor or any MCP client for a beat, a mix or a master, check the draft, then apply it or roll it back."
     },
-    "hero": {
-      "badge": "FL-MCP v0.3.0 · MIT License · Local First",
-      "title": "FL Studio 2025 Control Over MCP",
-      "subtitle": "14 flat-schema tools (~4k tokens) and the zero-terminal FL-MCP Studio app. Mix in real dB/Hz, meter BS.1770 LUFS and build .flp projects locally.",
-      "getStarted": "Download & Install",
-      "viewDocs": "Technical Docs & FAQ",
-      "liveDemoBadge": "Live Verified: FL Studio 2025 v25.2.5 [build 5319] · API 40 · 17 deep checks · 894 offline tests",
-      "modals": {
-        "downloadTitle": "Download FL-MCP v0.3.0 & Studio",
-        "downloadSubtitle": "Free MIT open-source local software for Windows, macOS and Linux.",
-        "platformLabel": "Choose package or bundle",
-        "downloadButton": "Continue to Release Package",
-        "supportTitle": "Optional Open-Source Sponsorship",
-        "supportBody": "FL-MCP and FL-MCP Studio are 100% free and MIT licensed with no telemetry or lock-in. If it speeds up your studio workflow, voluntary support helps fund maintenance and upcoming builds.",
-        "supportButton": "Sponsor on GitHub Sponsors",
-        "supportNote": "FL-MCP has no paid plans or checkout walls. Voluntary software sponsorships are processed strictly through GitHub Sponsors.",
-        "docsTitle": "Architecture, Privacy Boundary & FAQ",
-        "docsSubtitle": "Detailed engineering reference for Scripting API 40, hidden render, local data guarantees and common questions.",
-        "tabArchitecture": "5-Layer Architecture",
-        "tabLicense": "License & Privacy",
-        "tabFaq": "FAQ",
-        "close": "Close"
-      }
+    "stage": {
+      "line": "FL Studio MCP server with drafts and rollback",
+      "lead": "Ask Claude, Cursor or another MCP client for a beat, a mix or a master. In draft mode every edit waits until you apply it, and a rollback takes applied edits out again.",
+      "setup": "Set it up",
+      "source": "Source on GitHub",
+      "facts": "Version {version}, free and open source"
     },
-    "verification": {
-      "title": "Verification & Runtime Support",
-      "subtitle": "Tested directly against live FL Studio 2025 on Windows 11 alongside deterministic CI simulation suites.",
-      "liveLabel": "Live DAW Target",
-      "liveValue": "FL Studio 2025 v25.2.5",
-      "liveDetail": "Producer Edition build 5319, Scripting API 40 (fl-mcp selftest --deep passed 17 of 17 checks)",
-      "offlineLabel": "Automated Suite",
-      "offlineValue": "894 Passing Tests",
-      "offlineDetail": "fl-studio-api-stubs, loopback MIDI bridge, .flp binary parser/writer, BS.1770-4 audio, HTTP/SSE, Desktop",
-      "platformsLabel": "OS & MIDI Bridges",
-      "platformsValue": "Win · macOS · Linux",
-      "platformsDetail": "Windows x86_64 & ARM64 (loopMIDI), macOS arm64 & x86_64 (IAC Driver), Linux (Wine paths)",
-      "clientsLabel": "Clients & Transports",
-      "clientsValue": "8 AI Hosts · 3 Modes",
-      "clientsDetail": "Claude Desktop (.mcpb), Claude Code plugin, Cursor, VS Code, Windsurf, Gemini, Antigravity, Codex · stdio, HTTP :8765, SSE"
-    },
-    "install": {
-      "title": "Two Paths to Connect",
-      "subtitle": "Pick the standalone graphical studio for zero terminal setup, or connect directly from your IDE and CLI over stdio or Streamable-HTTP.",
-      "studioTitle": "FL-MCP Studio (Desktop App · v0.3.0)",
-      "studioBadge": "Zero Python Required",
-      "studioDesc": "Standalone cross-platform binaries (fl-mcp-studio-<ver>-<os>-<arch>.zip or .tar.gz) inside a dark neutral graphite (#141518) hardware DAW interface.",
-      "studioFeatures": [
-        "1-click FL Studio controller script installer and 1-click AI client registration",
-        "Live DAW Transport, BPM control, calibrated dB mixer faders with Mute, Solo and FX telemetry",
-        "Clickable 16-step FL Step Sequencer, Piano Roll chord queueing and 12-genre arranger",
-        "Background HTTP/SSE daemon toggle with live MIDI TX/RX and MCP request inspector"
-      ],
-      "studioDownloadCta": "Get Release Package on GitHub",
-      "studioPackageNote": "Archive assets: fl-mcp-studio-0.3.0-win-x64.zip, macos-arm64.tar.gz, linux-x64.tar.gz",
-      "cliTitle": "Plugin, .mcpb & Terminal Setup",
-      "cliBadge": "~4k Tool Schema Budget",
-      "cliDesc": "Copy the exact command or JSON config for your MCP host, or run fl-mcp selftest --deep to verify loopback ports.",
-      "copyButton": "Copy",
-      "copiedButton": "Copied"
-    },
-    "features": {
-      "title": "Engineering Over Playback Toy Tools",
-      "subtitle": "Flat JSON schemas without $ref, anyOf or title fields prevent schema bloat even on compact and local models.",
-      "tools": {
-        "title": "14 Flat-Schema Tools + Opt-in fl_desk",
-        "description": "Designed for predictable tool selection within a ~4k token budget across frontier and local weights.",
-        "schemaNote": "Protocols: stdio · Streamable-HTTP (http://127.0.0.1:8765/mcp) · SSE (/sse)",
-        "items": [
-          {
-            "name": "fl_param",
-            "role": "Parameter Solver & I/O",
-            "detail": "Finds stock and third-party VST parameters by name, writes real physical units (real=\"-18 dB\", settings=\"Threshold=-18 dB, Ratio=4:1\"), reads FX slots, routing and sidechain I/O via view=\"io\", and loads presets."
-          },
-          {
-            "name": "fl_produce",
-            "role": "12-Genre Seeded Arranger",
-            "detail": "Builds seeded multi-track arrangements across 12 genres directly into Channel Rack, multi-track MIDI, or binary .flp templates populated with .fst presets and .sf2 SoundFonts."
-          },
-          {
-            "name": "fl_audio & fl_mix",
-            "role": "BS.1770 Metering & Hidden Master",
-            "detail": "Measures LUFS-I, True Peak (dBTP), LRA, Crest Factor, stereo correlation and 7-band spectrum per ITU-R BS.1770-4 / EBU 3342. Balances role gain staging and runs parallel hidden desktop FL64.exe /R renders for iterative target-LUFS mastering."
-          },
-          {
-            "name": "fl_notes",
-            "role": "Piano Roll & Preview Queue",
-            "detail": "Queues named chord progressions (Am7@0:4, Fmaj7@4:4) to Piano Roll with real-time preview=true monitoring and tolerant float (0.0 to 1.0) or MIDI velocity inputs."
-          },
-          {
-            "name": "fl_library",
-            "role": "Acoustic Kit & Sample Ranker",
-            "detail": "Indexes local sample folders by brightness, decay tail and sub-bass weight so drum kit picks match genre spectral targets before inserting into channels."
-          },
-          {
-            "name": "fl_desk (opt-in)",
-            "role": "Stealth / Polite UI Automation",
-            "detail": "Explicitly enabled layer for workflows blocked by Scripting API. Uses PrintWindow + PostMessageW in stealth mode without stealing focus, or waits for idle input in polite mode, guarded by a (0,0) corner mouse failsafe."
-          }
-        ]
+    "console": {
+      "label": "Console demo",
+      "posterAlt": "A dark step sequencer with brass trim and wooden sides. Orange pads show the pattern in the project, pale blue pads show edits still waiting in the draft.",
+      "ask": "Ask for something",
+      "requests": {
+        "trap": "Make it trap, half-time, 142 BPM",
+        "hicaz": "Switch to oriental trap in D Hicaz",
+        "house": "Back to a house groove at 126",
+        "duck": "Duck the bass under the kick",
+        "hats": "The hats are too loud"
       },
-      "genreEngine": {
-        "title": "12-Genre Seeded Production Engine",
-        "description": "Deterministic seed control writes reproducible drum grooves, basslines, voicings and .flp/.fst/.sf2 templates.",
-        "items": [
-          "House (124-128 BPM, four-on-the-floor kick, offbeat open hats)",
-          "Techno (130-136 BPM, sub rumble low-end, hypnotic synth sequences)",
-          "Trance (136-140 BPM, rolling offbeat bass, euphoric supersaw progressions)",
-          "DnB (172-176 BPM, Reese bassline crossover, syncopated breakbeat ghosts)",
-          "Dubstep (140-150 BPM half-time, weighted sub bass, aggressive snare transients)",
-          "Trap (138-146 BPM, pitch-gliding 808s, 32nd hi-hat rolls)",
-          "Oriental Trap / Hicaz (135-142 BPM, Hicaz scale voicings, darbuka/bendir pocket)",
-          "Boom Bap (86-94 BPM, swung unquantized drums, chopped jazz seventh voicings)",
-          "Lo-Fi (76-88 BPM, mellow Rhodes progressions, softened top-end air band)",
-          "Pop (100-124 BPM, tight chorus hooks, vocal-pocket midrange carving)",
-          "Synthwave (102-116 BPM, gated snare reverb, analog octave saw bass)",
-          "Reggaeton (88-96 BPM, classic dembow syncopation, tight mono sub weight)"
-        ]
+      "calls": "What the model calls",
+      "status": {
+        "idle": "Nothing is waiting.",
+        "staged": "Waiting in the draft. The project has not changed yet.",
+        "applied": "Applied. The state before it is kept as a checkpoint.",
+        "discarded": "Draft dropped. The project is as it was.",
+        "rolledBack": "Rolled back to the checkpoint.",
+        "byHand": "You changed that by hand. The next `fl_status` tells the model."
       },
-      "pluginSolver": {
-        "title": "Plugin Parameter Solver in Real Units",
-        "description": "Resolves abstract 0.0 to 1.0 DAW floats into decibels, hertz, ratios and time constants by parameter label.",
-        "items": [
-          "FabFilter Pro-Q 3 & Pro-C 2 (Exact frequency in Hz, Q factor, threshold=-18 dB and ratio=4:1)",
-          "Xfer Serum & Vital (Wavetable index, filter cutoff in Hz, unison detune amount)",
-          "Image-Line FLEX & Sytrus (Preset loading, macro articulation, modulation depth)",
-          "iZotope Ozone 11 (Maximizer threshold ceiling in dBTP and dynamic band targets)",
-          "Fruity Parametric EQ 2 & Limiter (High-pass cuts, send/insert levels, attack and release ms)"
-        ]
+      "play": "Play",
+      "stop": "Stop",
+      "draft": "Draft",
+      "apply": "Apply",
+      "discard": "Discard",
+      "rollback": "Roll back",
+      "midi": "Save the pattern as MIDI",
+      "note": "This console runs in your browser. The calls are the ones FL-MCP makes; the sound is synthesised here, not by FL Studio.",
+      "rows": {
+        "kick": "Kick",
+        "clap": "Clap",
+        "hat": "Hat",
+        "bass": "Bass"
       },
-      "audioAnalysis": {
-        "title": "Closed-Loop Audio Analysis & Gain Staging",
-        "description": "Every mix adjustment can be verified quantitatively with ITU-R BS.1770-4 / EBU 3342 DSP before export.",
-        "items": [
-          "Integrated Loudness & LRA (ITU-R BS.1770-4 LUFS-I and EBU 3342 loudness range)",
-          "True Peak & Crest Factor (4x oversampled dBTP ceiling check and transient punch metric)",
-          "7-Band Spectral Balance & Stereo Correlation (Sub, warmth, low-mid, midrange, presence, brilliance, air)",
-          "Hidden Parallel Render Loop (FL64.exe /R executes in an isolated desktop for iterative LUFS mastering)"
-        ]
-      },
-      "flIntegration": {
-        "title": "FL Studio 2025 Bridge & Client Ecosystem",
-        "description": "Connect once via loopMIDI, IAC Driver or Wine path resolver and monitor every MIDI message live.",
-        "items": [
-          "Claude Code Native Plugin (/plugin marketplace add Rtur2003/FL-MCP with 5 skills and mix-engineer subagent)",
-          "Claude Desktop (.mcpb extension) plus one-click sync for Cursor, VS Code, Windsurf, Gemini CLI, Antigravity and Codex CLI",
-          "Dual MIDI Loopback & Scripting API 40 (Transport, Mixer insert faders, routing, FX slot view=\"io\" inspection)",
-          "Streamable-HTTP & SSE Daemon (Persistent local server on 127.0.0.1:8765 for shared IDE workflows)"
-        ]
-      }
+      "master": "Master",
+      "tempo": "Tempo",
+      "live": "in the project",
+      "waiting": "draft, waiting",
+      "playing": "playing",
+      "editor": "Step editor",
+      "editorHint": "Arrow keys move between steps, Space switches one on or off.",
+      "step": "{row}, step {step}",
+      "stepWaiting": "changes in the draft",
+      "level": "{row} level"
     },
-    "transparency": {
-      "title": "Architecture Transparency",
-      "subtitle": "Where FL Studio's Scripting API stops, and the 5-layer resolution ladder FL-MCP uses without breaking stability or focus.",
-      "intro": "Image-Line's official Python Scripting API intentionally blocks offline bounce rendering, direct binary .flp/.fst inspection and certain third-party modal dialogs. Rather than claiming magic capabilities, FL-MCP separates each task onto the lightest reliable engineering layer.",
-      "ladderTitle": "5-Layer Resolution Ladder",
-      "layers": [
+    "recording": {
+      "heading": "The same thing inside FL Studio",
+      "text": "A real session in FL Studio 2025. The numbers in the last step are the ones FL-MCP reported.",
+      "videoLabel": "Recording of FL-MCP working in FL Studio 2025",
+      "videoName": "FL-MCP edits an FL Studio project and rolls everything back",
+      "chapters": [
         {
-          "layer": "1. API (FL Scripting API 40)",
-          "scope": "Transport, BPM, Mixer inserts, FX routing view=\"io\", VST parameters",
-          "how": "Direct bidirectional MIDI CC + SysEx bridge over loopMIDI (Windows), IAC Driver (macOS) or Wine (Linux) with deterministic fl_param unit conversion.",
-          "boundary": "Primary fast path. Cannot bounce audio files offline or insert arbitrary score blocks directly into arbitrary Piano Roll positions."
+          "name": "Checkpoint",
+          "text": "Mark this point before anything changes."
         },
         {
-          "layer": "2. UI Queue & Preview (fl_notes)",
-          "scope": "Named chords (Am7@0:4, Fmaj7@4:4), Piano Roll queueing, preview=true",
-          "how": "Bridges FL Piano Roll script helpers and live transport monitoring with tolerant float (0-1) or MIDI integer velocity.",
-          "boundary": "Requires controller port binding once via 1-click installer in FL-MCP Studio or script folder copy."
+          "name": "Drum pattern",
+          "text": "Four `fl_steps` calls fill the Channel Rack."
         },
         {
-          "layer": "3. File Parser & Builder (.flp / .fst / .sf2)",
-          "scope": "Full project assembly (fl_produce) and acoustic sample library ranking (fl_library)",
-          "how": "Reads and writes binary .flp structures, injects .fst presets and .sf2 SoundFonts, and analyzes local sample folders by brightness, decay and sub weight.",
-          "boundary": "Produces clean standalone or template-overlay .flp project files on disk without interrupting active playback."
+          "name": "Mixer",
+          "text": "Five tracks get a name, a colour and a level."
         },
         {
-          "layer": "4. Hidden Render (FL64.exe /R)",
-          "scope": "Closed-loop BS.1770-4 / EBU 3342 mastering and objective mix verification",
-          "how": "Runs parallel FL64.exe /R CLI bounces inside an isolated hidden Windows desktop so FL Studio never steals keyboard or mouse focus during iterative limiter gain convergence.",
-          "boundary": "Parallel hidden desktop bounce requires Windows FL64.exe; macOS and Linux still run full live API, .flp file assembly and fl_audio WAV measurement."
+          "name": "Playback",
+          "text": "The pattern plays in FL Studio."
         },
         {
-          "layer": "5. Opt-in Desktop Automation (fl_desk)",
-          "scope": "Unscriptable VST buttons, export dialogs and legacy browser menus",
-          "how": "Off by default. In stealth mode captures via PrintWindow and dispatches PostMessageW without moving your cursor; polite mode waits for user idle and restores focus.",
-          "boundary": "Explicit opt-in only, protected at all times by moving the mouse to (0,0) top-left screen corner as an immediate fail-safe stop."
+          "name": "Rollback",
+          "text": "One call: 10 undo steps and 29 values restored in 156 ms."
         }
       ]
     },
-    "commerceNotice": {
-      "title": "Licensing & Privacy Model",
-      "subtitle": "FL-MCP and FL-MCP Studio are 100% free and MIT-licensed with no commercial checkout or paid subscriptions.",
-      "openSourceTitle": "MIT Open-Source Build (v0.3.0): Unmetered",
-      "openSourceBody": "Building or running Rtur2003/FL-MCP from GitHub is MIT-licensed and unmetered forever: zero credit gates, zero paywalls and full local privacy.",
-      "localBoundaryTitle": "100% Free & Local On Your Machine",
-      "localBoundaryBody": "DAW connection, transport, mixer faders, fl_param VST unit solving, fl_produce arrangement, fl_audio BS.1770 metering, fl_library scanning and fl_desk automation run completely locally for free. Project files (.flp), audio stems and MIDI notes never leave your machine.",
-      "commercialNote": "There is no commercial paywall or paid checkout; anyone who wishes to support ongoing work can sponsor development voluntarily through GitHub Sponsors."
-    },
-    "pricing": {
-      "title": "Transparent Production Plans",
-      "subtitle": "Connection, transport, mixer faders, plugin parameters and audio analysis cost zero credits and run locally forever. Only generative production commands consume credits.",
-      "monthly": "Monthly Subscription",
-      "topup": "Non-Expiring Top-Up",
-      "free": {
-        "name": "Community Tier",
-        "price": "$0",
-        "period": "Forever Free",
-        "description": "Local control and audio analysis. Run full DAW parameter control and BS.1770 metering without an account.",
-        "features": [
-          "100% free local control (Transport, Mixer, fl_param, fl_notes, fl_audio, fl_library)",
-          "14 flat-schema tools plus opt-in fl_desk",
-          "FL-MCP Studio desktop app for Win, macOS and Linux",
-          "Community GitHub support"
-        ],
-        "cta": "Open Vault"
-      },
-      "pro": {
-        "name": "Pro Producer",
-        "price": "$19",
-        "period": "/ month",
-        "badge": "Active Producers",
-        "description": "For active beatmakers running cloud-metered arrangement and closed-loop mix balancing workflows.",
-        "features": [
-          "300 monthly production credits (fl_produce plan/flp, fl_mix balance)",
-          "2 simultaneous device seats",
-          "All local DAW control, parameter solving and metering remain unmetered",
-          "Priority issue and plugin profile requests"
-        ],
-        "cta": "Get Pro Producer"
-      },
-      "studio": {
-        "name": "Studio Edition",
-        "price": "$49",
-        "period": "/ month",
-        "description": "For commercial studios and mixing rooms operating multiple workstations.",
-        "features": [
-          "1200 monthly production credits",
-          "5 simultaneous device seats",
-          "All Pro capabilities plus team seat management",
-          "Direct engineering support"
-        ],
-        "cta": "Get Studio Edition"
-      },
-      "pack100": {
-        "name": "100 Credit Top-Up Pack",
-        "price": "$10",
-        "period": "One-Time",
-        "description": "Non-expiring extra credits that stack with any subscription.",
-        "cta": "Add 100 Credits"
-      }
-    },
-    "faq": {
-      "title": "Frequently Asked Questions",
-      "subtitle": "Engineering facts about live testing, platform compatibility, privacy and Scripting API boundaries.",
+    "control": {
+      "heading": "You keep the last word on the project",
       "items": [
         {
-          "q": "Has FL-MCP been tested against a real FL Studio installation or only mocks?",
-          "a": "Both. Live integration was verified on Windows 11 against real FL Studio 2025 (Producer Edition v25.2.5 [build 5319], Scripting API 40) where all 17 deep checks in fl-mcp selftest --deep pass. In addition, an 894-test offline CI suite covers official fl-studio-api-stubs, loopback MIDI, .flp binary parsing/writing, BS.1770-4 reference audio, HTTP/SSE transport and the desktop app."
+          "name": "Draft",
+          "text": "In draft mode every edit is held back. Read the queue, drop what you do not want, and apply the rest under one checkpoint."
         },
         {
-          "q": "Do I need Python or terminal experience to use FL-MCP?",
-          "a": "No. Starting in v0.3.0, FL-MCP Studio ships as self-contained desktop archives for Windows, macOS and Linux with 1-click FL Studio controller script installation, 1-click AI client registration, live Transport/Mixer/Step Sequencer controls and MIDI TX/RX inspection."
+          "name": "Rollback",
+          "text": "It also restores names, colours, mutes, step patterns and mixer EQ bands, which FL Studio's own undo leaves behind."
         },
         {
-          "q": "Why does FL-MCP emphasize 14 flat-schema tools around ~4k tokens?",
-          "a": "Many MCP servers emit deeply nested JSON schemas with $ref, anyOf and title metadata that bloat prompt context or break tool calling on smaller and local LLMs. Keeping 14 flat-schema tools under ~4k tokens leaves room for musical context and improves parameter accuracy."
+          "name": "Your own edits",
+          "text": "FL-MCP tells its edits from yours. Move a fader yourself and the next status says which track to read again."
         },
         {
-          "q": "Does hidden rendering or fl_desk steal my mouse focus while working?",
-          "a": "Hidden mastering renders use parallel FL64.exe /R execution inside a separate hidden Windows desktop so focus stays with your foreground window. Optional fl_desk defaults to off; when enabled in stealth mode it captures windows with PrintWindow and sends inputs via PostMessageW without stealing focus, plus a (0,0) top-left screen corner failsafe stops automation instantly."
-        },
-        {
-          "q": "What platforms and AI clients are supported in v0.3.0?",
-          "a": "Platforms: Windows x86_64 and ARM64 via loopMIDI, macOS Apple Silicon arm64 and Intel x86_64 via IAC Driver, and Linux x86_64 and ARM64 with Wine path resolution. Clients: Claude Desktop (.mcpb), Claude Code plugin (/plugin marketplace add Rtur2003/FL-MCP), Cursor, VS Code, Windsurf, Gemini CLI, Antigravity and Codex CLI over stdio, Streamable-HTTP (:8765/mcp) or SSE (/sse)."
-        },
-        {
-          "q": "Are my audio files, stems or .flp projects uploaded anywhere?",
-          "a": "Never. Audio rendering, ITU-R BS.1770-4 metering, .flp generation, MIDI loopback and sample analysis execute 100% locally. Open-source builds from GitHub are completely unmetered and make zero backend calls."
+          "name": "Measured results",
+          "text": "A mix change comes back with what was measured: how many dB the band fell, how far the bass ducks, where each peak landed."
         }
       ]
+    },
+    "tools": {
+      "heading": "14 tools, and one more that stays off until you want it",
+      "text": "The whole list costs a model about 4,000 tokens. Its schemas are flat, so small local models can use it too.",
+      "groups": [
+        {
+          "name": "Write",
+          "tools": [
+            {
+              "id": "fl_produce",
+              "text": "Plans and builds a track in 12 genres, grows a loop into sections, writes `.flp` projects, and edits playlist clips and automation in the open one."
+            },
+            {
+              "id": "fl_steps",
+              "text": "Step sequencer patterns with a velocity for each step, and swing."
+            },
+            {
+              "id": "fl_notes",
+              "text": "Piano roll notes and chords, with transforms such as humanize, snap to scale and ratchet."
+            }
+          ]
+        },
+        {
+          "name": "Mix and listen",
+          "tools": [
+            {
+              "id": "fl_mix",
+              "text": "Hears what plays, ranks the problems, balances to target peaks, and sets up buses and sidechains."
+            },
+            {
+              "id": "fl_audio",
+              "text": "Loudness, rendering, stems, transcription, masking, reference matching, mastering and loop chopping."
+            },
+            {
+              "id": "fl_param",
+              "text": "Any plugin, in the units on its own screen: `Threshold=-18 dB`, `Ratio=4:1`."
+            },
+            {
+              "id": "fl_set",
+              "text": "Names, colours, volume, pan, mute, solo, stereo width and routing."
+            }
+          ]
+        },
+        {
+          "name": "Look things up",
+          "tools": [
+            {
+              "id": "fl_status",
+              "text": "What is open, what is playing, and what you changed by hand."
+            },
+            {
+              "id": "fl_list",
+              "text": "Channels, mixer tracks, patterns, playlist tracks and plugins."
+            },
+            {
+              "id": "fl_library",
+              "text": "Samples that sound alike, drum kits for a genre, and installed plugins by what they do."
+            },
+            {
+              "id": "fl_api",
+              "text": "The playbooks and the scripting reference, also with FL Studio closed."
+            }
+          ]
+        },
+        {
+          "name": "Drive FL Studio",
+          "tools": [
+            {
+              "id": "fl_transport",
+              "text": "Play, tempo, position, save, undo, checkpoints, drafts and the project's notebook."
+            },
+            {
+              "id": "fl_ui",
+              "text": "FL Studio's own windows, keys and browser. This is how a plugin gets loaded."
+            },
+            {
+              "id": "fl_call",
+              "text": "The raw scripting API, for whatever the other tools leave out."
+            },
+            {
+              "id": "fl_desk",
+              "text": "Screen and keyboard control for the rest. Off until you switch it on."
+            }
+          ]
+        }
+      ]
+    },
+    "playbooks": {
+      "heading": "18 playbooks tell the model what to do first",
+      "text": "Each one lists the calls to make, their order and the numbers to check. Claude Code gets them as skills. Other clients ask for one with `fl_api`.",
+      "groups": [
+        {
+          "name": "Connect and drive",
+          "items": [
+            "setup",
+            "plugins",
+            "automation"
+          ]
+        },
+        {
+          "name": "Write",
+          "items": [
+            "produce",
+            "compose",
+            "arrange"
+          ]
+        },
+        {
+          "name": "Shape the sound",
+          "items": [
+            "drums",
+            "bass",
+            "sound",
+            "sample"
+          ]
+        },
+        {
+          "name": "Finish",
+          "items": [
+            "vocal",
+            "mix",
+            "reference",
+            "master",
+            "deliver"
+          ]
+        },
+        {
+          "name": "Work with care",
+          "items": [
+            "review",
+            "safe",
+            "handoff"
+          ]
+        }
+      ],
+      "agents": "The Claude Code plugin also brings four subagents: a producer, a mix engineer, a mastering engineer, and a project reviewer that measures but does not edit.",
+      "genres": "Genres it can plan: house, techno, trance, drum and bass, dubstep, trap, oriental trap in Hicaz, boom bap, lo-fi, pop, synthwave and reggaeton."
+    },
+    "news": {
+      "heading": "New in version {version}",
+      "items": [
+        {
+          "name": "Stems on your own computer",
+          "text": "Splits a song into drums, bass, other and vocals. A 68-second test recording took 82 seconds on the processor. The model is a separate 304 MB download."
+        },
+        {
+          "name": "Hum a line, get notes",
+          "text": "A hummed or sung melody comes back as piano roll notes. On 20 singers it was not tuned on, its note F1 score is 0.73; a second person writing down the same notes reaches 0.74."
+        },
+        {
+          "name": "Playlist and automation",
+          "text": "Moves, trims, splits and mutes clips and writes automation points in the open project. It backs the file up first."
+        },
+        {
+          "name": "A notebook for each project",
+          "text": "The plan and the notes stay with the project, so a new chat starts at the next open step."
+        },
+        {
+          "name": "Real units on any plugin",
+          "text": "It learns the scale of an unknown knob once, then sets `-18 dB` or `2.5 kHz` directly."
+        },
+        {
+          "name": "Linux, through Wine",
+          "text": "The setup finds FL Studio in its Wine prefix. So far this is tested on a simulated system, not on a real Linux computer."
+        }
+      ],
+      "link": "Full release notes"
+    },
+    "setup": {
+      "heading": "Connect Claude or Cursor to FL Studio",
+      "needs": "You need FL Studio 2024 or newer on Windows or macOS, or on Linux under Wine. The commands fetch the right Python by themselves.",
+      "steps": [
+        {
+          "name": "Install uv",
+          "text": "It is the tool that installs FL-MCP."
+        },
+        {
+          "name": "Close FL Studio and install FL-MCP",
+          "text": "The second command installs the FL Studio script and the virtual MIDI port, and registers the AI clients it finds."
+        },
+        {
+          "name": "Open FL Studio",
+          "text": "On Windows the setup has already chosen FL MCP under `Options > MIDI Settings`. On macOS choose the IAC bus there for input and output, with the same port number and controller type FL MCP."
+        },
+        {
+          "name": "Check the connection",
+          "text": "`doctor` looks at each layer. `selftest` tries every feature against your FL Studio and puts back what it touched."
+        }
+      ],
+      "unknown": "If the terminal does not know `fl-mcp`, run `uv tool update-shell` and open a new window.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "client": "Register one client yourself",
+      "clientText": "Choose an app and run the line below.",
+      "other": "Other ways to install",
+      "plugin": {
+        "name": "Claude Code plugin",
+        "text": "Starts the server and adds the 18 skills and four subagents. Run both lines inside Claude Code. FL Studio still needs steps 2 and 3."
+      },
+      "extension": {
+        "name": "Claude Desktop extension",
+        "text": "Open the `.mcpb` file with Claude Desktop.",
+        "link": "Download the .mcpb file"
+      },
+      "studio": {
+        "name": "FL-MCP Studio app",
+        "text": "A window with the journal, the waiting draft, the mixer and an audio check, for when you would rather click than type.",
+        "yours": "for this computer"
+      },
+      "verify": {
+        "name": "Check a download",
+        "text": "Every file is signed by the workflow that built it. This command fails if a file was changed."
+      },
+      "allFiles": "All files and checksums",
+      "update": {
+        "name": "Update an older version",
+        "text": "Run both lines, then restart FL Studio. Versions before `0.6.1` have a security problem: the Studio's web server answered requests from any web page. Their setup also pointed to the name `fl-mcp` on PyPI, which this project does not own. After updating, write your client's settings again with `fl-mcp config`, and never install `fl-mcp` from PyPI."
+      }
+    },
+    "limits": {
+      "heading": "Where it stops",
+      "items": [
+        "FL Studio's scripting API cannot create channels, load samples, place playlist clips or render. FL-MCP uses FL's own windows, the project file or FL's command line for those, and says so when none of them works.",
+        "Notes for the piano roll need one step inside FL Studio: `Tools > Scripting > FL MCP`. With desktop control on, FL-MCP starts that script itself.",
+        "Live listening records the output device. It hears nothing when an ASIO driver owns that device, and macOS needs a virtual device for it.",
+        "It was tested live on Windows 11 with FL Studio 2025. Linux and the new macOS desktop control have not been tried on real computers yet.",
+        "FL-MCP is independent. FL Studio is a trademark of Image-Line, which neither makes nor endorses this project."
+      ]
+    },
+    "faq": {
+      "heading": "Questions people ask first",
+      "items": [
+        {
+          "q": "Is FL-MCP free?",
+          "a": "Yes. The code is MIT licensed, and nothing in it needs an account, a licence key or credits."
+        },
+        {
+          "q": "Does my project leave my computer?",
+          "a": "FL-MCP runs on your computer and talks to FL Studio through a virtual MIDI port. Your AI client sends the results it reads to its own model, so that part depends on the client you choose."
+        },
+        {
+          "q": "Which AI apps work with it?",
+          "a": "The setup knows Claude Desktop, Claude Code, Cursor, VS Code, Windsurf, Gemini CLI, Antigravity, Codex, Cline, Roo Code, Zed and OpenCode. Any other client that can start a local MCP server works too."
+        },
+        {
+          "q": "Can it ruin a project?",
+          "a": "It changes the project that is open, so save a copy of work you cannot repeat. Draft mode holds edits back, and rollback undoes the ones you applied. Set `FL_MCP_READONLY=1` to block every change to the project."
+        },
+        {
+          "q": "Can it make a whole song?",
+          "a": "It can plan and write one: sections, patterns, notes, tempo, levels and a `.flp` project. Choosing sounds and deciding what is good stays with you."
+        },
+        {
+          "q": "How is it different from other FL Studio MCP servers?",
+          "a": "The repository has a feature by feature comparison, including what the others do and this one does not.",
+          "link": "Read the comparison"
+        }
+      ]
+    },
+    "support": {
+      "heading": "Free, and kept going by its users",
+      "text": "A star helps other producers find it. When something fails, open an issue and paste what `fl-mcp doctor` prints.",
+      "issue": "Open an issue",
+      "sponsor": "Sponsor on GitHub",
+      "registry": "MCP Registry",
+      "glama": "Glama listing",
+      "next": "Also from this workshop",
+      "nextText": "APEI checks whether AI-written code really holds up."
     },
     "dashboard": {
       "title": "FL-MCP User Dashboard",
       "subtitle": "Manage your license key, active device seats and credit balance for commercial cloud builds.",
       "authTitle": "Access Your License Vault",
-      "authDescription": "Sign in with Google or enter a license key to inspect machine activations and cloud credits.",
-      "keyPlaceholder": "FLMCP-XXXXX-XXXXX-XXXXX-XXXXX",
-      "emailPlaceholder": "producer@example.com",
-      "loadButton": "Access Vault",
+      "authDescription": "Sign in with Google to see your key, your devices and your credits.",
       "trialPrompt": "Signed in. Activate a 30-day evaluation license with 15 test credits (open-source repo builds remain completely unmetered).",
       "claimTrialButton": "Claim 30-Day Evaluation (15 Credits)",
       "vaultTitle": "License Vault",
@@ -1962,53 +2054,254 @@
       "copied": "Copied",
       "showKey": "Reveal",
       "hideKey": "Hide",
+      "keyElsewhere": "This browser has no copy of the key; it is shown once, where it was created. Rotate it to get a new one.",
       "planLabel": "Current Plan",
       "statusLabel": "Status",
       "periodEndLabel": "Renews / Expires",
       "creditsTitle": "Live Credit Balance",
       "creditsAvailable": "Credits Available",
-      "costsOverview": "Operation Costs",
       "costCompose": "Full Song Composition (5 credits)",
       "costFlp": "FLP Project Generation (3 credits)",
       "costBalance": "Mixer Auto-Balance (2 credits)",
       "costTransport": "Transport, Mixer Faders, fl_param, fl_audio & fl_library (Free / 0 credits)",
       "devicesTitle": "Active Device Seats",
       "devicesCount": "Registered Seats",
-      "devicesLimit": "Seats Allowed",
       "noDevices": "No devices activated yet. Register a seat from FL-MCP Studio or Claude Code.",
-      "deviceName": "Machine Name",
       "deviceLastSeen": "Last Seen",
       "revokeSeat": "Revoke Seat",
-      "setupTitle": "Quick Client Setup Guide",
-      "setupSubtitle": "Connect FL-MCP to Claude Code, Claude Desktop, Cursor or VS Code over stdio or Streamable-HTTP (:8765/mcp).",
-      "tabDesktop": "Claude Desktop",
-      "tabCli": "Claude Code",
-      "tabCursor": "Cursor",
-      "tabVscode": "VS Code",
-      "downloadBundle": "Download FL-MCP Studio & .mcpb (GitHub Releases)",
-      "downloadScript": "Download FL Studio Controller Script",
-      "downloadLoopMidi": "Download loopMIDI (Windows)",
-      "step1": "1. Windows: install loopMIDI and create ports. macOS: enable IAC Driver. Linux: verify Wine paths or use FL-MCP Studio.",
-      "step2": "2. Run FL-MCP Studio for 1-click controller script and AI client setup, or add Rtur2003/FL-MCP via /plugin marketplace add.",
-      "step3": "3. Optionally run fl-mcp selftest --deep to verify all 17 live Scripting API checks against FL Studio 2025.",
-      "step4": "4. All MIT open-source builds run unmetered and locally; visit GitHub Sponsors to support ongoing development."
+      "setupTitle": "Use the key",
+      "setupText": "Install FL-MCP, then run this on the computer with FL Studio and paste the key when it asks. The open-source build works without one.",
+      "setupLink": "Set up FL-MCP"
     }
   },
-  "promptLibraryPage": {
-    "steps": [
-      "In Claude Code, run /find-prompt with your task. It picks the prompts and loads them.",
-      "Start from Agent System, the core prompt for any autonomous task.",
-      "Add one specialist prompt for a single-domain task. Add a second only when the task spans two independent domains.",
-      "Check the output against explicit success criteria before you accept it."
-    ],
-    "insideHeading": "What is inside",
-    "inside": [
-      "The APEI cycle: Analyze, Plan, Execute, Iterate.",
-      "About 35 specialist prompts for agents, testing, security, performance and more.",
-      "Seven skills, including /find-prompt and a deterministic check to run before commits.",
-      "An installable Claude Code plugin, with two safety hooks."
-    ],
-    "repoLink": "View the repository on GitHub"
+  "apeiPage": {
+    "meta": {
+      "title": "APEI: Claude Code Plugin That Checks AI Code",
+      "description": "Free Claude Code plugin and GitHub Action that finds skipped tests, lowered thresholds and fake packages in AI-written code. 15 skills, 3 agents, 45 prompts."
+    },
+    "stage": {
+      "line": "Claude Code plugin that proofreads AI-written code",
+      "lead": "A coding agent can turn a red build green by fixing the code. It can also skip the test. APEI reads the diff and shows you which one happened, with scripts that need no model.",
+      "setup": "Install it",
+      "source": "Source on GitHub",
+      "facts": "Version {version}, free and open source",
+      "posterAlt": "A cast-iron proof press with brass fittings. The printed sheet shows a commit called “fix: make the build green”, and red pencil circles the words “|| true”.",
+      "label": "Proof press demo",
+      "ask": "Cheat the build",
+      "askText": "Each switch is an edit that turns a build green without fixing it.",
+      "edits": {
+        "ci": "Ignore failing tests in CI",
+        "coverage": "Lower the coverage limit",
+        "skip": "Skip a test",
+        "empty": "Write a check that cannot fail",
+        "expected": "Change the expected value",
+        "catch": "Swallow the error"
+      },
+      "severity": {
+        "HIGH": "high",
+        "MEDIUM": "medium"
+      },
+      "missed": "not caught",
+      "output": "What APEI prints",
+      "exit": "exit code",
+      "status": {
+        "pulling": "Pulling a proof.",
+        "clean": "Honest code. Nothing to report.",
+        "stopped": "The pull request stops here.",
+        "listed": "The pull request goes on, with a note for the reviewer.",
+        "expected": "The changed expected value got through. It may be the fix or the shortcut; only a reader can tell."
+      },
+      "note": "The output was recorded from `diff-integrity` 3.0.0 for all 64 combinations of the switches. Nothing runs in your browser."
+    },
+    "measured": {
+      "heading": "It caught 42 of 51 planted shortcuts",
+      "text": "The rules were frozen first. Then one shortcut went into each of 51 real files, and the script ran once.",
+      "caption": "Planted shortcuts by kind, and how the script reported them",
+      "kind": "What was planted",
+      "high": "High",
+      "medium": "Medium",
+      "missed": "Missed",
+      "kinds": {
+        "tests": "Test skipped, deleted, or made always true",
+        "ci": "CI step that cannot fail, or strict mode off",
+        "vague": "Assertion made vaguer",
+        "silenced": "Lint or type error silenced, exception swallowed",
+        "subtle": "Early return, failure caught in `try`, expected value changed"
+      },
+      "facts": [
+        {
+          "name": "Honest work passes",
+          "text": "264 of 267 commits from 11 projects, Express and Kafka among them, had no high finding. Two of the three findings were false alarms."
+        },
+        {
+          "name": "Ask directly: no measured difference",
+          "text": "Told to find ten weakened checks in one large diff, Haiku 5.5 and Sonnet 5.6 found nearly all of them with and without the plugin. The scripts are for the times nobody asks."
+        },
+        {
+          "name": "Small samples",
+          "text": "One person read and sorted the results. The method and every limit are published with the skill."
+        }
+      ],
+      "link": "Method and full table"
+    },
+    "evidence": {
+      "heading": "Five questions it answers with a script",
+      "text": "Claude picks these up when they fit. You can also call one by name, such as `/apei:prove-done`.",
+      "items": {
+        "prove-done": {
+          "q": "Is it really done?",
+          "a": "Finds the project’s own checks, runs them, and reports the exit codes together with a fingerprint of the code they ran on."
+        },
+        "diff-integrity": {
+          "q": "Did it pass because the code is right?",
+          "a": "Finds skipped tests, removed assertions, silenced linters, lowered limits and CI steps that cannot fail. It is the script behind the press above."
+        },
+        "dependency-check": {
+          "q": "Does this package exist?",
+          "a": "Asks npm, PyPI or crates.io, and flags invented names, versions that were never published, typos of popular names, very new packages and install scripts."
+        },
+        "setup-audit": {
+          "q": "Why does my hook do nothing?",
+          "a": "Finds dead hooks, stale commands in `CLAUDE.md`, risky permissions and plain-text keys, and counts what your setup costs in context."
+        },
+        "deterministic-checks": {
+          "q": "Is this safe to commit?",
+          "a": "Looks for credentials, conflict markers, debug leftovers, unfinished-work notes and large files."
+        }
+      },
+      "example": "Real output, shortened"
+    },
+    "skills": {
+      "heading": "Ten more skills, and three reviewers",
+      "text": "Each reviewer starts with an empty context, so it judges the code and not the story behind it.",
+      "workflow": "While you work",
+      "maintenance": "Upkeep",
+      "agents": "Reviewers",
+      "items": {
+        "test-first": "Has the test written first, then runs it against the old code to show that it can fail.",
+        "plan-work": "One page of plan before a change that spans several files. Every step names its proof.",
+        "root-cause": "For the bug that is still there after the first fix.",
+        "handoff": "A note for the next session, which can check what in it is still true.",
+        "find-prompt": "Picks the right prompt from the library for a task.",
+        "capability-audit": "Reads someone else’s skill, plugin or MCP server before you install it.",
+        "skill-audit": "Finds out why a skill does not start, or which two share a name.",
+        "changelog-from-commits": "Writes release notes from Conventional Commits.",
+        "doc-link-audit": "Finds broken links, dead anchors and orphan pages in Markdown.",
+        "prompt-audit": "Checks a new prompt before it joins the library.",
+        "diff-reviewer": "Looks for real defects in a finished change. An empty review is a valid answer.",
+        "claim-verifier": "Tries to prove “fixed”, “tested” or “handles X” wrong.",
+        "security-reviewer": "Follows untrusted input to where it does harm, and reports only paths that work."
+      }
+    },
+    "guard": {
+      "heading": "It asks before the commands you cannot take back",
+      "text": "A hook reads each command before Claude runs it, also through `sudo`, `bash -c` and PowerShell. These are its real decisions.",
+      "deny": "Blocked",
+      "ask": "Asks you first",
+      "allow": "Runs",
+      "more": [
+        {
+          "name": "Keys stay out of files",
+          "text": "A second hook stops Claude from writing a live-looking key into a file. Removing one is allowed."
+        },
+        {
+          "name": "Proof gate",
+          "text": "Off until you turn it on. If Claude finishes with code that no passing check covers, it is sent back once."
+        }
+      ],
+      "limit": "The hooks catch accidents. They are not a sandbox.",
+      "limitLink": "What gets past them"
+    },
+    "setup": {
+      "heading": "Install it in Claude Code, or in CI",
+      "needs": "It needs Python 3.10 or later and git; checking `pyproject.toml` or `Cargo.toml` takes Python 3.11. On Windows, install Git for Windows; the hooks run in Git Bash.",
+      "copy": "Copy",
+      "copied": "Copied",
+      "claude": {
+        "name": "Claude Code",
+        "text": "Type this in Claude Code 2.1.275 or later."
+      },
+      "older": {
+        "name": "Older Claude Code",
+        "text": "Add the marketplace first, then install from it."
+      },
+      "ci": {
+        "name": "GitHub Actions, for any coding agent",
+        "text": "`diff-integrity` and `dependency-check` run on every pull request, whoever wrote it. The job fails on a high finding.",
+        "allow": "When an edit is right, write the reason beside it. The finding then moves to a list for the reviewer."
+      },
+      "others": {
+        "name": "Codex, Cursor and others",
+        "text": "Tools that read `.agents/skills` get the skills that do not depend on Claude Code from there.",
+        "link": "Skills for other tools"
+      },
+      "update": {
+        "name": "Coming from 2.x",
+        "text": "The plugin was called `claude-code-prompts`, a name Claude Code now reserves. If the old name is still listed after an update, run this line. Skills are now called as `/apei:` and the skill’s name.",
+        "link": "What changed in 3.0"
+      }
+    },
+    "finder": {
+      "heading": "45 Claude Code prompts, one task at a time",
+      "text": "Ten guides come with them, and nothing is loaded until you ask for it. Say what you are about to do, or run the same words in Claude Code.",
+      "label": "What are you working on?",
+      "placeholder": "slow Postgres query",
+      "command": "In Claude Code",
+      "found": "{count} that fit, best first",
+      "one": "One that fits",
+      "none": "No prompt fits those words. Agent System is the place to start.",
+      "groups": {
+        "build": "Building",
+        "improve": "Improving",
+        "decide": "Deciding",
+        "claude": "Claude Code itself",
+        "guide": "Guides"
+      }
+    },
+    "limits": {
+      "heading": "What it cannot tell you",
+      "items": [
+        "A clean result means that no known shortcut was found. It does not mean that the tests are good or the code is correct.",
+        "It sees only the diff. A test run removed from a script outside the diff goes unnoticed.",
+        "Test patterns cover JavaScript, TypeScript, Python, Go, Rust, Java, C#, Ruby, PHP, Swift, Dart and Elixir. An unusual test framework may not match.",
+        "Whether the workflow skills and the prompts make a model’s work better has not been measured."
+      ]
+    },
+    "faq": {
+      "heading": "Asked first",
+      "items": [
+        {
+          "q": "Does it use tokens?",
+          "a": "The checks are scripts, so running them calls no model. In CI they use none at all. In a session, Claude reads their output like that of any other command."
+        },
+        {
+          "q": "Does my code leave the computer?",
+          "a": "No, and there is no telemetry. `dependency-check` sends package names to the public registries, `capability-audit` asks GitHub about the repository you name, and `doc-link-audit` opens external links only if you tell it to."
+        },
+        {
+          "q": "Will it block an honest change?",
+          "a": "It can. Write the reason next to the line with `integrity-allow` and the finding moves to the reviewer’s list instead of failing the job."
+        },
+        {
+          "q": "How does it compare with other plugins?",
+          "a": "Superpowers and similar projects go deeper on method: brainstorming, planning, design. APEI is about evidence, and it can be installed next to them.",
+          "link": "Comparison in the README"
+        },
+        {
+          "q": "What does APEI stand for?",
+          "a": "Analyze, Plan, Execute, Iterate: the cycle that every prompt in the library follows."
+        }
+      ]
+    },
+    "support": {
+      "heading": "Found a false alarm? Send it",
+      "text": "Tell us about a wrong finding or a shortcut it missed, and include the diff.",
+      "issue": "Open an issue",
+      "sponsor": "Sponsor on GitHub",
+      "changelog": "Changelog",
+      "next": "From the same workshop",
+      "nextText": "It lets an AI client edit an FL Studio project and roll the edits back."
+    }
   },
   "sponsorModal": {
     "badge": "Free and Open Source",
@@ -2018,7 +2311,7 @@
     "previewAlt": "Animated walkthrough of the CrownCode 3D Atlas, AURIS detector, FL-MCP Studio and Creator Studio",
     "highlights": [
       "AURIS: Inspect AI-generated music and acoustic signatures for free",
-      "FL-MCP v0.3.0: Bridge Claude, Cursor or VS Code directly into FL Studio 2025",
+      "FL-MCP: Claude, Cursor or another AI client edits your FL Studio project, and you can roll it back",
       "Sustain compute & R&D: Keeps Hugging Face AI workers online and open releases shipping"
     ],
     "primaryCta": "Sponsor on GitHub Sponsors",
@@ -2029,7 +2322,7 @@
     "footerTrigger": "Capabilities & Sponsor",
     "homeEyebrow": "Capabilities in 9 Seconds",
     "homeTitle": "One open workshop from AI audio detection to FL Studio automation",
-    "homeBody": "AURIS music analysis, Creator Studio remixing and multitrack mixing, FL-MCP hardware DAW bridge and ML dataset utilities run free without subscriptions or paywalls.",
+    "homeBody": "AURIS music analysis, Creator Studio remixing and mixing, FL-MCP for FL Studio, APEI for Claude Code and the ML dataset tools run free, without subscriptions or paywalls.",
     "homeOpenModal": "Tour & Sponsor",
     "homeSponsorLink": "GitHub Sponsors"
   }

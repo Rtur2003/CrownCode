@@ -1,0 +1,653 @@
+{
+ "source": "https://github.com/Rtur2003/FL-MCP/blob/v0.7.0/src/fl_mcp/data/contract.json",
+ "tools": {
+  "fl_status": {
+   "probe": {
+    "type": "boolean"
+   },
+   "log": {
+    "type": "boolean"
+   },
+   "include": {
+    "type": "string"
+   }
+  },
+  "fl_produce": {
+   "action": {
+    "enum": [
+     "make",
+     "plan",
+     "apply",
+     "queue",
+     "midi",
+     "flp",
+     "arrange",
+     "score",
+     "inspect",
+     "diff",
+     "audit",
+     "edit",
+     "show",
+     "genres"
+    ]
+   },
+   "genre": {
+    "enum": [
+     "house",
+     "techno",
+     "trance",
+     "dnb",
+     "dubstep",
+     "trap",
+     "hicaz_trap",
+     "boom_bap",
+     "lofi",
+     "pop",
+     "synthwave",
+     "reggaeton"
+    ]
+   },
+   "key": {
+    "type": "string"
+   },
+   "bpm": {
+    "type": "integer",
+    "minimum": 40,
+    "maximum": 220
+   },
+   "length": {
+    "enum": [
+     "sketch",
+     "short",
+     "full"
+    ]
+   },
+   "mood": {
+    "enum": [
+     "dark",
+     "bright",
+     "chill",
+     "aggressive",
+     "epic"
+    ]
+   },
+   "energy": {
+    "type": "number",
+    "minimum": 0,
+    "maximum": 1
+   },
+   "seed": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "roles": {
+    "type": "string"
+   },
+   "plan": {
+    "type": "string"
+   },
+   "channels": {
+    "type": "string"
+   },
+   "pattern": {
+    "type": "string"
+   },
+   "role": {
+    "type": "string"
+   },
+   "template": {
+    "type": "string"
+   },
+   "replace_playlist": {
+    "type": "boolean"
+   },
+   "sounds": {
+    "type": "string"
+   }
+  },
+  "fl_mix": {
+   "action": {
+    "enum": [
+     "meter",
+     "listen",
+     "balance",
+     "doctor",
+     "chain",
+     "fix",
+     "bus",
+     "sidechain"
+    ]
+   },
+   "seconds": {
+    "type": "number",
+    "minimum": 1,
+    "maximum": 30
+   },
+   "bar": {
+    "type": "number",
+    "minimum": 1
+   },
+   "plan": {
+    "type": "string"
+   },
+   "targets": {
+    "type": "string"
+   },
+   "track": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "role": {
+    "type": "string"
+   },
+   "style": {
+    "type": "string"
+   },
+   "apply": {
+    "type": "boolean"
+   }
+  },
+  "fl_list": {
+   "kind": {
+    "enum": [
+     "channels",
+     "mixer",
+     "patterns",
+     "playlist",
+     "plugins"
+    ]
+   },
+   "start": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "count": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 200
+   },
+   "include_unused": {
+    "type": "boolean"
+   }
+  },
+  "fl_transport": {
+   "action": {
+    "enum": [
+     "play",
+     "pause",
+     "stop",
+     "record",
+     "loop",
+     "metronome",
+     "tempo",
+     "position",
+     "save",
+     "savenew",
+     "undo",
+     "redo",
+     "history",
+     "checkpoint",
+     "rollback",
+     "draft",
+     "apply",
+     "discard",
+     "note"
+    ]
+   },
+   "value": {
+    "type": "number"
+   },
+   "text": {
+    "type": "string"
+   }
+  },
+  "fl_set": {
+   "kind": {
+    "enum": [
+     "channel",
+     "mixer",
+     "pattern",
+     "playlist"
+    ]
+   },
+   "index": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "name": {
+    "type": "string"
+   },
+   "color": {
+    "type": "string"
+   },
+   "volume": {
+    "type": "number"
+   },
+   "pan": {
+    "type": "number"
+   },
+   "mute": {
+    "type": "boolean"
+   },
+   "solo": {
+    "type": "boolean"
+   },
+   "fx": {
+    "type": "integer"
+   },
+   "send": {
+    "type": "integer"
+   },
+   "level": {
+    "type": "number"
+   },
+   "stereo": {
+    "type": "number"
+   },
+   "arm": {
+    "type": "boolean"
+   },
+   "select": {
+    "type": "boolean"
+   }
+  },
+  "fl_steps": {
+   "channel": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "on": {
+    "type": "array"
+   },
+   "off": {
+    "type": "array"
+   },
+   "clear": {
+    "type": "boolean"
+   },
+   "pattern": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "velocity": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 127
+   },
+   "pitch": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 127
+   },
+   "length": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 256
+   },
+   "grid": {
+    "type": "string"
+   },
+   "swing": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 48
+   }
+  },
+  "fl_notes": {
+   "notes": {
+    "type": "array"
+   },
+   "chords": {
+    "type": "string"
+   },
+   "delete": {
+    "type": "array"
+   },
+   "transform": {
+    "type": "string"
+   },
+   "clear": {
+    "enum": [
+     "roll",
+     "queue"
+    ]
+   },
+   "replace": {
+    "type": "boolean"
+   },
+   "channel": {
+    "type": "integer",
+    "minimum": -1
+   },
+   "pattern": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "read": {
+    "type": "boolean"
+   },
+   "apply": {
+    "type": "boolean"
+   },
+   "preview": {
+    "type": "boolean"
+   }
+  },
+  "fl_param": {
+   "target": {
+    "enum": [
+     "channel",
+     "mixer"
+    ]
+   },
+   "index": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "slot": {
+    "type": "integer",
+    "minimum": -1,
+    "maximum": 24
+   },
+   "view": {
+    "enum": [
+     "params",
+     "info",
+     "presets",
+     "io",
+     "enum",
+     "learn"
+    ]
+   },
+   "find": {
+    "type": "string"
+   },
+   "param": {
+    "type": "string"
+   },
+   "value": {
+    "type": "number"
+   },
+   "real": {
+    "type": "string"
+   },
+   "settings": {
+    "type": "string"
+   },
+   "preset": {
+    "type": "string"
+   },
+   "start": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "limit": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 120
+   }
+  },
+  "fl_call": {
+   "calls": {
+    "type": "string"
+   }
+  },
+  "fl_library": {
+   "action": {
+    "enum": [
+     "scan",
+     "find",
+     "similar",
+     "kit",
+     "plugins",
+     "info"
+    ]
+   },
+   "role": {
+    "type": "string"
+   },
+   "genre": {
+    "enum": [
+     "house",
+     "techno",
+     "trance",
+     "dnb",
+     "dubstep",
+     "trap",
+     "hicaz_trap",
+     "boom_bap",
+     "lofi",
+     "pop",
+     "synthwave",
+     "reggaeton"
+    ]
+   },
+   "query": {
+    "type": "string"
+   },
+   "path": {
+    "type": "string"
+   },
+   "limit": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 50
+   }
+  },
+  "fl_ui": {
+   "action": {
+    "enum": [
+     "window",
+     "key",
+     "browser",
+     "form",
+     "load"
+    ]
+   },
+   "window": {
+    "enum": [
+     "mixer",
+     "channels",
+     "playlist",
+     "roll",
+     "browser"
+    ]
+   },
+   "mode": {
+    "enum": [
+     "state",
+     "show",
+     "hide",
+     "focus"
+    ]
+   },
+   "keys": {
+    "type": "string"
+   },
+   "browse": {
+    "enum": [
+     "caption",
+     "next",
+     "prev",
+     "left_tab",
+     "right_tab",
+     "expand",
+     "collapse",
+     "select",
+     "preview",
+     "scan",
+     "goto",
+     "top"
+    ]
+   },
+   "query": {
+    "type": "string"
+   },
+   "count": {
+    "type": "integer",
+    "minimum": 1,
+    "maximum": 400
+   },
+   "expand": {
+    "type": "boolean"
+   },
+   "index": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "fl_audio": {
+   "action": {
+    "enum": [
+     "analyze",
+     "render",
+     "compare",
+     "master",
+     "transcribe",
+     "masking",
+     "arc",
+     "stems",
+     "separate",
+     "chop",
+     "status"
+    ]
+   },
+   "path": {
+    "type": "string"
+   },
+   "project": {
+    "type": "string"
+   },
+   "reference": {
+    "type": "string"
+   },
+   "fmt": {
+    "enum": [
+     "wav",
+     "mp3",
+     "ogg",
+     "flac",
+     "mid",
+     "zip"
+    ]
+   },
+   "genre": {
+    "enum": [
+     "house",
+     "techno",
+     "trance",
+     "dnb",
+     "dubstep",
+     "trap",
+     "hicaz_trap",
+     "boom_bap",
+     "lofi",
+     "pop",
+     "synthwave",
+     "reggaeton"
+    ]
+   },
+   "target": {
+    "type": "number",
+    "minimum": -30,
+    "maximum": 0
+   },
+   "ceiling": {
+    "type": "number",
+    "minimum": -6,
+    "maximum": 0
+   },
+   "out_dir": {
+    "type": "string"
+   },
+   "split_mixer": {
+    "type": "boolean"
+   },
+   "ops": {
+    "type": "string"
+   },
+   "bpm": {
+    "type": "number"
+   },
+   "sections": {
+    "type": "string"
+   }
+  },
+  "fl_api": {
+   "module": {
+    "type": "string"
+   },
+   "query": {
+    "type": "string"
+   }
+  },
+  "fl_desk": {
+   "action": {
+    "enum": [
+     "status",
+     "shot",
+     "click",
+     "double",
+     "right",
+     "drag",
+     "scroll",
+     "type",
+     "key",
+     "wait",
+     "macro"
+    ]
+   },
+   "x": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "y": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "to_x": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "to_y": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "text": {
+    "type": "string"
+   },
+   "keys": {
+    "type": "string"
+   },
+   "amount": {
+    "type": "integer",
+    "minimum": -20,
+    "maximum": 20
+   },
+   "ms": {
+    "type": "integer",
+    "minimum": 0,
+    "maximum": 10000
+   },
+   "macro": {
+    "enum": [
+     "script",
+     "export",
+     "open",
+     "save",
+     "launch",
+     "dismiss"
+    ]
+   },
+   "path": {
+    "type": "string"
+   },
+   "full": {
+    "type": "boolean"
+   },
+   "look": {
+    "type": "boolean"
+   }
+  }
+ }
+}

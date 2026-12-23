@@ -8,6 +8,7 @@ import {
   DEFAULT_LOCALE,
   GITHUB_URL,
   HREFLANG,
+  INDEXABLE_ROUTES,
   LOCALES,
   MUSIC_SITE_URL,
   OG_LOCALE,
@@ -69,6 +70,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
   const imagePath = image ?? ogImagePath(pathname)
   const imageUrl = imagePath.startsWith('http') ? imagePath : `${SITE_URL}${imagePath}`
   const inLanguage = HREFLANG[language]
+  const dateModified = INDEXABLE_ROUTES.find(route => route.path === pathname)?.lastmod
 
   const person = {
     '@type': 'Person',
@@ -100,6 +102,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
       name: fullTitle,
       description,
       inLanguage,
+      ...(dateModified ? { dateModified } : {}),
       isPartOf: { '@id': WEBSITE_ID },
       about: { '@id': PERSON_ID },
       mainEntity: {
@@ -120,6 +123,8 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
       name: fullTitle,
       description,
       inLanguage,
+      ...(dateModified ? { dateModified } : {}),
+      primaryImageOfPage: { '@type': 'ImageObject', url: imageUrl, width: 1200, height: 630 },
       isPartOf: { '@id': WEBSITE_ID },
       breadcrumb: {
         '@type': 'BreadcrumbList',
@@ -147,6 +152,11 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         author: { '@id': PERSON_ID },
         mainEntityOfPage: { '@id': `${canonicalUrl}#page` },
         ...(app.sameAs ? { sameAs: app.sameAs } : {}),
+        ...(app.version ? { softwareVersion: app.version } : {}),
+        ...(app.license ? { license: app.license } : {}),
+        ...(app.downloadUrl ? { downloadUrl: app.downloadUrl } : {}),
+        ...(app.releaseNotes ? { releaseNotes: app.releaseNotes } : {}),
+        ...(app.requirements ? { softwareRequirements: app.requirements } : {}),
       })
     }
   }

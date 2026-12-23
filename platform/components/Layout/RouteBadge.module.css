@@ -58,7 +58,7 @@
     font-size: 13px;
   }
   .badge a { min-height: 38px; padding: 0 11px; }
-  .name { display: none; }
+  .name, .external { display: none; }
   .badge .step { gap: 4px; }
 }
 @media (max-width: 340px) {

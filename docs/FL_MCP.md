@@ -10,7 +10,9 @@
 FL-MCP is a monetized desktop MCP server (`Rtur2003/FL-MCP`) that bridges Claude Desktop, Claude Code, Cursor, and VS Code to FL Studio 2025 via loopMIDI (`API 40, script v5`). CrownCode serves as its central licensing vault, credit ledger, and showcase platform:
 
 1. **Public Showcase (`/fl-mcp`)**: `platform/pages/fl-mcp/index.tsx`
-   - Interactive 12-genre production explorer, plugin parameter solver preview (dB/Hz/Q), ITU-R BS.1770-4 LUFS metering showcase, pricing tiers, and FAQ.
+   - A playable 3D console (`platform/components/FlMcp/`): the visitor asks for an edit, sees the tool calls and the draft, then applies it or rolls it back. The console state is `session.ts`; `__tests__/fl-mcp/console.test.ts` checks every call it shows against FL-MCP's published contract.
+   - A real recording from FL Studio 2025, the tool list, setup for each AI client, updates, limits, and FAQ.
+   - Release facts (version, downloads, commands) live only in `platform/data/fl-mcp-release.ts`. For a new release, change that file, `updated` in `platform/config/product-catalog.ts`, the contract fixture in `platform/__tests__/fixtures/`, and the texts under `flMcpPage`.
 2. **Gated Customer Vault (`/dashboard/fl-mcp`)**: `platform/pages/dashboard/fl-mcp/index.tsx`
    - Indexed as `noindex` (`NOINDEX_ROUTES` in `platform/config/site.ts`).
    - Authenticates users via **Supabase Google OAuth** (`platform/config/supabase.ts`).

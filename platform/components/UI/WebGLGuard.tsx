@@ -17,6 +17,7 @@ export function hasWebGL(): boolean {
 
 interface BoundaryProps {
   fallback: ReactNode
+  onFail?: (() => void) | undefined
   children: ReactNode
 }
 
@@ -31,6 +32,7 @@ class SceneBoundary extends React.Component<BoundaryProps, { failed: boolean }> 
   override componentDidCatch(error: unknown) {
     // One quiet line instead of the renderer's stack trace; the page works without the scene.
     console.warn('3D scene unavailable, showing the static fallback.', error instanceof Error ? error.message : error)
+    this.props.onFail?.()
   }
 
   override render() {
@@ -42,7 +44,7 @@ class SceneBoundary extends React.Component<BoundaryProps, { failed: boolean }> 
  * Renders a 3D scene only where WebGL works, and the static `fallback`
  * (nothing by default) everywhere else, so the page stays complete either way.
  */
-export const WebGLGuard: React.FC<{ fallback?: ReactNode; children: ReactNode }> = ({ fallback = null, children }) => {
+export const WebGLGuard: React.FC<{ fallback?: ReactNode; onFail?: () => void; children: ReactNode }> = ({ fallback = null, onFail, children }) => {
   const [supported] = useState(hasWebGL)
-  return supported ? <SceneBoundary fallback={fallback}>{children}</SceneBoundary> : <>{fallback}</>
+  return supported ? <SceneBoundary fallback={fallback} onFail={onFail}>{children}</SceneBoundary> : <>{fallback}</>
 }

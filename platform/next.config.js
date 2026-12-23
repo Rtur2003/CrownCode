@@ -98,6 +98,7 @@ const nextConfig = {
     return [
       { source: '/products/fl-mcp', destination: '/fl-mcp', permanent: false },
       { source: '/tools/fl-mcp', destination: '/fl-mcp', permanent: false },
+      { source: '/apei', destination: '/prompt-library', permanent: false },
     ]
   },
 
@@ -111,6 +112,7 @@ const nextConfig = {
       { source: '/votryx/:path*', locale: false, headers: week },
       { source: '/og/:path*', locale: false, headers: week },
       { source: '/media/:path*', locale: false, headers: week },
+      { source: '/models/:path*', locale: false, headers: week },
     ]
   },
 

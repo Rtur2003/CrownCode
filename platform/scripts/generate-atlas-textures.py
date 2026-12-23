@@ -5,14 +5,16 @@
                                     dark lanes. Seeded, so it rebuilds identically.
   public/images/atlas/crown.png     the crowned-face mark as a gold glyph on
                                     transparent alpha (sprite for the atlas core).
+  public/images/atlas/deck.webp     the 22 cards of Crown Fortune, 11 across and 2 down,
+                                    in the order of data/destiny.ts (from public/tarot).
 
 Usage (from platform/): python scripts/generate-atlas-textures.py
 Requires numpy + Pillow.
 """
+import re
 import numpy as np
 from PIL import Image
 
-rng = np.random.default_rng(20260925)
 W, H = 2048, 1024
 
 
@@ -65,9 +67,6 @@ cream = np.array([232, 199, 140]) / 255
 img = deep + slate * (haze[..., None] * 0.55) * (1 - band[..., None] * 0.6)
 img = img + amber * (glow[..., None] ** 1.4) * 0.85
 img = img + cream * (np.clip(glow - 0.55, 0, 1)[..., None] ** 2) * 0.9
-# Faint background stars baked in; bright stars are real points in the scene.
-stars = rng.random((H, W))
-img = img + (stars > 0.9993)[..., None] * np.array([0.55, 0.5, 0.42]) * rng.random((H, W))[..., None]
 img = np.clip(img, 0, 1) ** (1 / 1.05)
 Image.fromarray((img * 255).astype(np.uint8)).save('public/images/atlas/nebula.webp', quality=82, method=6)
 
@@ -78,4 +77,17 @@ gold = np.zeros(glyph.shape, dtype=np.uint8)
 gold[..., 0], gold[..., 1], gold[..., 2] = 243, 214, 150
 gold[..., 3] = (alpha * 255).astype(np.uint8)
 Image.fromarray(gold, 'RGBA').save('public/images/atlas/crown.png', optimize=True)
+
+# The deck that circles the Crown Fortune world: the 22 cards in order, 11 across
+# and 2 down, cropped to the same 2:3 middle as on the project's own page.
+ids = re.findall(r"\{ id: \d+, name: .*?image: '(/tarot/[\w-]+\.webp)'", open('data/destiny.ts', encoding='utf-8').read())
+assert len(ids) == 22, len(ids)
+CW, CH = 128, 192
+deck = Image.new('RGB', (CW * 11, CH * 2))
+for i, src in enumerate(ids):
+    card = Image.open('public' + src).convert('RGB')
+    w = card.height * 2 / 3
+    card = card.crop((int((card.width - w) / 2), 0, int((card.width + w) / 2), card.height)).resize((CW, CH), Image.LANCZOS)
+    deck.paste(card, ((i % 11) * CW, i // 11 * CH))
+deck.save('public/images/atlas/deck.webp', quality=78, method=6)
 print('ok')

@@ -1,6 +1,5 @@
-// GLSL for the homepage atlas. All surfaces are procedural: no planet
-// textures to download, and every world stays crisp however close the
-// camera flies.
+// GLSL for the homepage atlas (route, stars, dust, glow) and for the planet on
+// the AURIS page (noise, atmosphere, record).
 
 export const NOISE = /* glsl */ `
   float hash3(vec3 p) {
@@ -31,69 +30,51 @@ export const NOISE = /* glsl */ `
   }
 `
 
-export const planetVertex = /* glsl */ `
-  varying vec3 vObj;
-  varying vec3 vNormalW;
-  varying vec3 vViewW;
+export const skyVertex = /* glsl */ `
+  varying vec2 vUv;
+  varying vec4 vClip;
   void main() {
-    vObj = normalize(position);
-    vec4 world = modelMatrix * vec4(position, 1.0);
-    vNormalW = normalize(mat3(modelMatrix) * normal);
-    vViewW = normalize(cameraPosition - world.xyz);
-    gl_Position = projectionMatrix * viewMatrix * world;
+    vUv = uv;
+    gl_Position = vClip = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `
 
-export const planetFragment = /* glsl */ `
-  uniform vec3 uBase;
-  uniform vec3 uMid;
-  uniform vec3 uAccent;
-  uniform vec3 uAtmo;
-  uniform vec3 uLight;
-  uniform float uBands;
-  uniform float uDetail;
-  uniform float uLines;
-  uniform float uGloss;
-  uniform float uSeed;
-  uniform float uFocus;
-  varying vec3 vObj;
-  varying vec3 vNormalW;
-  varying vec3 vViewW;
-  ${NOISE}
+export const skyFragment = /* glsl */ `
+  uniform sampler2D uMap;
+  uniform sampler2D uWall; // the shadow play of the stage
+  uniform vec3 uColor;
+  uniform vec2 uAt;
+  uniform vec4 uWallPlace;
+  uniform vec2 uWallSlant;
+  uniform float uWallDepth;
+  uniform float uAspect;
+  varying vec2 vUv;
+  varying vec4 vClip;
+  // Cubic instead of linear between the few pixels of the picture: a shadow far from its object has a soft edge.
+  float soft(sampler2D map, vec2 uv) {
+    vec2 size = vec2(textureSize(map, 0));
+    vec2 at = uv * size - 0.5;
+    vec2 f = fract(at), g = 1.0 - f;
+    at -= f;
+    vec2 w0 = g * g * g / 6.0, w1 = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0, w3 = f * f * f / 6.0;
+    vec2 w2 = 1.0 - w0 - w1 - w3;
+    vec2 a = w0 + w1, b = w2 + w3;
+    vec2 low = (at - 0.5 + w1 / a) / size, high = (at + 1.5 + w3 / b) / size;
+    return mix(
+      mix(texture2D(map, high).r, texture2D(map, vec2(low.x, high.y)).r, a.x),
+      mix(texture2D(map, vec2(high.x, low.y)).r, texture2D(map, low).r, a.x), a.y);
+  }
   void main() {
-    vec3 p = vObj;
-    float n = fbm(p * uDetail + uSeed);
-    float warp = fbm(p * uDetail * 0.5 - uSeed);
-
-    // Latitude bands, warped by the noise, for the gas-giant looking worlds.
-    float lat = p.y + (warp - 0.5) * 0.45;
-    float band = 0.5 + 0.5 * sin(lat * 18.0 + n * 4.0 + uSeed);
-    float pattern = mix(n, band, uBands);
-    vec3 surface = mix(uBase, uMid, smoothstep(0.28, 0.78, pattern));
-    surface = mix(surface, uAccent * 0.55, smoothstep(0.78, 0.98, pattern) * 0.35);
-
-    // Engraved topographic contours: the site's brass-engraving motif.
-    // d = distance to the nearest contour level, antialiased with fwidth.
-    float k = pattern * 5.5;
-    float d = 0.5 - abs(fract(k) - 0.5);
-    float contour = 1.0 - smoothstep(0.0, fwidth(k) * 1.25, d);
-
-    vec3 N = normalize(vNormalW);
-    vec3 V = normalize(vViewW);
-    vec3 L = normalize(uLight);
-    float ndl = dot(N, L);
-    float day = smoothstep(-0.18, 0.75, ndl);
-    float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.0);
-    float spec = pow(max(dot(reflect(-L, N), V), 0.0), 90.0) * uGloss * day;
-
-    vec3 color = surface * (0.05 + 1.15 * day);
-    // Lines glow faintly by day and clearly on the night side, like lit
-    // engravings; closer worlds (uFocus) light up a little more.
-    color += uAccent * contour * uLines * (0.05 + 0.5 * (1.0 - day) + 0.2 * uFocus);
-    color += vec3(1.0, 0.92, 0.78) * spec * 0.45;
-    color += uAtmo * fresnel * (0.25 + 0.75 * day) * 0.9;
+    vec2 p = (vClip.xy / vClip.w - uAt) * vec2(uAspect, 1.0);
+    float near = pow(max(0.0, 1.0 - length(p * vec2(0.5, 0.6))), 1.6);
+    vec2 q = p / (1.0 + dot(p, uWallSlant));
+    float s = sin(uWallPlace.z), c = cos(uWallPlace.z);
+    q = mat2(c, s, -s, c) * q / uWallPlace.w * 0.5 + 0.5 + uWallPlace.xy;
+    vec3 color = texture2D(uMap, vUv).rgb + uColor * near * mix(0.45, soft(uWall, q), uWallDepth);
     gl_FragColor = vec4(color, 1.0);
     #include <colorspace_fragment>
+    // Dark gradients show steps without a little noise.
+    gl_FragColor.rgb += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5) / 255.0;
   }
 `
 
@@ -118,7 +99,7 @@ export const atmosphereFragment = /* glsl */ `
     vec3 N = normalize(vNormalW);
     float rim = pow(max(0.0, 0.72 - dot(-N, normalize(vViewW))), 3.2);
     float lit = 0.35 + 0.65 * smoothstep(-0.3, 0.8, dot(-N, normalize(uLight)));
-    lit = mix(lit, 1.6, uGlow); // hovered in the project log: the world flares
+    lit = mix(lit, 1.6, uGlow); // 1 while something happens: the rim flares
     gl_FragColor = vec4(uAtmo * rim * lit * (2.4 + uGlow * 2.0), rim * lit);
     #include <colorspace_fragment>
   }
@@ -137,7 +118,6 @@ export const ringFragment = /* glsl */ `
   uniform vec3 uMid;
   uniform float uInner;
   uniform float uOuter;
-  uniform float uStyle; // 0 grooves, 1 wheel, 2 dust
   uniform float uTime;
   varying vec2 vLocal;
   ${NOISE}
@@ -146,37 +126,25 @@ export const ringFragment = /* glsl */ `
     float t = (r - uInner) / (uOuter - uInner);
     float edge = smoothstep(0.0, 0.06, t) * smoothstep(1.0, 0.9, t);
     float a = atan(vLocal.y, vLocal.x);
-    float alpha;
-    vec3 color;
-    if (uStyle < 0.5) {
-      // Vinyl: dense grooves with a moving sheen (faded as they alias).
-      float g = r * 70.0;
-      float groove = mix(0.5 + 0.5 * sin(g * 6.2831853), 0.5, clamp(fwidth(g) * 1.5, 0.0, 1.0));
-      float sheen = pow(0.5 + 0.5 * cos(a * 2.0 - uTime * 0.4), 6.0);
-      color = mix(uMid * 0.4, uAccent, groove * 0.35 + sheen * 0.55);
-      alpha = edge * (0.45 + 0.25 * groove);
-    } else if (uStyle < 1.5) {
-      // Fortune wheel: alternating segments with thin spokes.
-      float seg = fract(a / 6.2831853 * 12.0 + uTime * 0.01);
-      float spoke = 1.0 - smoothstep(0.0, 0.02, min(seg, 1.0 - seg));
-      float alt = step(0.5, fract(a / 6.2831853 * 6.0 + uTime * 0.01));
-      color = mix(uMid * 0.6, uAccent, 0.35 + 0.35 * alt) + uAccent * spoke * 0.6;
-      alpha = edge * (0.38 + 0.2 * alt + 0.4 * spoke);
-    } else {
-      float d = noise3(vec3(r * 14.0, a * 3.0, 0.0));
-      color = mix(uMid, uAccent, d);
-      alpha = edge * smoothstep(0.35, 0.8, d) * 0.5;
-    }
+    // Vinyl: dense grooves with a moving sheen (faded as they alias).
+    float g = r * 70.0;
+    float groove = mix(0.5 + 0.5 * sin(g * 6.2831853), 0.5, clamp(fwidth(g) * 1.5, 0.0, 1.0));
+    float sheen = pow(0.5 + 0.5 * cos(a * 2.0 - uTime * 0.4), 6.0);
+    vec3 color = mix(uMid * 0.4, uAccent, groove * 0.35 + sheen * 0.55);
+    float alpha = edge * (0.45 + 0.25 * groove);
     gl_FragColor = vec4(color, alpha);
     #include <colorspace_fragment>
   }
 `
 
 export const routeVertex = /* glsl */ `
+  attribute float aClear;
   varying float vT;
   varying float vDepth;
+  varying float vClear;
   void main() {
     vT = uv.x;
+    vClear = aClear;
     vec4 mv = modelViewMatrix * vec4(position, 1.0);
     vDepth = -mv.z;
     gl_Position = projectionMatrix * mv;
@@ -189,6 +157,7 @@ export const routeFragment = /* glsl */ `
   uniform float uTravelled;
   varying float vT;
   varying float vDepth;
+  varying float vClear;
   void main() {
     // Light pulses travel toward the next world; the part of the route
     // already flown is brighter, like a cleared path on a game map.
@@ -196,7 +165,7 @@ export const routeFragment = /* glsl */ `
     float travelled = 1.0 - smoothstep(uTravelled - 0.004, uTravelled + 0.004, vT);
     // Fade where the tube passes close to the camera, so it never smears.
     float near = smoothstep(2.0, 9.0, vDepth);
-    float alpha = (0.16 + 0.32 * travelled + 0.55 * pulse) * near;
+    float alpha = (0.16 + 0.32 * travelled + 0.55 * pulse) * near * vClear;
     gl_FragColor = vec4(uColor * (0.8 + pulse), alpha);
     #include <colorspace_fragment>
   }
