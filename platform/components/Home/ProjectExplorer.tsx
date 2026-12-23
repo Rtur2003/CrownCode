@@ -28,6 +28,9 @@ type World = ProductEntry & ReturnType<typeof resolveProduct> & {
   placement: WorldPlacement
 }
 
+/** What the scene needs to know: the same in both languages, so changing the language does not rebuild it. */
+const SCENE_WORLDS = PRODUCT_CATALOG.map((entry, index) => ({ id: entry.id, look: worldLook(entry), placement: worldPlacement(index) }))
+
 const external = (href: string) => href.startsWith('https:')
 const smoothstep = (a: number, b: number, x: number) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
@@ -52,7 +55,6 @@ export function ProjectExplorer() {
       placement: worldPlacement(index),
     }
   }), [t])
-  const sceneWorlds = useMemo(() => worlds.map(({ id, look, placement }) => ({ id, look, placement })), [worlds])
   const count = worlds.length
   const stations = count + 2 // intro, one per world, outro
 
@@ -65,7 +67,7 @@ export function ProjectExplorer() {
   const labelRefs = useRef<(HTMLElement | null)[]>([])
   const stationRef = useRef(0)
   const exitRef = useRef(0)
-  const atlas = useRef<AtlasState>({ target: 0, exit: 0, highlight: -1, warp: 0, pointer: { x: 0, y: 0 }, time: 0 })
+  const atlas = useRef<AtlasState>({ target: 0, exit: 0, highlight: -1, warp: 0, pointer: { x: 0, y: 0 }, drag: { x: 0, y: 0, held: false }, time: 0 })
 
   const [station, setStation] = useState(0)
   const [inView, setInView] = useState(true)
@@ -125,6 +127,40 @@ export function ProjectExplorer() {
     return () => observer.disconnect()
   }, [])
 
+  const onReady = useCallback(() => setSceneReady(true), [])
+  const onFail = useCallback(() => {
+    setSceneReady(false)
+    setCanRender(false)
+  }, [])
+
+  // A world can be turned by hand. Touch keeps vertical moves for scrolling.
+  const onGrab = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.button !== 0 || !e.isPrimary || !sceneReady || (e.target as HTMLElement).closest('a, button, h1, h2, p, li')) {return}
+    const { drag } = atlas.current
+    const stage = e.currentTarget
+    const { pointerId } = e
+    let { clientX, clientY } = e
+    drag.held = true
+    stage.setAttribute('data-held', '')
+    const move = (next: PointerEvent) => {
+      if (next.pointerId !== pointerId) {return}
+      drag.x += (next.clientX - clientX) * 0.007
+      if (next.pointerType === 'mouse') {drag.y += (next.clientY - clientY) * 0.005}
+      ;({ clientX, clientY } = next)
+    }
+    const release = (end: PointerEvent) => {
+      if (end.pointerId !== pointerId) {return}
+      drag.held = false
+      stage.removeAttribute('data-held')
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', release)
+      window.removeEventListener('pointercancel', release)
+    }
+    window.addEventListener('pointermove', move, { passive: true })
+    window.addEventListener('pointerup', release)
+    window.addEventListener('pointercancel', release)
+  }
+
   const goTo = useCallback((target: number) => {
     const next = Math.max(0, Math.min(stations - 1, target))
     if (reducedMotion) {
@@ -168,6 +204,17 @@ export function ProjectExplorer() {
     window.setTimeout(() => { void router.push(href) }, 720)
   }
 
+  // The visitor can go back before the project page has loaded: then this page
+  // stays, and the camera has to come out of the planet again.
+  useEffect(() => {
+    const comeBack = () => {
+      atlas.current.warp = 0
+      stageRef.current?.removeAttribute('data-warp')
+    }
+    router.events.on('routeChangeError', comeBack)
+    return () => router.events.off('routeChangeError', comeBack)
+  }, [router.events])
+
   // ← / → move between worlds like a level-select screen.
   useEffect(() => {
     if (!inView) {return}
@@ -193,23 +240,23 @@ export function ProjectExplorer() {
   const world = station >= 1 && station <= count ? worlds[station - 1] : null
   const trackStyle = { '--journey-height': `${(stations - 1) * HOP * 100 + 100}svh`, '--stations': stations - 1 } as CSSProperties
 
-  const { props: { srcSet: portraitSrcSet } } = getImageProps({ src: '/images/atlas/poster-portrait.webp', alt: '', width: 1080, height: 1920, sizes: '100vw' })
-  const { props: posterProps } = getImageProps({ src: '/images/atlas/poster.webp', alt: '', width: 1920, height: 1080, sizes: '100vw', preload: true })
+  const { props: { srcSet: portraitSrcSet } } = getImageProps({ src: '/images/atlas/scene-portrait.webp', alt: '', width: 975, height: 2110, sizes: '100vw' })
+  const { props: posterProps } = getImageProps({ src: '/images/atlas/scene.webp', alt: '', width: 1920, height: 1080, sizes: '100vw', preload: true })
 
   return (
     <div className={styles.home}>
       {/* One space: the stage stays pinned while the journey track scrolls
           under it, and the project list then rises over the same scene. */}
       <div ref={atlasRef} className={styles.atlas} data-reduced={reducedMotion ? '' : undefined}>
-        <section ref={stageRef} className={styles.stage} aria-labelledby="showroom-title">
+        <section ref={stageRef} className={styles.stage} aria-labelledby="showroom-title" onPointerDown={onGrab} data-turns={sceneReady && world ? '' : undefined}>
           <picture className={`${styles.poster} ${sceneReady ? styles.posterHidden : ''}`}>
             <source media="(max-aspect-ratio: 4/5)" srcSet={portraitSrcSet} />
             <img {...posterProps} src={posterProps.src} alt="" />
           </picture>
           {canRender && (
             <div className={`${styles.canvas} ${sceneReady ? styles.canvasReady : ''}`}>
-              <AtlasScene worlds={sceneWorlds} state={atlas} labels={labelRefs} active={inView} capture={capture}
-                onReady={() => setSceneReady(true)} />
+              <AtlasScene worlds={SCENE_WORLDS} state={atlas} labels={labelRefs} active={inView} capture={capture}
+                onReady={onReady} onFail={onFail} />
             </div>
           )}
           <div className={styles.scrim} aria-hidden="true" />
@@ -241,7 +288,7 @@ export function ProjectExplorer() {
                 </div>
               ) : world ? (
                 <article key={world.id} className={styles.copy} style={{ '--world': world.look.accent } as CSSProperties}>
-                  <h2>{world.name}</h2>
+                  <h2 id="showroom-title">{world.name}</h2>
                   <p className={styles.lead}>{world.showroomDescription}</p>
                   {world.features.length > 0 && (
                     <ul className={styles.features}>{world.features.slice(0, 3).map((f) => <li key={f}>{f}</li>)}</ul>
@@ -256,7 +303,7 @@ export function ProjectExplorer() {
                 </article>
               ) : (
                 <div key="outro" className={styles.copy}>
-                  <h2>{en ? `All ${count} projects` : `${count} projenin tamamı`}</h2>
+                  <h2 id="showroom-title">{en ? `All ${count} projects` : `${count} projenin tamamı`}</h2>
                   <p className={styles.lead}>{en ? 'Find project details and links below.' : 'Proje açıklamaları ve bağlantıları aşağıda.'}</p>
                   <div className={styles.actions}>
                     <a href="#project-index" className={styles.primary}>{en ? 'View all projects' : 'Tüm projeleri gör'} <ArrowDown size={18} /></a>
@@ -314,7 +361,7 @@ export function ProjectExplorer() {
                   style={{ '--world': w.look.accent } as CSSProperties}
                   onPointerEnter={highlight(index)} onPointerLeave={clearHighlight}
                   onFocus={highlight(index)} onBlur={clearHighlight}>
-                  <span className={styles.indexImage}><Image src={w.image} alt="" fill sizes="(max-width: 700px) 54px, 160px" /></span>
+                  <span className={styles.indexImage}><Image src={w.image} alt="" fill sizes="(max-width: 700px) 84px, 190px" /></span>
                   <span className={styles.indexCopy}>
                     <span className={styles.indexSector}>{worldSector(w, en ? 'en' : 'tr', w.stats)}</span>
                     <strong>{w.name}</strong>

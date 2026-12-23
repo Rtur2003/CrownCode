@@ -1,11 +1,11 @@
 /**
- * The AURIS world from the homepage atlas, alone on its own page.
+ * The planet of the AURIS page, which shows the analysis.
  *
- * Same procedural planet, atmosphere and vinyl ring as the atlas (shared
- * shaders), plus one extra band just outside the grooves that shows the
- * analysis: a sweep while the server wakes, real step progress while the
- * models run, then the AI probability with the decision threshold marked.
- * The planet takes the verdict's colour when the result lands.
+ * A procedural planet with an atmosphere and a vinyl ring, plus one extra band
+ * just outside the grooves that follows the work: a sweep while the server
+ * wakes, real step progress while the models run, then the AI probability with
+ * the decision threshold marked. The planet takes the verdict's colour when the
+ * result lands.
  *
  * When the result carries a track surface (trackSurface.ts) the planet then wears
  * the track itself: its own spectrogram as raised ground and engraved contours,
@@ -58,6 +58,8 @@ export interface AurisWorldProps {
 }
 
 const LOOK = worldLook({ id: 'ai-music-detection' })
+/** Surface of the planet before it wears a track: strongly banded, with engraved contours. */
+const SURFACE = { bands: 0.85, detail: 2.2, lines: 0.55 }
 const KEY_LIGHT = new THREE.Vector3(-0.55, 0.5, 0.68).normalize()
 const AI_COLOR = new THREE.Color('#f2b45f')
 const HUMAN_COLOR = new THREE.Color('#8fc0ab')
@@ -266,9 +268,9 @@ function Scene({ mode, progress, threshold, ticks, hot, reducedMotion, onReady, 
       uLight: { value: KEY_LIGHT.clone() },
       uAi: { value: AI_COLOR.clone() },
       uHuman: { value: HUMAN_COLOR.clone() },
-      uBands: { value: LOOK.bands },
-      uDetail: { value: LOOK.detail },
-      uLines: { value: LOOK.lines },
+      uBands: { value: SURFACE.bands },
+      uDetail: { value: SURFACE.detail },
+      uLines: { value: SURFACE.lines },
       uSeed: { value: 3.1 },
       uFocus: { value: 0 },
       uTex: { value: placeholder },
@@ -300,7 +302,6 @@ function Scene({ mode, progress, threshold, ticks, hot, reducedMotion, onReady, 
       uMid: { value: new THREE.Color(LOOK.mid) },
       uInner: { value: GROOVES[0] },
       uOuter: { value: GROOVES[1] },
-      uStyle: { value: 0 },
       uTime: { value: 0 },
     },
     side: THREE.DoubleSide,

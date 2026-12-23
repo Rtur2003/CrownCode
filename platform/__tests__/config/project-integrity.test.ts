@@ -30,8 +30,8 @@ describe('the catalog as a whole', () => {
 
   it('has a rendered thumbnail for exactly the worlds that list one', () => {
     const files = fs.readdirSync(path.join(root, 'public/images/atlas'))
-      .filter(name => /^world-.+\.webp$/.test(name))
-      .map(name => name.replace(/^world-/, '').replace(/\.webp$/, ''))
+      .filter(name => /^globe-.+\.webp$/.test(name))
+      .map(name => name.replace(/^globe-/, '').replace(/\.webp$/, ''))
       .sort()
     expect([...RENDERED_WORLDS].sort()).toEqual(files)
   })
