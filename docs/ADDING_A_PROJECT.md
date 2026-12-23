@@ -14,7 +14,7 @@ Add `--dry-run` first to see what it would write. It creates the page from the s
 
 1. Replace every `TODO` in `locales/en.json` and `locales/tr.json`, under `products.items.<key>`.
 2. Build the tool in `pages/my-tool/index.tsx`.
-3. Give the social card its line in `scripts/generate-og-images.mjs` and run `node scripts/generate-og-images.mjs`.
+3. Give the social card its line in `scripts/generate-og-images.mjs`. With the site running, `python scripts/capture-atlas-assets.py http://localhost:3000 public <id>` takes the picture for it from the atlas; then run `node scripts/generate-og-images.mjs`.
 4. Run `npx jest __tests__/config`. When it is green the project is complete.
 
 The tests stay red until the page, the text, the schema, the sitemap date and the social image all exist, and they name what is missing.
@@ -48,11 +48,13 @@ Each project has `products.items.<localeKey>` in both locale files:
 
 ## The look
 
-A project with no hand-tuned look gets a palette derived from its id and the generic planet picture, so adding one never needs an image. To give it its own planet:
+A project with no hand-tuned look gets a palette derived from its id, a bare rock on the home page and the generic planet picture, so adding one never needs an image or a model. To give it its own globe:
 
-1. Render it with `python scripts/capture-atlas-assets.py http://localhost:3000 public <id>`, which writes `public/images/atlas/world-<id>.webp`.
-2. Add the id to `RENDERED_WORLDS` in `config/showroom-worlds.ts`. A test fails if the set and the files disagree.
-3. Optionally add a hand-tuned entry for it in `LOOKS` in the same file.
+1. Write its brief in `docs/atlas-worlds.md`, model it in `components/Home/Atlas/worlds/<name>.ts` and add it to `BUILDERS` in `index.ts` there.
+2. Render it with `python scripts/capture-atlas-assets.py http://localhost:3000 public <id>`, which writes `public/images/atlas/globe-<id>.webp` and the scene for the social card, `scripts/og-stages/<id>.webp`.
+3. Add the id to `RENDERED_WORLDS` in `config/showroom-worlds.ts`. A test fails if the set and the files disagree.
+4. Add a hand-tuned entry for it in `LOOKS` in the same file. Set `reach` when parts stand out from the globe: it sets the distance of the camera.
+5. Light it: add its stage to `STAGES` in `components/Home/Atlas/stages.ts`. Without one it stands in the plain light of the opening view.
 
 ## The page
 

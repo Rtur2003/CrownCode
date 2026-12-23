@@ -139,18 +139,25 @@ The homepage is one WebGL scene: each project is a world on a gold route that
 winds into the distance, and scrolling flies the camera from world to world,
 the way a game shows its level select. The pieces:
 
-- `components/Home/Atlas/AtlasScene.tsx` and `shaders.ts`: the planets,
-  atmospheres, rings and route are procedural shaders, so there are no planet
-  textures to download and a world stays sharp however close the camera gets.
-- `config/showroom-worlds.ts`: how each world looks (surface colours,
-  banding, engraved contour lines, ring style) and where it sits on the
-  route. A project without a hand-made look gets a stable one derived from
-  its id, so a new catalog entry simply becomes the next world.
+- `components/Home/Atlas/worlds/`: each world is a globe modelled in code from
+  what its project works with: a lacquer on a lathe for AURIS, tape reels for
+  ML Toolkit, a flip-dot board for VOTRYX. `docs/atlas-worlds.md` has the brief
+  for each one. No model files are downloaded.
+- `components/Home/Atlas/stages.ts`: how each world is lit. The key light falls
+  through a pattern (blinds, branches, a pierced lantern), one lamp stands near
+  the globe, and a shadow plays on the backdrop.
+- `components/Home/Atlas/AtlasScene.tsx`: the flight, the light and its shadow,
+  and the switch to rougher copies of the worlds that are far away.
+- `config/showroom-worlds.ts`: the colours of each world, how far its parts
+  reach, and where it sits on the route. A project without its own model gets a
+  bare rock in colours derived from its id, so a new catalog entry simply
+  becomes the next world.
 - `components/Home/ProjectExplorer.tsx`: the scroll track, the level-select
   strip and the project log that rises over the finished journey.
 - The server HTML carries a rendered still of the scene, so the first paint
   is the atlas even before WebGL starts. With reduced motion the flight is
-  replaced by the still and the full list.
+  replaced by the still and the full list. After a change to a world, render
+  the pictures again with `scripts/capture-atlas-assets.py`.
 
 ### Search engines and sharing
 
