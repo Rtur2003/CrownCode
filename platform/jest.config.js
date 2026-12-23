@@ -14,4 +14,8 @@ const config = {
   testPathIgnorePatterns: ['<rootDir>/node_modules/', '<rootDir>/.next/'],
 }
 
-module.exports = createJestConfig(config)
+module.exports = async () => ({
+  ...(await createJestConfig(config)()),
+  // The three.js add-ons are published as ES modules only.
+  transformIgnorePatterns: ['/node_modules/(?!three/examples/jsm/)', '^.+\\.module\\.(css|sass|scss)$'],
+})

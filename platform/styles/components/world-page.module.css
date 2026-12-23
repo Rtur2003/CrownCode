@@ -79,12 +79,10 @@
 
 /* The planet this project has in the homepage atlas. */
 .planet {
-  width: clamp(120px, 16vw, 230px);
+  width: clamp(140px, 21vw, 300px);
   aspect-ratio: 1;
-  border-radius: 50%;
-  background: color-mix(in srgb, #050407, var(--world-base, #120d18) 60%) center / cover no-repeat;
-  box-shadow: 0 0 0 1px var(--line);
-  opacity: 0.92;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 22px 28px rgb(0 0 0 / 0.6));
 }
 
 /* ── sections: heading left, work right ───────────────────────────── */
@@ -239,7 +237,7 @@
 @media (max-width: 860px) {
   .title { font-size: clamp(38px, 11vw, 72px); }
   .hero { grid-template-columns: 1fr; }
-  .planet { grid-row: 1; width: 112px; }
+  .planet { grid-row: 1; width: 148px; }
   .section { grid-template-columns: 1fr; }
   .sectionHead p { max-width: 52ch; }
 }
