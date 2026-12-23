@@ -59,7 +59,7 @@ const FlMcpPage: NextPage = () => {
   }]
 
   return (
-    <MainLayout title={copy.meta.title} description={copy.meta.description} schema={schema}>
+    <MainLayout title={copy.meta.title} description={copy.meta.description} image={language === 'en' ? '/og/fl-mcp-en.jpg' : '/og/fl-mcp.jpg'} schema={schema}>
       <div className={`${show.page} ${styles.theme}`} style={PALETTE}>
         <ConsoleStage copy={copy.console}>
           <header className={styles.intro}>

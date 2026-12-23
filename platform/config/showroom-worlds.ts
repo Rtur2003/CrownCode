@@ -91,10 +91,11 @@ const LOOKS: Record<string, WorldLook> = {
     bands: 0.1, detail: 2.4, lines: 0.9, gloss: 1.0, size: 0.95, spin: 0.11,
     sector: { tr: 'Etkinlik takibi', en: 'Activity tracking' },
   },
+  // Green press enamel, ruled like lines of type and marked in red pencil.
   'prompt-library': {
-    base: '#1c1917', mid: '#57534e', accent: '#fcd34d', atmosphere: '#a8a29e',
-    bands: 0.3, detail: 2.8, lines: 0.6, gloss: 0.5, size: 1.0, spin: 0.09,
-    sector: { tr: 'Prompt kütüphanesi', en: 'Prompt library' },
+    base: '#0a110e', mid: '#2b5445', accent: '#ff8a6b', atmosphere: '#6fa38f',
+    bands: 0.95, detail: 2.4, lines: 0.7, gloss: 0.4, size: 1.1, spin: 0.09, ring: 'wheel',
+    sector: { tr: 'Kod denetimi', en: 'Code proofreading' },
   },
 }
 
@@ -154,7 +155,7 @@ export function worldSector(entry: Pick<ProductEntry, 'id' | 'localeKey'>, langu
 
 /** Worlds that have a rendered thumbnail (`scripts/capture-atlas-assets.py`); a test checks this against the files. */
 export const RENDERED_WORLDS: ReadonlySet<string> = new Set([
-  'ai-music-detection', 'ml-toolkit', 'crown-fortune', 'crown-dreams', 'crown-commend', 'crown-vote', 'noir-grain', 'fl-mcp', 'kognita',
+  'ai-music-detection', 'ml-toolkit', 'crown-fortune', 'crown-dreams', 'crown-commend', 'crown-vote', 'noir-grain', 'fl-mcp', 'kognita', 'prompt-library',
 ])
 
 /** The planet picture of a world; a project that has none yet gets the generic one, so a new project never shows a broken image. */

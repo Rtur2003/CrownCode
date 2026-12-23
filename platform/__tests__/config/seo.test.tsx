@@ -11,6 +11,10 @@ import {
 } from '@/config/site'
 import { evaluateRequestPolicy } from '@/config/request-policy'
 import { buildSitemap } from '@/config/sitemap'
+import { buildLlmsTxt } from '@/config/llms'
+import { internalProjects } from '@/config/product-catalog'
+import en from '@/locales/en.json'
+import tr from '@/locales/tr.json'
 
 const mockRouter = { pathname: '/', asPath: '/', locale: 'tr', query: {}, isReady: true, push: jest.fn(), replace: jest.fn() }
 
@@ -30,7 +34,7 @@ function pageRoutes(dir = PAGES_DIR, prefix = ''): string[] {
     }
     if (!/\.tsx?$/.test(entry.name)) {return []}
     const name = entry.name.replace(/\.tsx?$/, '')
-    if (['_app', '_document', 'sitemap.xml'].includes(name)) {return []}
+    if (['_app', '_document', 'sitemap.xml', 'llms.txt'].includes(name)) {return []}
     return [name === 'index' ? prefix || '/' : `${prefix}/${name}`]
   })
 }
@@ -163,6 +167,21 @@ describe('edge request policy', () => {
   })
 })
 
+describe('llms.txt', () => {
+  const text = buildLlmsTxt()
+
+  it('links the English page of every project', () => {
+    for (const { href } of internalProjects()) {expect(text).toContain(`](${localizedUrl(href, 'en')})`)}
+    expect(text).toMatch(/^# CrownCode\n\n> /)
+  })
+
+  it('gives install commands that come from GitHub', () => {
+    expect(text).toContain('/plugin install apei --marketplace Rtur2003/Claude-Code-Promts-Skills')
+    expect(text).toContain('https://github.com/Rtur2003/FL-MCP/archive/main.zip')
+    expect(text).not.toMatch(/(pip install|uv tool install|uvx) fl-mcp/)
+  })
+})
+
 describe('robots.txt', () => {
   const robots = fs.readFileSync(path.join(__dirname, '..', '..', 'public', 'robots.txt'), 'utf8')
 
@@ -218,6 +237,32 @@ describe('MainLayout metadata', () => {
     expect(types).toEqual(expect.arrayContaining(['WebPage', 'WebApplication', 'Person']))
     const page = data['@graph'].find((node: { '@type': string }) => node['@type'] === 'WebPage')
     expect(page.breadcrumb.itemListElement[1]).toMatchObject({ name: 'Crown Dreams', item: `${SITE_URL}/crown-dreams` })
+  })
+
+  it.each([
+    ['/fl-mcp', 'fl-mcp', '0.7.0'],
+    ['/prompt-library', 'prompt-library', '3.0.0'],
+  ])('describes the released software on %s', async (route, slug, version) => {
+    const pages = { '/fl-mcp': 'flMcpPage', '/prompt-library': 'apeiPage' } as const
+    for (const [language, locale] of [['tr', tr], ['en', en]] as const) {
+      const { title, description } = locale[pages[route as keyof typeof pages]].meta
+      expect(`${title} | CrownCode`.length).toBeLessThanOrEqual(60)
+      expect(description.length).toBeGreaterThanOrEqual(120)
+      expect(description.length).toBeLessThanOrEqual(160)
+      expect(fs.existsSync(path.join(__dirname, '..', '..', 'public', 'og', `${slug}${language === 'en' ? '-en' : ''}.jpg`))).toBe(true)
+    }
+    setRoute(route, 'en')
+    const { container } = await renderLayout({ title: en[pages[route as keyof typeof pages]].meta.title })
+    const graph = JSON.parse(container.querySelector('script[type="application/ld+json"]')?.innerHTML ?? '{}')['@graph'] as Record<string, unknown>[]
+    const node = (type: string) => graph.find(item => item['@type'] === type)
+    expect(node('SoftwareApplication')).toMatchObject({
+      softwareVersion: version,
+      isAccessibleForFree: true,
+      operatingSystem: 'Windows, macOS, Linux',
+      license: expect.stringContaining('LICENSE'),
+      downloadUrl: expect.stringContaining('https://github.com/Rtur2003/'),
+    })
+    expect(node('WebPage')).toMatchObject({ dateModified: expect.stringMatching(/^2026-\d{2}-\d{2}$/) })
   })
 
   it('renders a skip link to the main landmark', async () => {

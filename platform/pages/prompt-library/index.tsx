@@ -38,7 +38,7 @@ const Output: React.FC<{ text: string; label: string }> = ({ text, label }) => (
 )
 
 const ApeiPage: NextPage = () => {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const copy = t.apeiPage
   const { setup, skills } = copy
   const words = { copy: setup.copy, copied: setup.copied }
@@ -49,7 +49,7 @@ const ApeiPage: NextPage = () => {
   ]
 
   return (
-    <MainLayout title={copy.meta.title} description={copy.meta.description}>
+    <MainLayout title={copy.meta.title} description={copy.meta.description} image={language === 'en' ? '/og/prompt-library-en.jpg' : '/og/prompt-library.jpg'}>
       <div className={`${show.page} ${styles.theme}`}>
         <PressStage copy={copy.stage}>
           <header>
@@ -153,7 +153,7 @@ const ApeiPage: NextPage = () => {
                 <CommandBlock lines={COMMANDS.olderClaude} label={setup.older.name} {...words} />
               </li>
               <li>
-                <div><h3>{setup.ci.name}</h3><p>{setup.ci.text}</p></div>
+                <div><h3>{setup.ci.name}</h3><p><CodeText>{setup.ci.text}</CodeText></p></div>
                 <div>
                   <CommandBlock lines={WORKFLOW.split('\n')} label={setup.ci.name} {...words} />
                   <p className={styles.aside}>{setup.ci.allow}</p>
