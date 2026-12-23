@@ -58,6 +58,8 @@ site itself shows.
 | **Crown Commend** | [/crown-commend](https://hasan-arthur-altuntas.xyz/crown-commend) | Drafts a YouTube comment from what the video covers. | Active |
 | **Crown Vote (VOTRYX)** | [/crown-vote](https://hasan-arthur-altuntas.xyz/crown-vote) | A Windows app that votes on DistroKid Spotlight through Chrome. | Active |
 | **Noir & Grain** | [/noir-grain](https://hasan-arthur-altuntas.xyz/noir-grain) | A fine-dining restaurant template with WebGL ink transitions. | Active |
+| **FL-MCP** | [/fl-mcp](https://hasan-arthur-altuntas.xyz/fl-mcp) | An MCP server that lets Claude, Cursor and other AI clients edit FL Studio projects, with an optional draft mode and rollback. | Version 0.7.0 |
+| **APEI** | [/prompt-library](https://hasan-arthur-altuntas.xyz/prompt-library) | A Claude Code plugin and GitHub Action that finds weakened tests and fake packages in AI-written code. | Version 3.0.0 |
 | **Kognita** | [GitHub](https://github.com/Rtur2003/Kognita) | A desktop tracker that keeps everything it records on your machine. | On GitHub |
 
 ## How CrownCode is put together
@@ -159,9 +161,12 @@ the way a game shows its level select. The pieces:
 - `pages/sitemap.xml.ts` builds the sitemap from the catalog with both
   language versions of each URL. Personal or diagnostic pages
   (`/analysis-history`, `/system-status`, `/search`) are `noindex`.
-- Share images are rendered from the real scene by scripts, not drawn by
-  hand: `scripts/generate-og-images.mjs` for the site, and AURIS has its own
-  per-language image.
+- `/llms.txt` is a plain Markdown map of the site for AI assistants, built
+  from the catalog by `config/llms.ts`.
+- Share images are rendered from the real scenes by scripts, not drawn by
+  hand: `scripts/generate-og-images.mjs` for the site and
+  `scripts/showcase-cards.py` for FL-MCP and APEI. AURIS, FL-MCP and APEI have
+  one image per language.
 
 ### Hosting
 
@@ -235,7 +240,9 @@ never drifts from what visitors see.
 
 | Script (`platform/scripts/`) | Makes |
 | --- | --- |
-| `generate-og-images.mjs` | Share images for every page, from the atlas scene |
+| `generate-og-images.mjs` | Share images from the atlas scene |
+| `showcase-cards.py` | Share images of the FL-MCP and APEI pages, from their 3D stills |
+| `models/fl_console.py`, `models/proof_press.py` | The FL-MCP console and the APEI proof press in `public/models/` (Blender) |
 | `capture-atlas-assets.py`, `generate-atlas-textures.py` | The atlas poster stills and textures |
 | `capture-atlas-reel.mjs`, `generate-reel-soundtrack.py` | The 9:16 atlas reel and its soundtrack |
 | `capture-auris-reel.py`, `generate-auris-reel-sound.py` | The 9:16 AURIS reel (demo data) and its sound |

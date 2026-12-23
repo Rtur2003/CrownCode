@@ -206,7 +206,7 @@
       "flMcp": {
         "title": "FL-MCP: FL Studio MCP sunucusu",
         "description": "FL Studio için ücretsiz, açık kaynak MCP sunucusu. Claude, Cursor veya başka bir MCP istemcisinden beat, miks ya da master iste; taslağı uygula veya geri al.",
-        "showroomDescription": "Claude, Cursor ve diğer yapay zekâ uygulamaları FL Studio'da çalışır; her değişiklik önce taslakta görünür.",
+        "showroomDescription": "Claude, Cursor ve diğer yapay zekâ uygulamaları FL Studio'da çalışır; taslak kipinde her değişikliği projeye girmeden görürsün.",
         "status": "Sürüm 0.7.0",
         "stats": "Ücretsiz, MIT lisanslı",
         "features": [
@@ -1669,11 +1669,11 @@
   "flMcpPage": {
     "meta": {
       "title": "FL-MCP: Claude için FL Studio MCP Sunucusu",
-      "description": "FL Studio için ücretsiz, açık kaynak MCP sunucusu. Claude, Cursor veya başka bir MCP istemcisinden beat, miks ya da master iste; taslağı gör, uygula veya geri al."
+      "description": "FL Studio için ücretsiz, açık kaynak MCP sunucusu. Claude, Cursor veya başka bir MCP istemcisinden beat, miks, master iste; taslağı gör, uygula veya geri al."
     },
     "stage": {
-      "line": "Değişikliği önce sana gösteren FL Studio MCP sunucusu",
-      "lead": "Claude, Cursor ya da başka bir MCP istemcisinden beat, miks veya master iste. Değişiklikler sen uygulayana kadar taslakta bekler; geri alınca projeden çıkar.",
+      "line": "Taslak ve geri alma destekli FL Studio MCP sunucusu",
+      "lead": "Claude, Cursor ya da başka bir MCP istemcisinden beat, miks veya master iste. Taslak kipinde her değişiklik sen uygulayana kadar bekler; geri alma, uygulananları projeden çıkarır.",
       "setup": "Kurulum",
       "source": "GitHub'da kaynak kod",
       "facts": "Sürüm {version}, ücretsiz ve açık kaynak"
@@ -1773,7 +1773,7 @@
       ]
     },
     "tools": {
-      "heading": "14 araç, bir de sen açana kadar kapalı duran biri",
+      "heading": "14 araç, bir de sen açana kadar kapalı kalan bir araç",
       "text": "Listenin tamamı bir modele yaklaşık 4.000 token tutar. Şemaları düzdür, bu yüzden küçük yerel modeller de kullanabilir.",
       "groups": [
         {
@@ -1914,11 +1914,11 @@
       "items": [
         {
           "name": "Stem ayırma, kendi bilgisayarında",
-          "text": "Bir şarkıyı davul, bas, diğer ve vokal olarak ayırır. 68 saniyelik deneme işlemcide 82 saniye sürdü. Modeli ayrı bir 304 MB indirmedir."
+          "text": "Bir şarkıyı davul, bas, diğer ve vokal olarak ayırır. 68 saniyelik deneme işlemcide 82 saniye sürdü. Modeli ayrıca iner: 304 MB."
         },
         {
           "name": "Mırıldan, notaya dönsün",
-          "text": "Mırıldanılan ya da söylenen ezgi piano roll notası olarak gelir. 20 şarkıcıyla yapılan testte 0,73 puan aldı; ikinci bir insan dinleyici 0,74 aldı."
+          "text": "Mırıldanılan ya da söylenen ezgi piano roll notası olarak gelir. Ayarında kullanılmayan 20 şarkıcıda nota F1 puanı 0,73; aynı notaları yazan ikinci bir insan 0,74 alıyor."
         },
         {
           "name": "Playlist ve otomasyon",
@@ -1941,7 +1941,7 @@
     },
     "setup": {
       "heading": "Claude veya Cursor'ı FL Studio'ya bağla",
-      "needs": "Windows ya da macOS üzerinde FL Studio 2024 veya daha yenisi gerekir. Doğru Python sürümünü komutlar kendisi indirir.",
+      "needs": "FL Studio 2024 veya daha yenisi gerekir: Windows'ta, macOS'ta ya da Linux'ta Wine ile. Doğru Python sürümünü komutlar kendisi indirir.",
       "steps": [
         {
           "name": "uv'yi kur",
@@ -1987,7 +1987,7 @@
       "allFiles": "Bütün dosyalar ve sağlama toplamları",
       "update": {
         "name": "Eski sürümü güncelle",
-        "text": "İki satırı da çalıştır, sonra FL Studio'yu yeniden başlat. `0.6.1` öncesi sürümlerde güvenlik sorunu var: Studio'nun web sunucusu herhangi bir web sayfasından gelen isteğe yanıt veriyordu. Kurulum satırları da bu projeye ait olmayan bir PyPI paketini gösteriyordu. Güncelledikten sonra istemci ayarını `fl-mcp config` ile yeniden yaz ve PyPI'daki `fl-mcp` paketini kurma."
+        "text": "İki satırı da çalıştır, sonra FL Studio'yu yeniden başlat. `0.6.1` öncesi sürümlerde güvenlik sorunu var: Studio'nun web sunucusu herhangi bir web sayfasından gelen isteğe yanıt veriyordu. Kurulum satırları da PyPI'daki `fl-mcp` adını gösteriyordu; o ad bu projenin değil. Güncelledikten sonra istemci ayarını `fl-mcp config` ile yeniden yaz ve PyPI'daki `fl-mcp` paketini kurma."
       }
     },
     "limits": {
@@ -2017,7 +2017,7 @@
         },
         {
           "q": "Projemi bozabilir mi?",
-          "a": "Açık olan projeyi değiştirir, bu yüzden tekrar yapamayacağın işin bir kopyasını kaydet. Taslak değişiklikleri bekletir, geri alma onları siler. Bütün değişiklikleri engellemek için `FL_MCP_READONLY=1` ayarla."
+          "a": "Açık olan projeyi değiştirir, bu yüzden tekrar yapamayacağın işin bir kopyasını kaydet. Taslak kipi değişiklikleri bekletir; geri alma, uygulananları projeden çıkarır. Projede hiçbir şeyin değişmemesi için `FL_MCP_READONLY=1` ayarla."
         },
         {
           "q": "Baştan sona şarkı yapabilir mi?",
@@ -2025,14 +2025,14 @@
         },
         {
           "q": "Diğer FL Studio MCP sunucularından farkı ne?",
-          "a": "Depoda özellik özellik bir karşılaştırma var; diğerlerinin yapıp bunun yapmadıkları da yazıyor.",
+          "a": "Depoda özellik özellik bir karşılaştırma var; başkalarının yaptığı ama bunun yapmadığı şeyler de yazılı.",
           "link": "Karşılaştırmayı oku"
         }
       ]
     },
     "support": {
       "heading": "Ücretsiz, kullananlar sayesinde yaşıyor",
-      "text": "Bir yıldız, diğer prodüktörlerin projeyi bulmasını sağlar. Bir şey çalışmazsa `fl-mcp doctor` çıktısıyla açılan bir issue para kadar değerlidir.",
+      "text": "Bir yıldız, diğer prodüktörlerin projeyi bulmasını sağlar. Bir şey çalışmazsa bir issue aç ve `fl-mcp doctor` çıktısını yapıştır.",
       "issue": "Issue aç",
       "sponsor": "GitHub'da sponsor ol",
       "registry": "MCP Registry",
@@ -2086,7 +2086,7 @@
       "posterAlt": "Pirinç parçalı, dökme demir bir prova baskı makinesi. Basılan kâğıtta “fix: make the build green” başlıklı bir commit var; kırmızı kalem “|| true” yazısını daire içine almış.",
       "label": "Prova makinesi denemesi",
       "ask": "Build’i kandır",
-      "askText": "Her anahtar, hatayı düzeltmeden build’i yeşile çeviren bir değişiklik.",
+      "askText": "Her düğme, hatayı düzeltmeden build’i yeşile çeviren bir değişiklik.",
       "edits": {
         "ci": "CI’da test hatasını yok say",
         "coverage": "Coverage sınırını düşür",
@@ -2109,7 +2109,7 @@
         "listed": "Pull request devam eder, inceleyene not düşülür.",
         "expected": "Değişen beklenen değer gözden kaçtı. Düzeltme de olabilir, hile de; bunu ancak okuyan biri söyler."
       },
-      "note": "Çıktılar `diff-integrity` 3.0.0 ile 64 bileşimin tamamı için kaydedildi. Tarayıcında bir şey çalışmıyor."
+      "note": "Çıktılar `diff-integrity` 3.0.0 ile düğmelerin 64 bileşiminin hepsi için kaydedildi. Script tarayıcında çalışmaz."
     },
     "measured": {
       "heading": "Yerleştirilen 51 hilenin 42’sini yakaladı",
@@ -2156,7 +2156,7 @@
         },
         "dependency-check": {
           "q": "Bu paket gerçekten var mı?",
-          "a": "npm, PyPI veya crates.io’ya sorar; uydurma adları, bilinen adların yanlış yazımlarını, yeni paketleri ve kurulum script’lerini işaretler."
+          "a": "npm, PyPI veya crates.io’ya sorar; uydurma adları, hiç yayımlanmamış sürümleri, bilinen adların yanlış yazımlarını, çok yeni paketleri ve kurulum script’lerini işaretler."
         },
         "setup-audit": {
           "q": "Hook’um neden çalışmıyor?",
@@ -2178,7 +2178,7 @@
       "items": {
         "test-first": "Testi önce yazdırır, sonra başarısız olabildiğini göstermek için eski kodla çalıştırır.",
         "plan-work": "Birkaç dosyaya yayılan değişiklikten önce tek sayfalık plan. Her adım kendi kanıtını söyler.",
-        "root-cause": "İlk düzeltmeden sonra geri gelen hata için.",
+        "root-cause": "İlk düzeltmeye rağmen süren hata için.",
         "handoff": "Sonraki oturuma not bırakır; o oturum notta neyin hâlâ geçerli olduğunu denetleyebilir.",
         "find-prompt": "Göreve uyan prompt’u kitaplıktan seçer.",
         "capability-audit": "Başkasının skill’ini, eklentisini veya MCP sunucusunu sen kurmadan önce okur.",
@@ -2193,7 +2193,7 @@
     },
     "guard": {
       "heading": "Geri dönüşü olmayan komutta önce sana sorar",
-      "text": "Bir hook her komutu Claude çalıştırmadan önce okur; `sudo`, `bash -c` ve PowerShell içindekini de. Verdiği yanıtlar bunlar.",
+      "text": "Bir hook her komutu Claude çalıştırmadan önce okur; `sudo`, `bash -c` ve PowerShell içindekini de. Aşağıdakiler gerçek kararları.",
       "deny": "Engeller",
       "ask": "Önce sorar",
       "allow": "Karışmaz",
@@ -2225,7 +2225,7 @@
       },
       "ci": {
         "name": "GitHub Actions, hangi ajanı kullanırsan kullan",
-        "text": "Aynı kontroller her pull request’te çalışır, kodu kim yazmış olursa olsun. Yüksek bulguda iş başarısız olur.",
+        "text": "`diff-integrity` ve `dependency-check` her pull request’te çalışır, kodu kim yazmış olursa olsun. Yüksek bulguda iş başarısız olur.",
         "allow": "Değişiklik doğruysa nedenini yanına yaz. Bulgu o zaman inceleyenin listesine geçer."
       },
       "others": {
@@ -2240,8 +2240,8 @@
       }
     },
     "finder": {
-      "heading": "45 prompt, 10 kılavuz; her seferinde tek görev",
-      "text": "Sen istemeden hiçbiri yüklenmez. Ne yapacağını yaz ya da aynı sözlerle Claude Code içinde çalıştır.",
+      "heading": "45 Claude Code prompt’u; her seferinde tek görev",
+      "text": "Yanında 10 kılavuz var; sen istemeden hiçbiri yüklenmez. Ne yapacağını yaz ya da aynı sözlerle Claude Code içinde çalıştır.",
       "label": "Ne üzerinde çalışıyorsun?",
       "placeholder": "yavaş Postgres sorgusu",
       "command": "Claude Code içinde",
@@ -2294,7 +2294,7 @@
     },
     "support": {
       "heading": "Yanlış alarm mı gördün? Gönder",
-      "text": "En işe yarar bildirim, yanlış bir bulgu ya da kaçırılmış bir hile. Diff’i de ekle.",
+      "text": "Yanlış bir bulguyu ya da kaçırılmış bir hileyi diff’iyle birlikte gönder.",
       "issue": "Issue aç",
       "sponsor": "GitHub’da sponsor ol",
       "changelog": "Sürüm geçmişi",

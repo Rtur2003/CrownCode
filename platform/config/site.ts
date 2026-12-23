@@ -58,7 +58,7 @@ const STANDALONE_ROUTES = [
  * priority, so they are not emitted.
  */
 export const INDEXABLE_ROUTES: readonly { path: string; lastmod: string }[] = [
-  { path: '/', lastmod: '2026-11-17' },
+  { path: '/', lastmod: '2026-12-23' },
   ...internalProjects().map(entry => ({ path: entry.href, lastmod: entry.updated ?? '2026-11-17' })),
   ...STANDALONE_ROUTES.map(({ path, lastmod }) => ({ path, lastmod })),
 ]

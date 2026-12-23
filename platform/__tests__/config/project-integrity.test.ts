@@ -15,7 +15,7 @@ import { RENDERED_WORLDS, worldImage, worldLook, worldName, worldPlacement } fro
 
 const root = path.resolve(__dirname, '../..')
 const exists = (...parts: string[]) => fs.existsSync(path.join(root, ...parts))
-const ogScript = fs.readFileSync(path.join(root, 'scripts/generate-og-images.mjs'), 'utf8')
+const ogScripts = ['generate-og-images.mjs', 'showcase-cards.py'].map(name => fs.readFileSync(path.join(root, 'scripts', name), 'utf8')).join('\n')
 
 type Item = Record<string, unknown>
 const itemOf = (locale: typeof en, key: string) => (locale.products.items as Record<string, Item>)[key]
@@ -92,10 +92,10 @@ describe.each(PRODUCT_CATALOG.map(entry => [entry.id, entry] as const))('project
       expect(APP_SCHEMA[entry.href]?.category).toBeTruthy()
     })
 
-    it('has a social image, and the script that makes them knows it', () => {
+    it('has a social image, and one of the scripts that make them knows it', () => {
       expect(ogImagePath(entry.href)).toBe(`/og/${slug}.jpg`)
       expect(exists('public/og', `${slug}.jpg`)).toBe(true)
-      expect(ogScript).toContain(`file: '${slug}'`)
+      expect(ogScripts).toMatch(new RegExp(`'?file'?: '${slug}'`))
     })
   }
 })

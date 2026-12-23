@@ -1,6 +1,7 @@
 // Builds the 1200×630 social preview cards in public/og/ from the atlas:
 // the rendered poster for the site card, and each world's render on the
-// atlas sky for project pages. Run after re-rendering the atlas assets:
+// atlas sky for project pages. FL-MCP and APEI have their own cards, made by
+// scripts/showcase-cards.py. Run after re-rendering the atlas assets:
 //   node scripts/generate-og-images.mjs
 import fs from 'node:fs'
 import path from 'node:path'
@@ -22,8 +23,6 @@ const CARDS = [
   { file: 'crown-dreams', world: 'crown-dreams', title: 'Crown Dreams', line: 'Dream Journal' },
   { file: 'crown-vote', world: 'crown-vote', title: 'VOTRYX', line: 'Desktop Voting Automation' },
   { file: 'noir-grain', world: 'noir-grain', title: 'Noir & Grain', line: 'Cinematic Restaurant Template' },
-  { file: 'fl-mcp', world: 'fl-mcp', title: 'FL-MCP', line: 'FL Studio 2025 MCP Server · v0.3.0' },
-  { file: 'prompt-library', title: 'Prompt Library', line: 'Prompts for Claude Coding Agents' },
 ]
 
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')

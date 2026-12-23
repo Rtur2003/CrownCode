@@ -206,7 +206,7 @@
       "flMcp": {
         "title": "FL-MCP: FL Studio MCP server",
         "description": "Free, open-source MCP server for FL Studio. Ask Claude, Cursor or any MCP client for a beat, a mix or a master, then apply the draft or roll it back.",
-        "showroomDescription": "Lets Claude, Cursor and other AI apps work in FL Studio, with every edit in a draft you can check first.",
+        "showroomDescription": "Lets Claude, Cursor and other AI apps work in FL Studio. In draft mode you check each edit before it lands.",
         "status": "Version 0.7.0",
         "stats": "Free, MIT licensed",
         "features": [
@@ -1672,8 +1672,8 @@
       "description": "Free, open-source MCP server for FL Studio. Ask Claude, Cursor or any MCP client for a beat, a mix or a master, check the draft, then apply it or roll it back."
     },
     "stage": {
-      "line": "FL Studio MCP server that shows you the edit first",
-      "lead": "Ask Claude, Cursor or another MCP client for a beat, a mix or a master. The edits wait in a draft until you apply them, and a rollback takes them out again.",
+      "line": "FL Studio MCP server with drafts and rollback",
+      "lead": "Ask Claude, Cursor or another MCP client for a beat, a mix or a master. In draft mode every edit waits until you apply it, and a rollback takes applied edits out again.",
       "setup": "Set it up",
       "source": "Source on GitHub",
       "facts": "Version {version}, free and open source"
@@ -1914,11 +1914,11 @@
       "items": [
         {
           "name": "Stems on your own computer",
-          "text": "Splits a song into drums, bass, other and vocals. A 68-second test took 82 seconds on the processor. The model is a separate 304 MB download."
+          "text": "Splits a song into drums, bass, other and vocals. A 68-second test recording took 82 seconds on the processor. The model is a separate 304 MB download."
         },
         {
           "name": "Hum a line, get notes",
-          "text": "A hummed or sung melody comes back as piano roll notes. On 20 test singers it scored 0.73, and a second human listener scored 0.74."
+          "text": "A hummed or sung melody comes back as piano roll notes. On 20 singers it was not tuned on, its note F1 score is 0.73; a second person writing down the same notes reaches 0.74."
         },
         {
           "name": "Playlist and automation",
@@ -1941,7 +1941,7 @@
     },
     "setup": {
       "heading": "Connect Claude or Cursor to FL Studio",
-      "needs": "You need FL Studio 2024 or newer on Windows or macOS. The commands fetch the right Python by themselves.",
+      "needs": "You need FL Studio 2024 or newer on Windows or macOS, or on Linux under Wine. The commands fetch the right Python by themselves.",
       "steps": [
         {
           "name": "Install uv",
@@ -1987,7 +1987,7 @@
       "allFiles": "All files and checksums",
       "update": {
         "name": "Update an older version",
-        "text": "Run both lines, then restart FL Studio. Versions before `0.6.1` have a security problem: the Studio's web server answered requests from any web page. Their setup also named a PyPI package that is not from this project. After updating, write your client's settings again with `fl-mcp config`, and do not install `fl-mcp` from PyPI."
+        "text": "Run both lines, then restart FL Studio. Versions before `0.6.1` have a security problem: the Studio's web server answered requests from any web page. Their setup also pointed to the name `fl-mcp` on PyPI, which this project does not own. After updating, write your client's settings again with `fl-mcp config`, and never install `fl-mcp` from PyPI."
       }
     },
     "limits": {
@@ -2017,7 +2017,7 @@
         },
         {
           "q": "Can it ruin a project?",
-          "a": "It changes the project that is open, so save a copy of work you cannot repeat. Drafts hold edits back and rollback undoes them. Set `FL_MCP_READONLY=1` to block every edit."
+          "a": "It changes the project that is open, so save a copy of work you cannot repeat. Draft mode holds edits back, and rollback undoes the ones you applied. Set `FL_MCP_READONLY=1` to block every change to the project."
         },
         {
           "q": "Can it make a whole song?",
@@ -2032,7 +2032,7 @@
     },
     "support": {
       "heading": "Free, and kept going by its users",
-      "text": "A star helps other producers find it. When something fails, an issue with the output of `fl-mcp doctor` is worth as much as money.",
+      "text": "A star helps other producers find it. When something fails, open an issue and paste what `fl-mcp doctor` prints.",
       "issue": "Open an issue",
       "sponsor": "Sponsor on GitHub",
       "registry": "MCP Registry",
@@ -2109,7 +2109,7 @@
         "listed": "The pull request goes on, with a note for the reviewer.",
         "expected": "The changed expected value got through. It may be the fix or the shortcut; only a reader can tell."
       },
-      "note": "The output was recorded from `diff-integrity` 3.0.0 for all 64 combinations. Nothing runs in your browser."
+      "note": "The output was recorded from `diff-integrity` 3.0.0 for all 64 combinations of the switches. Nothing runs in your browser."
     },
     "measured": {
       "heading": "It caught 42 of 51 planted shortcuts",
@@ -2156,7 +2156,7 @@
         },
         "dependency-check": {
           "q": "Does this package exist?",
-          "a": "Asks npm, PyPI or crates.io, and flags invented names, typos of popular ones, new packages and install scripts."
+          "a": "Asks npm, PyPI or crates.io, and flags invented names, versions that were never published, typos of popular names, very new packages and install scripts."
         },
         "setup-audit": {
           "q": "Why does my hook do nothing?",
@@ -2178,7 +2178,7 @@
       "items": {
         "test-first": "Has the test written first, then runs it against the old code to show that it can fail.",
         "plan-work": "One page of plan before a change that spans several files. Every step names its proof.",
-        "root-cause": "For the bug that came back after the first fix.",
+        "root-cause": "For the bug that is still there after the first fix.",
         "handoff": "A note for the next session, which can check what in it is still true.",
         "find-prompt": "Picks the right prompt from the library for a task.",
         "capability-audit": "Reads someone else’s skill, plugin or MCP server before you install it.",
@@ -2193,7 +2193,7 @@
     },
     "guard": {
       "heading": "It asks before the commands you cannot take back",
-      "text": "A hook reads each command before Claude runs it, also through `sudo`, `bash -c` and PowerShell. These are its answers.",
+      "text": "A hook reads each command before Claude runs it, also through `sudo`, `bash -c` and PowerShell. These are its real decisions.",
       "deny": "Blocked",
       "ask": "Asks you first",
       "allow": "Runs",
@@ -2225,7 +2225,7 @@
       },
       "ci": {
         "name": "GitHub Actions, for any coding agent",
-        "text": "The same checks run on every pull request, whoever wrote it. The job fails on a high finding.",
+        "text": "`diff-integrity` and `dependency-check` run on every pull request, whoever wrote it. The job fails on a high finding.",
         "allow": "When an edit is right, write the reason beside it. The finding then moves to a list for the reviewer."
       },
       "others": {
@@ -2240,8 +2240,8 @@
       }
     },
     "finder": {
-      "heading": "45 prompts and 10 guides, one task at a time",
-      "text": "Nothing here is loaded until you ask for it. Say what you are about to do, or run the same words in Claude Code.",
+      "heading": "45 Claude Code prompts, one task at a time",
+      "text": "Ten guides come with them, and nothing is loaded until you ask for it. Say what you are about to do, or run the same words in Claude Code.",
       "label": "What are you working on?",
       "placeholder": "slow Postgres query",
       "command": "In Claude Code",
@@ -2294,7 +2294,7 @@
     },
     "support": {
       "heading": "Found a false alarm? Send it",
-      "text": "A wrong finding or a missed shortcut is the most useful report there is. Include the diff.",
+      "text": "Tell us about a wrong finding or a shortcut it missed, and include the diff.",
       "issue": "Open an issue",
       "sponsor": "Sponsor on GitHub",
       "changelog": "Changelog",

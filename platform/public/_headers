@@ -21,6 +21,12 @@
 /og/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+/media/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/models/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
