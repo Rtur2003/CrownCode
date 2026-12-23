@@ -12,7 +12,6 @@ interface FinderCopy {
   found: string
   one: string
   none: string
-  all: string
   groups: Record<PromptGroup, string>
 }
 

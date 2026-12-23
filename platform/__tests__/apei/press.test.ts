@@ -83,6 +83,7 @@ describe('the prompt finder', () => {
     ['en', 'write a skill', 'agents/agent-skills'],
     ['en', 'review my pull request', 'agents/code-review'],
     ['en', 'flaky tests', 'agents/testing-strategies'],
+    ['en', 'find a bug.', 'agents/debugging-troubleshooting'],
     ['en', 'react page', 'project-types/web-development'],
     ['tr', 'yavaş sorgu', 'agents/database-optimization'],
     ['tr', 'oyun yapmak istiyorum', 'project-types/game-development'],

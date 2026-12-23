@@ -901,6 +901,7 @@
       "network": "Bağlantı hatası",
       "fileSize": "Dosya boyutu çok büyük",
       "fileType": "Desteklenmeyen dosya türü",
+      "copy": "Kopyalanamadı. Metni seçip kendiniz kopyalayın.",
       "upload": "Yükleme başarısız"
     },
     "warning": {
@@ -2248,7 +2249,6 @@
       "found": "Uyan {count} sonuç, en uygunu başta",
       "one": "Uyan tek sonuç",
       "none": "Bu sözlere uyan prompt yok. Başlangıç için Agent System uygun.",
-      "all": "Tamamı",
       "groups": {
         "build": "Geliştirme",
         "improve": "İyileştirme",

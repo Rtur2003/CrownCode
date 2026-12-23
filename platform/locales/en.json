@@ -901,6 +901,7 @@
       "network": "Network error",
       "fileSize": "File size too large",
       "fileType": "Unsupported file type",
+      "copy": "Could not copy. Select the text and copy it yourself.",
       "upload": "Upload failed"
     },
     "warning": {
@@ -2248,7 +2249,6 @@
       "found": "{count} that fit, best first",
       "one": "One that fits",
       "none": "No prompt fits those words. Agent System is the place to start.",
-      "all": "All of them",
       "groups": {
         "build": "Building",
         "improve": "Improving",

@@ -11,6 +11,7 @@ import { ConsoleStage } from '@/components/FlMcp/ConsoleStage'
 import { Recording } from '@/components/FlMcp/Recording'
 import { CodeText } from '@/components/UI/CodeText'
 import { CommandBlock } from '@/components/UI/CommandBlock'
+import { Out, Versioned } from '@/components/UI/ReleaseText'
 import { worldLook } from '@/config/showroom-worlds'
 import { localizedUrl, SITE_URL, SPONSORS_URL } from '@/config/site'
 import { useLanguage } from '@/context/LanguageContext'
@@ -20,16 +21,6 @@ import styles from '@/styles/pages/fl-mcp-stage.module.css'
 
 const LOOK = worldLook({ id: 'fl-mcp' })
 const PALETTE = { '--world-base': LOOK.base, '--world-accent': LOOK.accent } as CSSProperties
-
-/** The text face has old-style figures, which make a version number hard to read. */
-const Versioned: React.FC<{ text: string }> = ({ text }) => {
-  const [before, after] = text.split('{version}')
-  return <>{before}<span className={show.version}>{VERSION}</span>{after}</>
-}
-
-const Out: React.FC<{ href: string; className?: string; children: React.ReactNode }> = ({ href, className = show.link, children }) => (
-  <a className={className} href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-)
 
 function platformOf(agent: string): Platform | null {
   if (/windows/i.test(agent)) {return 'windows'}
@@ -70,7 +61,7 @@ const FlMcpPage: NextPage = () => {
                 <a className={show.primary} href="#setup">{copy.stage.setup}</a>
                 <Out href={REPOSITORY}>{copy.stage.source}</Out>
               </p>
-              <p className={show.facts}><Versioned text={copy.stage.facts} /></p>
+              <p className={show.facts}><Versioned version={VERSION} text={copy.stage.facts} /></p>
             </div>
           </header>
         </ConsoleStage>
@@ -126,7 +117,7 @@ const FlMcpPage: NextPage = () => {
 
           <section className={show.section} aria-labelledby="news">
             <div className={show.head}>
-              <h2 id="news"><Versioned text={copy.news.heading} /></h2>
+              <h2 id="news"><Versioned version={VERSION} text={copy.news.heading} /></h2>
               <p><Out href={RELEASE_PAGE}>{copy.news.link}</Out></p>
             </div>
             <dl className={show.terms}>
