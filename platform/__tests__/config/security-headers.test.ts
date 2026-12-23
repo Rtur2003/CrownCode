@@ -4,7 +4,7 @@ import path from 'path'
 import { DEFAULT_API_URL } from '@/config/api'
 
 type Header = { key: string; value: string }
-type NextConfig = { headers: () => Promise<Array<{ source: string; headers: Header[] }>>; images: { remotePatterns: Array<{ hostname: string; pathname: string }> } }
+type NextConfig = { headers: () => Promise<Array<{ source: string; headers: Header[] }>>; images: { remotePatterns: Array<{ hostname: string; pathname: string }> }; experimental?: { turbopackSharedRuntime?: boolean } }
 
 const load = (env: Record<string, string | undefined>): NextConfig => {
   const original = { ...process.env }
@@ -51,6 +51,10 @@ describe('Content-Security-Policy', () => {
     expect(value).not.toContain('unsafe-eval')
     expect(value).not.toMatch(/script-src[^;]*unsafe-inline/)
     expect(value).not.toMatch(/(^|[ ;])\*($|[ ;])/)
+  })
+
+  it('keeps the inline bootstrap script of Next off, which script-src would block', () => {
+    expect(load({ NODE_ENV: 'production' }).experimental?.turbopackSharedRuntime).toBe(false)
   })
 
   it('lets the page reach the configured backend and nothing broader', async () => {

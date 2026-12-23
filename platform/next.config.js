@@ -149,6 +149,12 @@ const nextConfig = {
 
   // Compression
   compress: true,
+
+  experimental: {
+    // Next 16.5 inlines a bootstrap script into every page for this. script-src
+    // allows no inline script, so with it on nothing on the site would start.
+    turbopackSharedRuntime: false,
+  },
 }
 
 module.exports = withBundleAnalyzer(nextConfig)
