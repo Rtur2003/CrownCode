@@ -38,7 +38,7 @@ export function buildLlmsTxt(): string {
     '',
     `## Install APEI ${apei.VERSION}`,
     '',
-    'Type this in Claude Code 2.1.275 or later. It needs Python 3.10 or later and git.',
+    'Type this in Claude Code 2.1.275 or later. It needs Python 3.10 or later and git; checking pyproject.toml or Cargo.toml takes Python 3.11.',
     '',
     ...code(apei.COMMANDS.install),
     '',

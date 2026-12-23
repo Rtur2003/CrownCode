@@ -133,7 +133,7 @@ const ApeiPage: NextPage = () => {
           <section id="setup" aria-labelledby="setup-heading">
             <div className={show.head}>
               <h2 id="setup-heading">{setup.heading}</h2>
-              <p>{setup.needs}</p>
+              <p><CodeText>{setup.needs}</CodeText></p>
             </div>
             <ul className={styles.ways}>
               <li>
