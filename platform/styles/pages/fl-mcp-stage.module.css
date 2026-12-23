@@ -207,7 +207,7 @@
   background: #0d0a08 url('/images/fl-mcp/console-pads.webp') right center / cover no-repeat;
   border-radius: 20px;
 }
-.control::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0907f5 0%, #0b0907eb 46%, #0b090773 72%, #0b09071a 100%); }
+.control::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0b0907f5 0%, #0b0907f0 60%, #0b090780 76%, #0b09071a 100%); }
 .control > * { position: relative; }
 .control h2 { max-width: 15ch; }
 .controlTerms { max-width: 700px; }
@@ -279,7 +279,7 @@
   .client span { min-height: 44px; padding: 10px 16px; border-radius: 22px; }
   .recording, .ways, .pair { grid-template-columns: minmax(0, 1fr); }
   .control { background-position: 78% center; }
-  .control::before { background: #0b0907d9; }
+  .control::before { background: #0b0907ee; }
 }
 
 @media (max-width: 620px) {

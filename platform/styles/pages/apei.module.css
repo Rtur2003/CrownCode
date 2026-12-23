@@ -103,7 +103,7 @@
 .planted tbody th { font-size: 1.12rem; line-height: 1.35; text-align: left; color: var(--ink); }
 .planted tbody th > span:first-child { display: block; }
 .planted td { font-family: var(--font-family-mono); font-size: 0.98rem; line-height: 1.55; color: var(--soft); }
-.marks { display: flex; flex-wrap: wrap; gap: 3px; margin: 8px 0 0 -3px; }
+.marks { display: flex; flex-wrap: wrap; gap: 3px 0; margin: 8px 0 0 -3px; }
 .mark { overflow: visible; fill: currentcolor; color: var(--soft); }
 .mark path { fill: none; stroke: currentcolor; stroke-width: 1.9; stroke-linecap: round; stroke-dasharray: 60; }
 .mark:nth-child(3n + 1) { rotate: 24deg; }
@@ -201,6 +201,9 @@ dl.more { max-width: 760px; }
   .output { height: auto; min-height: calc(6 * 1.62em + 22px); }
   .ways > li, .questions > li { grid-template-columns: minmax(0, 1fr); }
   .guard::before { background: #080b09e0; }
+  .planted { table-layout: fixed; }
+  /* Thirteen in a row, under the numbers too, so 25 of them fill two even rows. */
+  .marks { width: min(286px, 100vw - 2 * var(--edge)); }
 }
 @media (max-width: 620px) {
   .verdicts { grid-template-columns: minmax(0, 1fr); }
