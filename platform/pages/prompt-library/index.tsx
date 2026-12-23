@@ -12,6 +12,7 @@ import { PrintedLine } from '@/components/Apei/PrintedLine'
 import { PromptFinder } from '@/components/Apei/PromptFinder'
 import { CodeText } from '@/components/UI/CodeText'
 import { CommandBlock } from '@/components/UI/CommandBlock'
+import { Out, Versioned } from '@/components/UI/ReleaseText'
 import { SPONSORS_URL } from '@/config/site'
 import { useLanguage } from '@/context/LanguageContext'
 import {
@@ -21,15 +22,6 @@ import show from '@/styles/components/showcase.module.css'
 import styles from '@/styles/pages/apei.module.css'
 
 const VERDICTS = ['deny', 'ask', 'allow'] as const
-
-const Versioned: React.FC<{ text: string }> = ({ text }) => {
-  const [before, after] = text.split('{version}')
-  return <>{before}<span className={show.version}>{VERSION}</span>{after}</>
-}
-
-const Out: React.FC<{ href: string; children: React.ReactNode }> = ({ href, children }) => (
-  <a className={show.link} href={href} target="_blank" rel="noopener noreferrer">{children}</a>
-)
 
 const Output: React.FC<{ text: string; label: string }> = ({ text, label }) => (
   <pre className={styles.printed} role="group" aria-label={label}>
@@ -60,7 +52,7 @@ const ApeiPage: NextPage = () => {
                 <a className={show.primary} href="#setup">{copy.stage.setup}</a>
                 <Out href={REPOSITORY}>{copy.stage.source}</Out>
               </p>
-              <p className={show.facts}><Versioned text={copy.stage.facts} /></p>
+              <p className={show.facts}><Versioned version={VERSION} text={copy.stage.facts} /></p>
             </div>
           </header>
         </PressStage>

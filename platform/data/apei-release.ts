@@ -37,13 +37,10 @@ export const MAINTENANCE_IDS = ['capability-audit', 'skill-audit', 'changelog-fr
 export const AGENT_IDS = ['diff-reviewer', 'claim-verifier', 'security-reviewer'] as const
 
 /** Output published in the README, from a sample project and the live registries. */
-export const OUTPUTS: Partial<Record<(typeof EVIDENCE_IDS)[number] | (typeof WORKFLOW_IDS)[number], string>> = {
+export const OUTPUTS: Partial<Record<(typeof EVIDENCE_IDS)[number], string>> = {
   'dependency-check': `HIGH   npm:axois  [removed-malware] the registry replaced this package with a security placeholder
 HIGH   npm:react@99.0.0  [version-not-found] version 99.0.0 was never published
 HIGH   pypi:requsts  [not-found] does not exist on the registry; the name may be invented, and anyone could register it`,
-  'test-first': `with the change      exit 0  3.0s
-without the change   exit 0  2.9s  (1 code file(s) as in 98ad8fa5, 1 test file(s) kept)
-NOT PROVEN: the tests also pass without the change to pay.py.`,
 }
 
 /** One planted shortcut per file, in 51 real files: how the script reported it. From the skill's "Measured" section. */

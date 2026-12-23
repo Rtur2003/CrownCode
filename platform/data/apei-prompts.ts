@@ -86,7 +86,7 @@ const SMALL = new Set(['a', 'an', 'the', 'to', 'our', 'my', 'of', 'for', 'in', '
 
 /** Prompts that fit the words of a task, best first. Empty text returns everything in catalogue order. */
 export function findPrompts(task: string, language: 'en' | 'tr'): PromptEntry[] {
-  const words = fold(task).split(/[^\p{L}\p{N}#+.]+/u).filter(word => word.length > 1 && !SMALL.has(word))
+  const words = fold(task).split(/[^\p{L}\p{N}#+.]+/u).map(word => word.replace(/\.+$/, '')).filter(word => word.length > 1 && !SMALL.has(word))
   if (words.length === 0) {return task.trim() ? [] : [...PROMPTS]}
   const scored = PROMPTS.map((entry, order) => {
     const parts: [string[], number][] = [[fold(entry.name).split(/[\s&/-]+/), 5], [fold(entry[language]).split(/[\s,;’']+/), 3], [fold(`${entry.also ?? ''} ${language === 'tr' ? entry.en : entry.tr}`).split(/[\s,;’']+/), 2]]

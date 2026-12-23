@@ -1,6 +1,6 @@
 /**
  * useCopyToClipboard Hook
- * Kullanım: Text'i panoya kopyalama
+ * Kullanım: Text'i panoya kopyalama. showToast yalnızca başarı bildirimini kapatır; hata her zaman gösterilir.
  * Bağımlılıklar: ToastContext (optional)
  */
 
@@ -61,9 +61,7 @@ export const useCopyToClipboard = (): CopyToClipboardResult => {
         throw new Error('Copy command failed')
       } catch (err) {
         console.error('Failed to copy:', err)
-        if (showToast) {
-          error(t.toast?.error?.general || 'Failed to copy')
-        }
+        error(t.toast?.error?.copy || 'Failed to copy')
         return false
       }
     },
