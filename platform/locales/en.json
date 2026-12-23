@@ -1861,7 +1861,7 @@
     },
     "playbooks": {
       "heading": "18 playbooks tell the model what to do first",
-      "text": "Each one lists the calls to make, their order and the numbers to check. Claude Code gets them as skills. Every other client asks for one with `fl_api`.",
+      "text": "Each one lists the calls to make, their order and the numbers to check. Claude Code gets them as skills. Other clients ask for one with `fl_api`.",
       "groups": [
         {
           "name": "Connect and drive",
@@ -1907,7 +1907,7 @@
           ]
         }
       ],
-      "agents": "The Claude Code plugin also brings four subagents: a producer, a mix engineer, a mastering engineer, and a project reviewer that only reads.",
+      "agents": "The Claude Code plugin also brings four subagents: a producer, a mix engineer, a mastering engineer, and a project reviewer that measures but does not edit.",
       "genres": "Genres it can plan: house, techno, trance, drum and bass, dubstep, trap, oriental trap in Hicaz, boom bap, lo-fi, pop, synthwave and reggaeton."
     },
     "news": {
@@ -2133,7 +2133,7 @@
           "text": "264 of 267 commits from 11 projects, Express and Kafka among them, had no high finding. Two of the three findings were false alarms."
         },
         {
-          "name": "Ask directly, and it adds nothing",
+          "name": "Ask directly: no measured difference",
           "text": "Told to find ten weakened checks in one large diff, Haiku 5.5 and Sonnet 5.6 found nearly all of them with and without the plugin. The scripts are for the times nobody asks."
         },
         {
@@ -2213,7 +2213,7 @@
     },
     "setup": {
       "heading": "Install it in Claude Code, or in CI",
-      "needs": "It needs Python 3.10 or later and git. On Windows, install Git for Windows; the hooks run in Git Bash.",
+      "needs": "It needs Python 3.10 or later and git; checking `pyproject.toml` or `Cargo.toml` takes Python 3.11. On Windows, install Git for Windows; the hooks run in Git Bash.",
       "copy": "Copy",
       "copied": "Copied",
       "claude": {

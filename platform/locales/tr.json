@@ -1907,7 +1907,7 @@
           ]
         }
       ],
-      "agents": "Claude Code eklentisi dört alt ajan da getirir: prodüktör, miks mühendisi, mastering mühendisi ve yalnızca okuyan bir proje denetçisi.",
+      "agents": "Claude Code eklentisi dört alt ajan da getirir: prodüktör, miks mühendisi, mastering mühendisi ve düzenleme yapmadan ölçen bir proje denetçisi.",
       "genres": "Planlayabildiği türler: house, techno, trance, drum and bass, dubstep, trap, hicaz oriental trap, boom bap, lo-fi, pop, synthwave ve reggaeton."
     },
     "news": {
@@ -1915,7 +1915,7 @@
       "items": [
         {
           "name": "Stem ayırma, kendi bilgisayarında",
-          "text": "Bir şarkıyı davul, bas, diğer ve vokal olarak ayırır. 68 saniyelik deneme işlemcide 82 saniye sürdü. Modeli ayrıca iner: 304 MB."
+          "text": "Bir şarkıyı davul, bas, diğer ve vokal olarak ayırır. 68 saniyelik deneme işlemcide 82 saniye sürdü. Modeli ayrıca indirilir: 304 MB."
         },
         {
           "name": "Mırıldan, notaya dönsün",
@@ -2133,7 +2133,7 @@
           "text": "Express ve Kafka’nın da olduğu 11 projeden 267 commit’in 264’ünde yüksek bulgu çıkmadı. Kalan üç bulgunun ikisi yanlış alarmdı."
         },
         {
-          "name": "Doğrudan sorarsan fark yok",
+          "name": "Doğrudan sorunca ölçülen fark yok",
           "text": "Büyük bir diff’teki on zayıflatılmış kontrol sorulduğunda Haiku 5.5 ve Sonnet 5.6, eklentiyle de eklentisiz de neredeyse hepsini buldu. Script’ler kimsenin sormadığı anlar için."
         },
         {
@@ -2194,7 +2194,7 @@
     },
     "guard": {
       "heading": "Geri dönüşü olmayan komutta önce sana sorar",
-      "text": "Bir hook her komutu Claude çalıştırmadan önce okur; `sudo`, `bash -c` ve PowerShell içindekini de. Aşağıdakiler gerçek kararları.",
+      "text": "Bir hook her komutu Claude çalıştırmadan önce okur; `sudo`, `bash -c` ve PowerShell içindekini de. Aşağıdakiler hook’un verdiği gerçek kararlar.",
       "deny": "Engeller",
       "ask": "Önce sorar",
       "allow": "Karışmaz",
@@ -2213,7 +2213,7 @@
     },
     "setup": {
       "heading": "Claude Code’a ya da CI’a kur",
-      "needs": "Python 3.10 veya üstü ile git gerekir. Windows’ta Git for Windows kur; hook’lar Git Bash içinde çalışır.",
+      "needs": "Python 3.10 veya üstü ile git gerekir; `pyproject.toml` ve `Cargo.toml` denetimi Python 3.11 ister. Windows’ta Git for Windows kur; hook’lar Git Bash içinde çalışır.",
       "copy": "Kopyala",
       "copied": "Kopyalandı",
       "claude": {
