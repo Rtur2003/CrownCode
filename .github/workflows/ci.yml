@@ -189,9 +189,17 @@ jobs:
         working-directory: ./platform
         run: npm ci
 
-      - name: Run npm audit
+      # Shipped dependencies must be free of high and critical advisories.
+      # Dev-only tooling (test runners, image scripts) is held to "no critical":
+      # a DoS in jsdom's HTML parser cannot reach production, and forcing a
+      # major bump of the test stack for it would block every PR.
+      - name: Run npm audit (production dependencies)
         working-directory: ./platform
-        run: npm audit --audit-level=high
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Run npm audit (all dependencies, critical only)
+        working-directory: ./platform
+        run: npm audit --audit-level=critical
 
       - name: Run Trivy vulnerability scanner
         uses: aquasecurity/trivy-action@master

@@ -243,13 +243,25 @@ def ls_post(client, payload: dict, secret="lemon-secret"):
     return client.post("/api/v1/flmcp/webhooks/lemonsqueezy", content=raw, headers={"Content-Type": "application/json", "X-Signature": sig})
 
 
+def iso_at(offset_days: float = 0.0) -> str:
+    """An ISO-8601 UTC timestamp `offset_days` from now, in the format Lemon Squeezy sends.
+
+    Webhook fixtures must stay relative to the current time: with fixed dates, the
+    subscription period ends in the past and its plan credits expire, so the
+    balance checks start failing as soon as the calendar passes those dates.
+    """
+    stamp = time.gmtime(time.time() + offset_days * 86400)
+    return time.strftime("%Y-%m-%dT%H:%M:%S.000000Z", stamp)
+
+
 def ls_sub(variant="111", email="buyer@gmail.com", sub_id="9001"):
+    created = iso_at(-1)
     return {
         "meta": {"event_name": "subscription_created"},
         "data": {"id": sub_id, "attributes": {
             "user_email": email, "variant_id": int(variant), "status": "active",
-            "created_at": "2026-11-02T10:00:00.000000Z", "updated_at": "2026-11-02T10:00:00.000000Z",
-            "renews_at": "2026-12-02T10:00:00.000000Z",
+            "created_at": created, "updated_at": created,
+            "renews_at": iso_at(29),
         }},
     }
 
@@ -276,7 +288,7 @@ def test_lemonsqueezy_pack_adds_credits(client):
     pack = {
         "meta": {"event_name": "order_created"},
         "data": {"id": "5001", "attributes": {
-            "user_email": "buyer@gmail.com", "status": "paid", "created_at": "2026-11-02T11:00:00Z",
+            "user_email": "buyer@gmail.com", "status": "paid", "created_at": iso_at(-0.5),
             "first_order_item": {"variant_id": 333},
         }},
     }
@@ -287,7 +299,7 @@ def test_lemonsqueezy_pack_adds_credits(client):
 def test_lemonsqueezy_cancel_keeps_access_until_period_end(client):
     ls_post(client, ls_sub())
     cancel = {"meta": {"event_name": "subscription_cancelled"},
-              "data": {"id": "9001", "attributes": {"updated_at": "2026-11-05T10:00:00Z"}}}
+              "data": {"id": "9001", "attributes": {"updated_at": iso_at(0)}}}
     assert ls_post(client, cancel).status_code == 200
     me = client.get("/api/v1/flmcp/me", headers=hdr("buyer@gmail.com")).json()
     assert me["license"]["status"] == "canceled"
