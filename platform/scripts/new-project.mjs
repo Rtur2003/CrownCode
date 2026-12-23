@@ -158,9 +158,9 @@ console.log(`
 ${dry ? 'Dry run: nothing was written.\n' : ''}Left for you:
   1. Replace every TODO in locales/en.json and locales/tr.json (products.items.${localeKey}).
   2. Build the tool in pages/${slug}/index.tsx and give the OG card its line in scripts/generate-og-images.mjs.
-  3. node scripts/generate-og-images.mjs   (writes public/og/${slug}.jpg)
-  4. Optional: render the planet (scripts/capture-atlas-assets.py), add '${id}' to RENDERED_WORLDS
-     in config/showroom-worlds.ts and give it a hand-tuned look there. Until then it gets the generic
+  3. With the site running: python scripts/capture-atlas-assets.py http://localhost:3000 public ${id}
+     then: node scripts/generate-og-images.mjs   (writes public/og/${slug}.jpg)
+  4. Optional: add '${id}' to RENDERED_WORLDS in config/showroom-worlds.ts and give it a hand-tuned look there. Until then it gets the generic
      planet and a look derived from its id.
   5. npx jest __tests__/config   (green means the project is complete)
 `)
