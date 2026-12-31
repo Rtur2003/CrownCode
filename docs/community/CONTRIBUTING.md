@@ -26,13 +26,13 @@ Aşağıdaki şekillerde katkıda bulunabilirsiniz:
 1. GitHub üzerinde projeyi fork'layın
 2. Fork'ladığınız repoyu klonlayın:
 ```bash
-git clone https://github.com/your-username/ai-music-platform.git
-cd ai-music-platform
+git clone https://github.com/your-username/CrownCode.git
+cd CrownCode
 ```
 
 3. Upstream repository'yi ekleyin:
 ```bash
-git remote add upstream https://github.com/hasanarthuraltuntas/ai-music-platform.git
+git remote add upstream https://github.com/Rtur2003/CrownCode.git
 ```
 
 ### Geliştirme Ortamını Kurun
