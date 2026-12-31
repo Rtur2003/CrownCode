@@ -27,7 +27,7 @@ We take security seriously. If you discover a security vulnerability, please fol
 - **Response Time**: Within 24 hours
 
 #### Alternative: GitHub Security Advisories
-- Use GitHub's [Security Advisories](https://github.com/hasanarthuraltuntas/ai-music-platform/security/advisories) feature
+- Use GitHub's [Security Advisories](https://github.com/Rtur2003/CrownCode/security/advisories/new) feature
 - Select "Report a vulnerability"
 
 ### What to Include
@@ -259,7 +259,7 @@ We follow responsible disclosure practices:
 
 ## 📅 Last Updated
 
-This security policy was last updated on: **April 2026**
+This security policy was last updated on: **December 2026**
 
 ---
 
