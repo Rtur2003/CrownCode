@@ -35,8 +35,8 @@ name you in the advisory if you want that. There is no bug bounty.
   `X-Content-Type-Options: nosniff`, a referrer policy and a permissions policy.
 - **Uploads:** audio files for analysis are limited to 30 MB and to a list of file types.
 - **Rate limits:** the FL-MCP licence API limits requests per address, key and account.
-- **Dependencies:** every pull request runs a Trivy scan and `npm audit`, which fails on high or
-  critical problems in what we ship. Dependabot looks for updates weekly.
+- **Dependencies:** every pull request to the default branch runs a Trivy scan and `npm audit`, which
+  fails on high or critical problems in what we ship. Dependabot looks for updates weekly.
 - **Secrets:** GitHub secret scanning and push protection are on for this repository.
 
 If you see that one of these does not hold, that is worth a report too.
