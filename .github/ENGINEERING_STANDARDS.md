@@ -476,7 +476,7 @@ Examples:
 - [Development Guidelines](../docs/DEVELOPMENT_GUIDELINES.md)
 - [Contributing Guide](../CONTRIBUTING.md)
 - [Code of Conduct](../docs/community/CODE_OF_CONDUCT.md)
-- [Security Policy](../docs/community/SECURITY.md)
+- [Security Policy](../SECURITY.md)
 
 ## Questions?
 

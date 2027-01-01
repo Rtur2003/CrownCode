@@ -1,0 +1,5 @@
+Contact: mailto:security@hasan-arthur-altuntas.xyz
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://hasan-arthur-altuntas.xyz/.well-known/security.txt
+Policy: https://github.com/Rtur2003/CrownCode/security/policy
