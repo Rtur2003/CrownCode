@@ -29,6 +29,10 @@ describe('security.txt', () => {
   it('names its own address on this site', () => {
     expect(values('Canonical')).toEqual([`${new URL(SITE_URL).origin}/.well-known/security.txt`])
   })
+
+  it('links to the policy of this repository', () => {
+    expect(values('Policy')).toEqual(['https://github.com/Rtur2003/CrownCode/security/policy'])
+  })
 })
 
 describe('SECURITY.md', () => {
