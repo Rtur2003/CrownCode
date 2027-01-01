@@ -9,9 +9,9 @@ There are no maintained older releases.
 
 Please do not open a public issue for a vulnerability. Use one of these instead:
 
-- **Email:** security@hasan-arthur-altuntas.xyz
+- **Email:** <security@hasan-arthur-altuntas.xyz>
 - **GitHub:** [report it privately](https://github.com/Rtur2003/CrownCode/security/advisories/new) (needs a GitHub account)
-- **Being exploited right now:** urgent-security@hasan-arthur-altuntas.xyz
+- **Being exploited right now:** <urgent-security@hasan-arthur-altuntas.xyz>
 
 Write in English or Turkish. These details help:
 
